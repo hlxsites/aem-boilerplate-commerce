@@ -1,8 +1,10 @@
 // Product Discovery Dropins
-import SearchResults from '@dropins/storefront-product-discovery/containers/SearchResults.js';
-import Facets from '@dropins/storefront-product-discovery/containers/Facets.js';
-import SortBy from '@dropins/storefront-product-discovery/containers/SortBy.js';
-import Pagination from '@dropins/storefront-product-discovery/containers/Pagination.js';
+import {
+  SearchResults,
+  Facets,
+  SortBy,
+  Pagination,
+} from '@dropins/storefront-product-discovery/containers.js';
 import { render as provider } from '@dropins/storefront-product-discovery/render.js';
 import {
   Button, Icon, provider as UI,
@@ -11,7 +13,7 @@ import { search } from '@dropins/storefront-product-discovery/api.js';
 // Ratings & Reviews Dropin
 import { config as reviewsConfig } from '@dropins/storefront-ratings-reviews/api.js';
 // Wishlist Dropin
-import { WishlistToggle } from '@dropins/storefront-wishlist/containers/WishlistToggle.js';
+import { WishlistToggle } from '@dropins/storefront-wishlist/containers.js';
 import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
 // Cart Dropin
 import * as cartApi from '@dropins/storefront-cart/api.js';

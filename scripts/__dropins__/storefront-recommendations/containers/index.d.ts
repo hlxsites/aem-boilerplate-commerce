@@ -1,1 +1,1 @@
-export * from '@/recommendations/containers/AcdlTestContainer';
+export * from './ProductList.js';

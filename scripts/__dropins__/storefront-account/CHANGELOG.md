@@ -1,10 +1,14 @@
 # @dropins/storefront-account
 
-## 4.3.0-alpha-20261112144502
+## 4.3.0-alpha-20261125095209-86e5178
 
 ### Minor Changes
 
-- 78f24e8: Add authenticated customer review history and an accessible
+- 06d9773: Load containers through the consolidated `containers.js` bundle
+  instead of each container's individual entry point. This replaces one request
+  per container with a single request, which reduces request pressure on EDS.
+  The per-container entry points remain available for backwards compatibility.
+- baddd6d: Add authenticated customer review history and an accessible
   ProductReviews container with presentational list and complete
   ProductReviewDetails components, a data hook, SDK controls/stars, and an
   optional detail slot. Customer history and details work without the
