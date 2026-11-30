@@ -25,8 +25,10 @@ filter an already paginated response in the browser.
 | Minified view | false |
 | Reviews page | /customer/reviews |
 
-Page size is optional, defaults to 10 (3 in minified view), and must be an integer
-from 1 to 50. Full view includes the page heading, review details, and paging.
+Page size is optional, defaults to 10 (3 in minified view), and accepts integers
+from 1 to 50. Omitted, empty, or whitespace-only cells use the default. Invalid
+values also use the default and log a warning rather than preventing rendering.
+Full view includes the page heading, review details, and paging.
 Minified view uses a level-two Recent reviews heading and responsive review
 summary cards, omits detail and paging controls, and includes a View all reviews
 card linking to Reviews page.
@@ -76,6 +78,8 @@ No approval-capability row is required on either block.
   Render failures clean up the view and authentication listener before propagating.
 - Reviews are unavailable when merchant review enablement is disabled. The
   corresponding authored sidebar entry is hidden; other entries are unaffected.
+  If the sidebar's configuration request fails, it logs the error and hides only
+  the Reviews entry so the remaining navigation still renders.
 - Product names, images, and links temporarily use the supported deprecated
   `ProductReview.product` reference. Missing products retain their reviews.
   Links use the shared `getProductLink` helper and canonical storefront routing.

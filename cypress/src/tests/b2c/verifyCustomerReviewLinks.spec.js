@@ -171,13 +171,34 @@ describe('SPEC-ratings-reviews-storefront', () => {
     });
   });
 
-  ['0', '51', '1.5', 'not-a-number', ''].forEach((pageSize, index) => {
-    it(`T-${String(44 + index).padStart(3, '0')} [FR-012] rejects invalid page size "${pageSize}"`, () => {
+  ['0', '51', '1.5', 'not-a-number'].forEach((pageSize, index) => {
+    it(`T-${String(44 + index).padStart(3, '0')} [FR-012] warns and defaults invalid page size "${pageSize}"`, () => {
       visitHarness();
-      cy.window().then((win) => expectFailure(
-        decorateBlock(win, 'commerce-customer-reviews', createBlock(win, 'Page size', pageSize)),
-        'Customer review page size must be an integer from 1 to 50.',
-      ));
+      cy.window().then(async (win) => {
+        const warning = cy.spy(win.console, 'warn');
+        await decorateBlock(win, 'commerce-customer-reviews', createBlock(win, 'Page size', pageSize));
+        expect(win.reviewTest.view.props.pageSize).to.equal(10);
+        expect(warning).to.have.been.calledWith(
+          'Customer review page size must be an integer from 1 to 50. Using 10.',
+        );
+      });
+    });
+  });
+
+  [
+    { value: '', minified: false, pageSize: 10 },
+    { value: '   ', minified: true, pageSize: 3 },
+    { value: '51', minified: true, pageSize: 3 },
+  ].forEach(({ value, minified, pageSize }, index) => {
+    it(`T-${110 + index} [FR-012] defaults authored page size "${value}" in ${minified ? 'minified' : 'full'} view`, () => {
+      visitHarness();
+      cy.window().then(async (win) => {
+        const block = createBlock(win, 'Page size', value);
+        block.append(createBlock(win, 'Minified view', String(minified)).firstElementChild);
+        await decorateBlock(win, 'commerce-customer-reviews', block);
+        expect(win.reviewTest.view.props.pageSize).to.equal(pageSize);
+        expect(win.reviewTest.view.props.minifiedView).to.equal(minified);
+      });
     });
   });
 
@@ -228,6 +249,22 @@ describe('SPEC-ratings-reviews-storefront', () => {
       await decorateBlock(win, 'commerce-account-sidebar', block);
       expect([...block.querySelectorAll('a')].map((link) => link.getAttribute('href')))
         .to.deep.equal(['/en/customer/orders']);
+    });
+  });
+
+  it('T-113 [FR-015] preserves other sidebar entries when review configuration fails', () => {
+    visitHarness();
+    cy.window().then(async (win) => {
+      const error = new win.Error('Review configuration unavailable.');
+      const log = cy.spy(win.console, 'error');
+      win.reviewTest.configError = error;
+      const block = createBlock(win);
+      await decorateBlock(win, 'commerce-account-sidebar', block);
+      expect([...block.querySelectorAll('a')].map((link) => link.getAttribute('href')))
+        .to.deep.equal(['/en/customer/orders']);
+      expect(log).to.have.been.calledWith(
+        'Unable to load review configuration for the account sidebar:', error,
+      );
     });
   });
 

@@ -29,22 +29,33 @@ describe('SPEC-ratings-reviews-storefront', () => {
     { title: 'shows ratings when reviews are enabled', enabled: true },
     { title: 'keeps recommendations visible when reviews are disabled', enabled: false },
     { title: 'keeps recommendations visible when review configuration fails', enabled: true, configError: true },
-  ].forEach(({ title, enabled, configError = false }, index) => {
+    { title: 'renders recommendations before enabled review configuration resolves', enabled: true, deferConfig: true },
+    { title: 'renders recommendations before failed review configuration resolves', enabled: true, configError: true, deferConfig: true },
+  ].forEach(({
+    title, enabled, configError = false, deferConfig = false,
+  }, index) => {
     it(`T-${200 + index} [FR-011] ${title}`, () => {
-      cy.intercept('**/graphql*', (req) => {
+      let releaseConfig;
+      const configGate = new Cypress.Promise((resolve) => {
+        releaseConfig = resolve;
+      });
+      cy.intercept('**/*graphql*', (req) => {
         const url = new URL(req.url);
         const query = req.body?.query ?? url.searchParams.get('query') ?? '';
         if (query.includes('STORE_CONFIG_QUERY') && query.includes('allow_guests_to_write_product_reviews')) {
           req.alias = 'recommendationsReviewConfig';
-          req.reply(configError ? { errors: [{ message: 'Configuration unavailable' }] } : {
+          const response = configError ? { errors: [{ message: 'Configuration unavailable' }] } : {
             data: {
               storeConfig: {
                 product_reviews_enabled: enabled ? '1' : '0',
                 allow_guests_to_write_product_reviews: '1',
               },
             },
-          });
+          };
+          if (deferConfig) return configGate.then(() => req.reply(response));
+          req.reply(response);
         } else if (query.includes('recommendationsByUnitIds')) {
+          req.alias = 'recommendationsProducts';
           const variables = req.body?.variables ?? JSON.parse(url.searchParams.get('variables') ?? '{}');
           req.reply({
             data: {
@@ -93,11 +104,18 @@ describe('SPEC-ratings-reviews-storefront', () => {
         cy.visit(page);
       });
 
+      if (deferConfig) {
+        cy.wait('@recommendationsProducts');
+        cy.contains('.product-recommendations', 'Rated recommendation').should('be.visible');
+        cy.get('.product-recommendations .dropin-star-rating').should('not.exist');
+        cy.then(() => releaseConfig());
+      }
       cy.wait('@recommendationsReviewConfig');
       cy.get('.product-reviews').should('not.exist');
       cy.contains('.product-recommendations', 'Rated recommendation').should('be.visible');
       cy.get('.product-recommendations .dropin-star-rating')
         .should(enabled && !configError ? 'be.visible' : 'not.exist');
+      cy.get('@recommendationsProducts.all').should('have.length', 1);
     });
   });
 });

@@ -12,11 +12,13 @@ export default async function decorate(block) {
   const authored = readBlockConfig(block);
   const minifiedView = authored['minified-view'] === 'true';
   const defaultPageSize = minifiedView ? 3 : 10;
-  const pageSize = authored['page-size'] === undefined
+  const authoredPageSize = authored['page-size']?.trim();
+  let pageSize = !authoredPageSize
     ? defaultPageSize
-    : Number(authored['page-size']);
+    : Number(authoredPageSize);
   if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 50) {
-    throw new RangeError('Customer review page size must be an integer from 1 to 50.');
+    console.warn(`Customer review page size must be an integer from 1 to 50. Using ${defaultPageSize}.`);
+    pageSize = defaultPageSize;
   }
   const reviewsPage = authored['reviews-page'] || CUSTOMER_REVIEWS_PATH;
   block.replaceChildren();

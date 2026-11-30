@@ -39,7 +39,9 @@ The block does not emit events; it calls the dropin’s `search()` API and react
 
 ### Product Ratings
 
-Product cards show star ratings when Commerce product reviews are enabled. The block imports the Ratings & Reviews initializer and passes `showRating: isProductReviewsEnabled` to `SearchResults`; the dropin renders the stars and count from the `ac_rating_summary` and `ac_review_count` attributes (both need the `visible_in_plp` role). Products without a rating show nothing. When reviews are disabled or the store configuration fails to load, no ratings are shown.
+Product cards show star ratings when Commerce product reviews are enabled. The block loads the Ratings & Reviews initializer asynchronously so review configuration does not delay product search or rendering. It updates `SearchResults` through `showRating` once configuration resolves, without repeating the search. Until then, or when reviews are disabled or configuration fails, ratings stay hidden and products remain available. Initialization failures are logged.
+
+The dropin renders the stars and count from the `ac_rating_summary` and `ac_review_count` attributes (both need the `visible_in_plp` role). Products without a rating show nothing.
 
 ### Local Storage
 

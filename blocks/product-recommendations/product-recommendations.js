@@ -30,7 +30,13 @@ import {
 // Initializers
 import '../../scripts/initializers/recommendations.js';
 import '../../scripts/initializers/wishlist.js';
-import '../../scripts/initializers/ratings-reviews.js';
+
+const reviewsEnabled = import('../../scripts/initializers/ratings-reviews.js')
+  .then(() => config.getConfig()?.isProductReviewsEnabled === true)
+  .catch((error) => {
+    console.error('Unable to initialize recommendation ratings:', error);
+    return false;
+  });
 
 const isMobile = window.matchMedia('only screen and (max-width: 900px)').matches;
 
@@ -313,6 +319,14 @@ export default async function decorate(block) {
           },
         })($wrapper),
       ]);
+      const currentList = recommendationList;
+      reviewsEnabled.then((showRatings) => {
+        if (block.isConnected && recommendationList === currentList) {
+          currentList.setProps((previous) => ({ ...previous, showRatings }));
+        }
+      }).catch((error) => {
+        console.error('Unable to update recommendation ratings:', error);
+      });
     } finally {
       isLoading = false;
       if (reloadPending) {

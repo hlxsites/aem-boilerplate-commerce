@@ -28,7 +28,13 @@ import { getSearchStateFromUrl, applySearchStateToUrl } from './search-url.js';
 // Initializers
 import '../../scripts/initializers/search.js';
 import '../../scripts/initializers/wishlist.js';
-import '../../scripts/initializers/ratings-reviews.js';
+
+const reviewsEnabled = import('../../scripts/initializers/ratings-reviews.js')
+  .then(() => reviewsConfig.getConfig()?.isProductReviewsEnabled === true)
+  .catch((error) => {
+    console.error('Unable to initialize product list ratings:', error);
+    return false;
+  });
 
 export default async function decorate(block) {
   const labels = await fetchPlaceholders();
@@ -198,7 +204,15 @@ export default async function decorate(block) {
           ctx.replaceWith(actionsWrapper);
         },
       },
-    })($productList),
+    })($productList).then((view) => {
+      reviewsEnabled.then((showRating) => {
+        if (block.isConnected) {
+          view.setProps((previous) => ({ ...previous, showRating }));
+        }
+      }).catch((error) => {
+        console.error('Unable to update product list ratings:', error);
+      });
+    }),
   ]);
 
   // Listen for search results (event is fired before the block is rendered; eager: true)

@@ -28,7 +28,11 @@ export default async function decorate(block) {
   const isReviewsItem = (item) => item.itemLink.replace(/\/$/, '').endsWith(CUSTOMER_REVIEWS_PATH);
   let reviewsEnabled = false;
   if (items.some(isReviewsItem)) {
-    reviewsEnabled = (await getStoreConfig()).productReviewsEnabled;
+    try {
+      reviewsEnabled = (await getStoreConfig()).productReviewsEnabled;
+    } catch (error) {
+      console.error('Unable to load review configuration for the account sidebar:', error);
+    }
   }
   const visibleItems = items.filter((item) => !isReviewsItem(item) || reviewsEnabled);
   const sidebarItems = visibleItems.map((itemConfig) => {

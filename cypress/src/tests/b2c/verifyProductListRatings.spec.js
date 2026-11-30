@@ -18,20 +18,22 @@ const product = (sku, attributes) => ({
   },
 });
 
-function visitSearch({ reviewsEnabled, configError = false }) {
-  cy.intercept('**/graphql*', (req) => {
+function visitSearch({ reviewsEnabled, configError = false, configGate }) {
+  cy.intercept('**/*graphql*', (req) => {
     const url = new URL(req.url);
     const query = req.body?.query ?? url.searchParams.get('query') ?? '';
     if (query.includes('allow_guests_to_write_product_reviews')) {
       req.alias = 'reviewsConfig';
-      req.reply(configError ? { errors: [{ message: 'Configuration unavailable' }] } : {
+      const response = configError ? { errors: [{ message: 'Configuration unavailable' }] } : {
         data: {
           storeConfig: {
             product_reviews_enabled: reviewsEnabled ? '1' : '0',
             allow_guests_to_write_product_reviews: '1',
           },
         },
-      });
+      };
+      if (configGate) return configGate.then(() => req.reply(response));
+      req.reply(response);
     } else if (query.includes('productSearch')) {
       req.alias = 'productSearch';
       req.reply({
@@ -53,7 +55,7 @@ function visitSearch({ reviewsEnabled, configError = false }) {
     }
   });
   cy.visit('/search?q=ratings');
-  cy.wait(['@reviewsConfig', '@productSearch']);
+  cy.wait(configGate ? '@productSearch' : ['@reviewsConfig', '@productSearch']);
   cy.contains('.product-list-page', 'Product UNRATED').should('be.visible');
 }
 
@@ -75,5 +77,21 @@ describe('SPEC-ratings-reviews-storefront', () => {
     visitSearch({ reviewsEnabled: true, configError: true });
     cy.get('.product-list-page [data-slot="ProductRating"]').should('not.exist');
     cy.contains('.product-list-page', 'Product UNRATED').should('be.visible');
+  });
+
+  [false, true].forEach((configError, index) => {
+    it(`T-${String(53 + index).padStart(3, '0')} [FR-011] renders products before ${configError ? 'failed' : 'enabled'} review configuration resolves`, () => {
+      let releaseConfig;
+      const configGate = new Cypress.Promise((resolve) => {
+        releaseConfig = resolve;
+      });
+      visitSearch({ reviewsEnabled: true, configError, configGate });
+      cy.get('.product-list-page .dropin-star-rating').should('not.exist');
+      cy.then(() => releaseConfig());
+      cy.wait('@reviewsConfig');
+      cy.get('.product-list-page .dropin-star-rating')
+        .should(configError ? 'not.exist' : 'be.visible');
+      cy.get('@productSearch.all').should('have.length', 1);
+    });
   });
 });
