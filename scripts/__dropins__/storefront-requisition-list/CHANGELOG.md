@@ -1,6 +1,6 @@
 # @dropins/storefront-requisition-list
 
-## 2.1.0-preview-20261126103129-7696915
+## 2.1.0-alpha-20261130143313-86e108a
 
 ### Minor Changes
 
@@ -8,11 +8,11 @@
   instead of each container's individual entry point. This replaces one request
   per container with a single request, which reduces request pressure on EDS.
   The per-container entry points remain available for backwards compatibility.
-- d8d080a: Add reusable page and full-list product-data loading with bounded
+- d345769: Add reusable page and full-list product-data loading with bounded
   enrichment, progress, cancellation and structured warnings. Reuse it for
   paginated list loading and refreshes, and preserve absent configurable prices
   instead of manufacturing zero prices.
-- 6cefbd9: Add full-list print preparation, isolated print layout, bounded image
+- 86e108a: Add full-list print preparation, isolated print layout, bounded image
   readiness and cancellation cleanup. Render selected configurable, bundle and
   customizable options beneath the SKU in the shared screen table and print
   layout.
