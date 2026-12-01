@@ -6,8 +6,12 @@ import {
   Pagination,
 } from '@dropins/storefront-product-discovery/containers.js';
 import { render as provider } from '@dropins/storefront-product-discovery/render.js';
-import { Button, Icon, provider as UI } from '@dropins/tools/components.js';
+import {
+  Button, Icon, provider as UI,
+} from '@dropins/tools/components.js';
 import { search } from '@dropins/storefront-product-discovery/api.js';
+// Ratings & Reviews Dropin
+import { config as reviewsConfig } from '@dropins/storefront-ratings-reviews/api.js';
 // Wishlist Dropin
 import { WishlistToggle } from '@dropins/storefront-wishlist/containers.js';
 import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
@@ -24,6 +28,13 @@ import { getSearchStateFromUrl, applySearchStateToUrl } from './search-url.js';
 // Initializers
 import '../../scripts/initializers/search.js';
 import '../../scripts/initializers/wishlist.js';
+
+const reviewsEnabled = import('../../scripts/initializers/ratings-reviews.js')
+  .then(() => reviewsConfig.getConfig()?.isProductReviewsEnabled === true)
+  .catch((error) => {
+    console.error('Unable to initialize product list ratings:', error);
+    return false;
+  });
 
 export default async function decorate(block) {
   const labels = await fetchPlaceholders();
@@ -157,6 +168,7 @@ export default async function decorate(block) {
     // Product List
     provider.render(SearchResults, {
       routeProduct: (product) => getProductLink(product.urlKey, product.sku),
+      showRating: reviewsConfig.getConfig()?.isProductReviewsEnabled === true,
       slots: {
         ProductImage: (ctx) => {
           const { product, defaultImageProps } = ctx;
@@ -192,7 +204,15 @@ export default async function decorate(block) {
           ctx.replaceWith(actionsWrapper);
         },
       },
-    })($productList),
+    })($productList).then((view) => {
+      reviewsEnabled.then((showRating) => {
+        if (block.isConnected) {
+          view.setProps((previous) => ({ ...previous, showRating }));
+        }
+      }).catch((error) => {
+        console.error('Unable to update product list ratings:', error);
+      });
+    }),
   ]);
 
   // Listen for search results (event is fired before the block is rendered; eager: true)
