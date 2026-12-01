@@ -229,7 +229,8 @@ export default async function decorate(block) {
       };
 
       if (recommendationList) {
-        recommendationList.remove();
+        recommendationList.setProps((prev) => ({ ...prev, ...requestContext }));
+        return;
       }
 
       [recommendationList] = await Promise.all([
