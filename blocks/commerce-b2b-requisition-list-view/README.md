@@ -84,3 +84,5 @@ Run the focused adapter tests with:
 ```sh
 node --test test/requisition-list-adapters.test.mjs
 ```
+
+The Build workflow also runs this command before linting on each push.
