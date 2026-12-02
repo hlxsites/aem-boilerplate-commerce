@@ -5,7 +5,7 @@ const version = 1;
 const params = new URLSearchParams(window.location.search);
 const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
 const status = document.querySelector('[role="status"]');
-const pathPattern = /^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?)\/)?(?:(?:checkout|cart)(?:\.html)?|customer\/(?:login|create|forgotpassword|account|orders|order-details|address))\/?$|^\/products\/[\w-]+\/[\w-]+\/?$/;
+const pathPattern = /^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?)\/)?(?:(?:checkout|cart|wishlist)(?:\.html)?|customer\/(?:login|create|forgotpassword|account|orders|order-details|address))\/?$|^\/products\/[\w-]+\/[\w-]+\/?$/;
 const categoryPathPattern = /^\/[\w-]+(?:\/[\w-]+)*(?:\.html)?\/?$/;
 const categoryPreview = params.get('page') === 'plp';
 const autoCategory = categoryPreview && params.get('auto-category') === '1';
