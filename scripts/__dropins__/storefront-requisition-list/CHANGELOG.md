@@ -1,6 +1,6 @@
 # @dropins/storefront-requisition-list
 
-## 2.1.0-alpha-20261130143313-86e108a
+## 2.1.0-alpha-20261202114453-c0546a1
 
 ### Minor Changes
 
@@ -30,6 +30,14 @@
   with abortable pagination, preserved parent SKUs and duplicate lines,
   localized loading/error feedback, and UTF-8 downloads compatible with Order by
   SKU.
+
+### Patch Changes
+
+- c0546a1: Use bundle selection currency for prices and subtotals in both the
+  list view and print layout. Bundles without an exact supplemental catalog
+  price no longer default to USD when their selection amounts are denominated in
+  another currency. This does not infer a configured price from a catalog price
+  range.
 
 ## 2.0.1
 
