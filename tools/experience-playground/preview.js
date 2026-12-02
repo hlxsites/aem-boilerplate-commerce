@@ -12,7 +12,6 @@ const autoCategory = categoryPreview && params.get('auto-category') === '1';
 const messageTypes = new Set([
   'ready', 'progress', 'prepared', 'rendered', 'updated', 'blocked', 'error', 'screenshot', 'screenshot-error', 'diagnostics', 'accessibility', 'accessibility-error', 'docs',
 ].map((type) => `playground:${type}`));
-const localeCodes = 'en es ca fr de it pt nl sv da no fi pl cs ja ko zh ar tr ru en-us en-gb es-es es-mx fr-fr fr-ca de-de it-it pt-br nl-nl'.split(' ');
 
 function previewPath(value) {
   const url = new URL(value, origin);
@@ -74,9 +73,22 @@ async function loadStorefront() {
   });
 }
 
-async function detectLanguages() {
-  const names = ['global', 'checkout', 'cart'];
-  return Promise.all(['', ...localeCodes].map(async (code) => {
+// Locales come from the multistore root paths of the storefront config, e.g. "/es/".
+async function readLocales() {
+  try {
+    const response = await fetch('/config.json', { credentials: 'omit', redirect: 'error' });
+    const { public: stores = {} } = await response.json();
+    return Object.keys(stores)
+      .map((key) => key.match(/^\/([a-z]{2}(?:-[a-z]{2})?)\/?$/)?.[1])
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+async function detectLanguages(requested) {
+  const names = Array.isArray(requested) ? requested.filter((name) => /^[\w-]+$/.test(name)).slice(0, 20) : ['global'];
+  return Promise.all(['', ...await readLocales()].map(async (code) => {
     const results = await Promise.all(names.map(async (name) => {
       try {
         const path = `${code ? `/${code}` : ''}/placeholders/${name}.json`;
@@ -125,7 +137,7 @@ function embedPreview() {
       if (['playground:prepare', 'playground:scenario', 'playground:overlays', 'playground:screenshot', 'playground:accessibility'].includes(data.type)) {
         frame.contentWindow.postMessage(data, origin);
       } else if (data.type === 'playground:detect-languages') {
-        detectLanguages().then((languages) => {
+        detectLanguages(data.names).then((languages) => {
           window.parent.postMessage({ type: 'playground:languages', version, languages }, toolsOrigin);
         });
       }
