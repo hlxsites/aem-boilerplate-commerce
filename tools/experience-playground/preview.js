@@ -36,7 +36,7 @@ async function loadStorefront() {
   let path = params.get('path');
   if (autoCategory) {
     const locale = path?.match(/^\/([a-z]{2}(?:-[a-z]{2})?)\/?$/)?.[1] || '';
-    const { default: discoverPlpCategory } = await import(`${toolsOrigin}/tools/experience-playground/plp-category.js`);
+    const { default: discoverPlpCategory } = await import(`${toolsOrigin}/tools/experience-playground/plp-category.js?v=hosted-category-1`);
     path = await discoverPlpCategory(origin, locale);
   }
   path = previewPath(path);
