@@ -1,6 +1,6 @@
 const { origin, pathname } = window.location;
 const toolsOrigin = 'https://experience-playground--storefront-tools--adobe-commerce.preview.da.live';
-const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-plp-5`;
+const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-startup-1`;
 const version = 1;
 const params = new URLSearchParams(window.location.search);
 const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
@@ -51,10 +51,11 @@ async function loadStorefront() {
   document.write(`<!doctype html>${html.documentElement.outerHTML}`);
   document.close();
 
-  await import(bridgeUrl);
-  if (document.documentElement.dataset.playgroundBridge !== 'ready') {
+  const { default: storefrontCanStart } = await import(bridgeUrl);
+  if (document.documentElement.dataset.playgroundBridge !== 'ready' || !storefrontCanStart) {
     throw new Error('The shared preview bridge did not initialize.');
   }
+  if (!(await storefrontCanStart)) return;
   modules.forEach((original) => {
     const script = document.createElement('script');
     script.type = 'module';
