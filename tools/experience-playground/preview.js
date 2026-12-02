@@ -1,6 +1,6 @@
 const { origin, pathname } = window.location;
 const toolsOrigin = 'https://experience-playground--storefront-tools--adobe-commerce.preview.da.live';
-const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-startup-2`;
+const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-category-1`;
 const version = 1;
 const params = new URLSearchParams(window.location.search);
 const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
@@ -8,6 +8,7 @@ const status = document.querySelector('[role="status"]');
 const pathPattern = /^\/(?:(?:[a-z]{2}(?:-[a-z]{2})?)\/)?(?:(?:checkout|cart)(?:\.html)?|customer\/(?:login|create|forgotpassword|account|orders|order-details|address))\/?$|^\/products\/[\w-]+\/[\w-]+\/?$/;
 const categoryPathPattern = /^\/[\w-]+(?:\/[\w-]+)*(?:\.html)?\/?$/;
 const categoryPreview = params.get('page') === 'plp';
+const autoCategory = categoryPreview && params.get('auto-category') === '1';
 const messageTypes = new Set([
   'ready', 'progress', 'prepared', 'rendered', 'updated', 'blocked', 'error', 'screenshot', 'screenshot-error', 'diagnostics',
 ].map((type) => `playground:${type}`));
@@ -32,7 +33,13 @@ async function loadStorefront() {
   if (!window.credentialless || referrerOrigin !== origin) {
     throw new Error('The storefront preview requires an isolated Chrome iframe.');
   }
-  const path = previewPath(params.get('path'));
+  let path = params.get('path');
+  if (autoCategory) {
+    const locale = path?.match(/^\/([a-z]{2}(?:-[a-z]{2})?)\/?$/)?.[1] || '';
+    const { default: discoverPlpCategory } = await import(`${toolsOrigin}/tools/experience-playground/plp-category.js`);
+    path = await discoverPlpCategory(origin, locale);
+  }
+  path = previewPath(path);
   const response = await fetch(path, { credentials: 'omit', redirect: 'error' });
   if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status}).`);
   const html = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -91,7 +98,8 @@ function embedPreview() {
   const open = (path) => {
     const url = new URL(pathname, origin);
     url.searchParams.set('frame', '1');
-    url.searchParams.set('path', previewPath(path));
+    url.searchParams.set('path', autoCategory && path === '/' ? '/' : previewPath(path));
+    if (autoCategory) url.searchParams.set('auto-category', '1');
     if (categoryPreview) url.searchParams.set('page', 'plp');
     frame = document.createElement('iframe');
     frame.credentialless = true;
