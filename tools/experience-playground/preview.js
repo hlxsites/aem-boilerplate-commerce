@@ -1,6 +1,6 @@
 const { origin, pathname } = window.location;
 const toolsOrigin = 'https://experience-playground--storefront-tools--adobe-commerce.preview.da.live';
-const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-category-1`;
+const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-category-2`;
 const version = 1;
 const params = new URLSearchParams(window.location.search);
 const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
@@ -10,7 +10,7 @@ const categoryPathPattern = /^\/[\w-]+(?:\/[\w-]+)*(?:\.html)?\/?$/;
 const categoryPreview = params.get('page') === 'plp';
 const autoCategory = categoryPreview && params.get('auto-category') === '1';
 const messageTypes = new Set([
-  'ready', 'progress', 'prepared', 'rendered', 'updated', 'blocked', 'error', 'screenshot', 'screenshot-error', 'diagnostics',
+  'ready', 'progress', 'prepared', 'rendered', 'updated', 'blocked', 'error', 'screenshot', 'screenshot-error', 'diagnostics', 'accessibility', 'accessibility-error',
 ].map((type) => `playground:${type}`));
 const localeCodes = 'en es ca fr de it pt nl sv da no fi pl cs ja ko zh ar tr ru en-us en-gb es-es es-mx fr-fr fr-ca de-de it-it pt-br nl-nl'.split(' ');
 
@@ -122,7 +122,7 @@ function embedPreview() {
         }
       }
     } else if (sender === toolsOrigin && source === window.parent && data?.version === version) {
-      if (['playground:prepare', 'playground:scenario', 'playground:overlays', 'playground:screenshot'].includes(data.type)) {
+      if (['playground:prepare', 'playground:scenario', 'playground:overlays', 'playground:screenshot', 'playground:accessibility'].includes(data.type)) {
         frame.contentWindow.postMessage(data, origin);
       } else if (data.type === 'playground:detect-languages') {
         detectLanguages().then((languages) => {
