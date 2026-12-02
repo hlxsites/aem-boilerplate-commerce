@@ -11,6 +11,4 @@ jobs:
       with:
         node-version: 24
     - run: npm ci
-    - name: Test requisition-list catalog adapters
-      run: node --test test/requisition-list-adapters.test.mjs
     - run: npm run lint

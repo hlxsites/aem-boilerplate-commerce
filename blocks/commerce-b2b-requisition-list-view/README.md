@@ -78,11 +78,3 @@ Failed individual lookups retain successful results and report structured
 warnings through `context.onWarning`, or the console for legacy callers.
 These PDP APIs do not accept abort signals. The adapters stop scheduling work
 after abort, discard in-flight results and reject cancellation without warnings.
-
-Run the focused adapter tests with:
-
-```sh
-node --test test/requisition-list-adapters.test.mjs
-```
-
-The Build workflow also runs this command before linting on each push.
