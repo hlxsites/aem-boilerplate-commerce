@@ -25,7 +25,7 @@
   },
   "homepage": "https://github.com/hlxsites/aem-boilerplate-commerce#readme",
   "devDependencies": {
-    "@adobe/aem-cli": "16.17.1",
+    "@adobe/aem-cli": "16.22.32",
     "@babel/eslint-parser": "7.29.9",
     "@dropins/build-tools": "1.2.2",
     "eslint": "8.57.1",
@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@adobe/adobe-client-data-layer": "3.0.1",
-    "@adobe/magento-storefront-event-collector": "1.18.0",
+    "@adobe/magento-storefront-event-collector": "0.0.5",
     "@adobe/magento-storefront-events-sdk": "1.18.0",
     "@dropins/storefront-account": "4.3.0-alpha-20261125095209-86e5178",
     "@dropins/storefront-auth": "4.2.0-alpha-20261125095210-54cf4f4",
@@ -49,7 +49,7 @@
     "@dropins/storefront-personalization": "3.3.0-alpha-20261125101542-2fd96ed",
     "@dropins/storefront-product-discovery": "3.1.4-alpha-20261125101525",
     "@dropins/storefront-ratings-reviews": "1.1.0-alpha-20261110203432",
-    "@dropins/storefront-recommendations": "4.2.0-alpha-20261125101525",
+    "@dropins/storefront-recommendations": "4.2.0-alpha.3",
     "@dropins/storefront-wishlist": "3.6.0-alpha-20261126100027-b186dc5",
     "@dropins/tools": "3.1.0-alpha-20261118092512"
   },
