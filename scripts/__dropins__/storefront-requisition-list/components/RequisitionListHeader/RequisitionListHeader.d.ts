@@ -27,6 +27,12 @@ export interface RequisitionListHeaderProps extends HTMLAttributes<HTMLDivElemen
         loading: boolean;
         loadingLabel: string;
     };
+    printAction?: {
+        onClick: () => void;
+        label: string;
+        loading: boolean;
+        loadingLabel: string;
+    };
     backLink?: {
         url: string;
         label: string;
