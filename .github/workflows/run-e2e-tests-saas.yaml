@@ -56,6 +56,11 @@ jobs:
         run: npm ci
       - name: Install adobe aem cli dependencies
         run: npm install -g @adobe/aem-cli
+      # Temporary: remove this step with prepare-e2e-config.mjs after demo config migration.
+      - name: Prepare temporary E2E configuration
+        env:
+          STOREFRONT_URL: ${{ steps.config.outputs.aem_url }}
+        run: node .github/scripts/prepare-e2e-config.mjs "$STOREFRONT_URL" accs
       - name: Start server in the background
         run: aem up --url ${{ steps.config.outputs.aem_url }} &
       - name: Install Cypress and run tests
