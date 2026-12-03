@@ -1,6 +1,6 @@
 const { origin, pathname } = window.location;
 const toolsOrigin = 'https://experience-playground--storefront-tools--adobe-commerce.preview.da.live';
-const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-category-5`;
+const bridgeUrl = `${toolsOrigin}/tools/experience-playground/playground-bridge.js?v=hosted-category-6`;
 const version = 1;
 const params = new URLSearchParams(window.location.search);
 const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
