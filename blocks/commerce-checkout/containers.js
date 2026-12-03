@@ -7,40 +7,48 @@
 
 // Checkout Dropin
 import * as checkoutApi from '@dropins/storefront-checkout/api.js';
-import BillToShippingAddress from '@dropins/storefront-checkout/containers/BillToShippingAddress.js';
-import EstimateShipping from '@dropins/storefront-checkout/containers/EstimateShipping.js';
-import LoginForm from '@dropins/storefront-checkout/containers/LoginForm.js';
-import MergedCartBanner from '@dropins/storefront-checkout/containers/MergedCartBanner.js';
-import OutOfStock from '@dropins/storefront-checkout/containers/OutOfStock.js';
-import PaymentMethods from '@dropins/storefront-checkout/containers/PaymentMethods.js';
-import PlaceOrder from '@dropins/storefront-checkout/containers/PlaceOrder.js';
-import ServerError from '@dropins/storefront-checkout/containers/ServerError.js';
-import ShippingMethods from '@dropins/storefront-checkout/containers/ShippingMethods.js';
-import TermsAndConditions from '@dropins/storefront-checkout/containers/TermsAndConditions.js';
+import {
+  BillToShippingAddress,
+  EstimateShipping,
+  LoginForm,
+  MergedCartBanner,
+  OutOfStock,
+  PaymentMethods,
+  PlaceOrder,
+  ServerError,
+  ShippingMethods,
+  TermsAndConditions,
+} from '@dropins/storefront-checkout/containers.js';
 import { render as CheckoutProvider } from '@dropins/storefront-checkout/render.js';
 
 // Auth Dropin
 import * as authApi from '@dropins/storefront-auth/api.js';
-import AuthCombine from '@dropins/storefront-auth/containers/AuthCombine.js';
+import { AuthCombine } from '@dropins/storefront-auth/containers.js';
 import { render as AuthProvider } from '@dropins/storefront-auth/render.js';
 
 // Account Dropin
-import Addresses from '@dropins/storefront-account/containers/Addresses.js';
-import AddressForm from '@dropins/storefront-account/containers/AddressForm.js';
+import {
+  Addresses,
+  AddressForm,
+} from '@dropins/storefront-account/containers.js';
 import { render as AccountProvider } from '@dropins/storefront-account/render.js';
 
 // Cart Dropin
 import * as cartApi from '@dropins/storefront-cart/api.js';
-import CartSummaryList from '@dropins/storefront-cart/containers/CartSummaryList.js';
-import Coupons from '@dropins/storefront-cart/containers/Coupons.js';
-import GiftCards from '@dropins/storefront-cart/containers/GiftCards.js';
-import GiftOptions from '@dropins/storefront-cart/containers/GiftOptions.js';
-import OrderSummary from '@dropins/storefront-cart/containers/OrderSummary.js';
+import {
+  CartSummaryList,
+  Coupons,
+  GiftCards,
+  GiftOptions,
+  OrderSummary,
+} from '@dropins/storefront-cart/containers.js';
+
 import { render as CartProvider } from '@dropins/storefront-cart/render.js';
 
 // Payment Services Dropin
 import { PaymentMethodCode } from '@dropins/storefront-payment-services/api.js';
 import CreditCard from '@dropins/storefront-payment-services/containers/CreditCard.js';
+import VaultedCreditCard from '@dropins/storefront-payment-services/containers/VaultedCreditCard.js';
 import { render as PaymentServices } from '@dropins/storefront-payment-services/render.js';
 
 // Tools
@@ -324,6 +332,25 @@ export const renderBillToShippingAddress = async (container) => renderContainer(
 );
 
 /**
+ * Resyncs the cart's billing address to what checkout currently shows. Needed when
+ * switching from a saved card back to a new payment method, since the saved card can
+ * overwrite the cart's billing address server-side while it is selected.
+ * @param {boolean} isBillToShipping - Whether the "bill to shipping" checkbox is checked
+ * @returns {void}
+ */
+export const resyncBillingAddress = (isBillToShipping) => {
+  if (isBillToShipping) {
+    checkoutApi.setBillingAddress({ sameAsShipping: true });
+    return;
+  }
+
+  const billingFormValues = events.lastPayload('checkout/addresses/billing');
+  if (billingFormValues) {
+    setAddressOnCart({ type: 'billing' })(billingFormValues);
+  }
+};
+
+/**
  * Renders available shipping methods with selection interface
  * @param {HTMLElement} container - DOM element to render shipping methods in
  * @returns {Promise<Object>} - The rendered shipping methods component
@@ -369,6 +396,20 @@ export const renderPaymentMethods = async (container) => renderContainer(
         },
         [PaymentMethodCode.FASTLANE]: {
           enabled: false,
+        },
+      },
+      StoredMethods: {
+        [PaymentMethodCode.VAULT]: {
+          tokenCode: PaymentMethodCode.CREDIT_CARD,
+          render: (ctx) => {
+            const $vaultedCard = document.createElement('div');
+
+            PaymentServices.render(VaultedCreditCard, {
+              tokenDetails: ctx.details,
+            })($vaultedCard);
+
+            ctx.replaceHTML($vaultedCard);
+          },
         },
       },
     },
