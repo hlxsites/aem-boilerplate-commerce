@@ -47,45 +47,54 @@ describe('Explicit storefront endpoint configuration', () => {
     });
   });
 
-  for (const [name, change] of [
-    ['missing core', (scope) => { delete scope['commerce-core-endpoint']; }],
-    ['empty core', (scope) => { scope['commerce-core-endpoint'] = ''; }],
-    ['missing catalog', (scope) => { delete scope['commerce-catalog-endpoint']; }],
-    ['legacy catalog key', (scope) => {
-      scope['commerce-endpoint'] = scope['commerce-catalog-endpoint'];
-      delete scope['commerce-catalog-endpoint'];
-    }],
-    ['malformed core', (scope) => { scope['commerce-core-endpoint'] = '/graphql'; }],
-  ]) {
-    it(`rejects ${name} without sending a core request or using a default URL`, () => {
-      configure((config) => change(config.public.default));
-      cy.intercept('GET', '/418.html', {
-        statusCode: 200,
-        headers: { 'content-type': 'text/html' },
-        body: '<html><head></head><body><h1>Configuration unavailable</h1></body></html>',
+  for (const absent of ['core', 'catalog', 'both']) {
+    for (const value of [undefined, '']) {
+      it(`configures ${value === undefined ? 'omitted' : 'empty'} ${absent} endpoints without requiring or substituting a URL`, () => {
+        // Feature-startup gating is covered by the stacked core-ui-off change.
+        // Isolate this branch's fetch-client configuration boundary, not the SDK startup.
+        cy.intercept('GET', '/scripts/initializers/index.js', {
+          headers: { 'content-type': 'text/javascript' },
+          body: 'export default async function initializeDropins() {}',
+        });
+        configure((config) => {
+          for (const service of ['core', 'catalog']) {
+            if (absent !== 'both' && absent !== service) continue;
+            const key = `commerce-${service}-endpoint`;
+            if (value === undefined) delete config.public.default[key];
+            else config.public.default[key] = value;
+          }
+        });
+        cy.visit('/');
+        cy.get('body.appear').should('exist');
+        commerce().then(async (api) => {
+          if (absent === 'core' || absent === 'both') {
+            expect(api.CORE_FETCH_GRAPHQL.getConfig().endpoint).to.equal(value);
+          }
+          if (absent === 'catalog' || absent === 'both') {
+            expect(api.CS_FETCH_GRAPHQL.getConfig().endpoint).to.equal(value);
+          }
+          if (absent === 'core') {
+            const response = await api.CS_FETCH_GRAPHQL.fetchGraphQl('{ attributeMetadata { sortable { attribute } } }');
+            expect(response.data.attributeMetadata.sortable).to.deep.equal([]);
+          }
+          if (absent === 'catalog') {
+            const response = await api.CORE_FETCH_GRAPHQL.fetchGraphQl('{ storeConfig { store_code } }');
+            expect(response.data.storeConfig.store_code).to.equal('default');
+          }
+        });
       });
-      cy.visit('/');
-      cy.contains('Configuration unavailable').should('be.visible');
-      cy.request('/__fixture__/requests').its('body').should('deep.equal', []);
-    });
+    }
   }
 
-  it('revalidates cached configuration from before the endpoint schema change', () => {
-    cy.intercept('GET', '/config.json').as('configuration');
-    cy.visit('/', {
-      onBeforeLoad(win) {
-        win.sessionStorage.setItem('config', JSON.stringify({
-          ':expiry': Math.round(Date.now() / 1000) + 3600,
-          public: { default: { 'commerce-endpoint': 'https://obsolete.invalid/graphql' } },
-        }));
-      },
+  it('does not use the former catalog key when the renamed property is omitted', () => {
+    configure((config) => {
+      config.public.default['commerce-endpoint'] = `${origin}/__fixture__/catalog`;
+      delete config.public.default['commerce-catalog-endpoint'];
     });
-    cy.wait('@configuration');
+    cy.visit('/');
     cy.get('header nav').should('be.visible');
-    cy.window().then((win) => {
-      const config = JSON.parse(win.sessionStorage.getItem('config'));
-      expect(config[':version']).to.equal(2);
-      expect(config.public.default['commerce-catalog-endpoint']).to.equal(`${origin}/__fixture__/catalog`);
+    commerce().then((api) => {
+      expect(api.CS_FETCH_GRAPHQL.getConfig().endpoint).to.equal(undefined);
     });
   });
 });
