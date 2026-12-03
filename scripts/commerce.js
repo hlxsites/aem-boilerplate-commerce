@@ -329,7 +329,7 @@ export async function initializeCommerce() {
   // Initialize Config
   initializeConfig(await getConfigFromSession());
 
-  // Validate both addresses before initializing either service.
+  // Catalog remains required; an absent core address disables the core integration.
   const coreEndpoint = getCoreEndpoint();
   const catalogEndpoint = await commerceEndpointWithQueryParams();
 

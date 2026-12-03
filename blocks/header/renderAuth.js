@@ -5,11 +5,13 @@ import {
   CUSTOMER_FORGOTPASSWORD_PATH,
   rootLink,
 } from '../../scripts/commerce.js';
+import { hasCoreEndpoint } from '../../scripts/endpoints.js';
 
 // ─── Auth Dropdown — dropin initializer ─────────────────────────────────────
 // Called lazily the first time an unauthenticated user opens the auth panel.
 
 export async function initSignIn(container) {
+  if (!hasCoreEndpoint()) throw new Error('Adobe Commerce core integration is not configured');
   const [{ render }, { SignIn }] = await Promise.all([
     import('@dropins/storefront-auth/render.js'),
     import('@dropins/storefront-auth/containers/SignIn.js'),
@@ -25,6 +27,7 @@ export async function initSignIn(container) {
 // Called lazily when the user clicks the Account nav item on mobile.
 
 export async function openAuthModal(triggerElement) {
+  if (!hasCoreEndpoint()) throw new Error('Adobe Commerce core integration is not configured');
   if (getCookie('auth_dropin_firstname')) {
     window.location.href = rootLink(CUSTOMER_ACCOUNT_PATH);
     return;

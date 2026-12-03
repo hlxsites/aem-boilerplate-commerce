@@ -4,8 +4,8 @@ import { events } from '@dropins/tools/event-bus.js';
 import { initializers } from '@dropins/tools/initializer.js';
 import { isAemAssetsEnabled } from '@dropins/tools/lib/aem/assets.js';
 import { getConfigValue, getRootPath } from '@dropins/tools/lib/aem/configs.js';
-import { getCustomerData } from '@dropins/storefront-auth/api.js';
 import { CORE_FETCH_GRAPHQL, CS_FETCH_GRAPHQL, fetchPlaceholders } from '../commerce.js';
+import { hasCoreEndpoint } from '../endpoints.js';
 
 const DROPIN_WEBSITE_COOKIE = 'dropin_website_path';
 const DEFAULT_NLI_CUSTOMER_GROUP_ID = 'b6589fc6ab0dc82cf12099d1c2d40ab994e8410c';
@@ -65,6 +65,7 @@ const fetchCustomerGroupId = async () => {
   }
 
   try {
+    const { getCustomerData } = await import('@dropins/storefront-auth/api.js');
     const customer = await getCustomerData(token);
     if (customer?.groupUid) {
       setCustomerGroupHeader(await sha1Base64(customer.groupUid));
@@ -164,6 +165,10 @@ export default async function initializeDropins() {
   const init = async () => {
     // Set Customer-Group-ID header
     setupCatalogServiceCacheControl();
+    events.enableLogger(true);
+    setupAemAssetsImageParams();
+    await fetchPlaceholders('placeholders/global.json');
+    if (!hasCoreEndpoint()) return;
     if (getConfigValue('adobe-commerce-optimizer')) {
       setupCoreOptimizerHeaders();
       events.on('auth/adobe-commerce-optimizer', setAdobeCommerceOptimizerHeader, { eager: true });
@@ -191,15 +196,6 @@ export default async function initializeDropins() {
     const token = getUserTokenCookie();
     // set auth headers
     setAuthHeaders(!!token);
-
-    // Event Bus Logger
-    events.enableLogger(true);
-
-    // Set up AEM Assets image parameter conversion
-    setupAemAssetsImageParams();
-
-    // Fetch global placeholders
-    await fetchPlaceholders('placeholders/global.json');
 
     // Initialize Global Drop-ins
     await import('./auth.js');
@@ -232,10 +228,11 @@ export default async function initializeDropins() {
   return init();
 }
 
-export function initializeDropin(cb) {
+export function initializeDropin(cb, { requiresCore = true } = {}) {
   let initialized = false;
 
   const init = async (force = false) => {
+    if (requiresCore && !hasCoreEndpoint()) return;
     // prevent re-initialization
     if (initialized && !force) return;
     // initialize drop-in

@@ -29,6 +29,7 @@ import ProductQuantity from '@dropins/storefront-pdp/containers/ProductQuantity.
 import '../../initializers/cart.js';
 
 import { fetchPlaceholders, CS_FETCH_GRAPHQL } from '../../commerce.js';
+import { hasCoreEndpoint } from '../../endpoints.js';
 
 import { loadCSS } from '../../aem.js';
 
@@ -153,6 +154,7 @@ async function updateFreeGiftCartItem(cartItem, { sku, quantity, optionsUIDs }) 
 }
 
 export default async function createMiniPDP(cartItem, onUpdate, onClose) {
+  if (!hasCoreEndpoint()) throw new Error('Adobe Commerce core integration is not configured');
   await loadCSS(
     `${window.hlx.codeBasePath}/scripts/components/commerce-mini-pdp/commerce-mini-pdp.css`,
   );

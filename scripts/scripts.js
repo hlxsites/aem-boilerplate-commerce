@@ -22,6 +22,7 @@ import {
   decorateSections,
   IS_DA,
 } from './commerce.js';
+import { removeCoreFeatures } from './core.js';
 
 /*
  * Trusted Types default policy.
@@ -195,6 +196,7 @@ export function decorateMain(main) {
   decorateLinks(main);
   decorateIcons(main);
   buildAutoBlocks(main);
+  removeCoreFeatures(main);
   decorateSections(main);
   decorateBlocks(main);
   decorateButtons(main);

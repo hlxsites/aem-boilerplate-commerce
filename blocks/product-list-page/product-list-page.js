@@ -6,11 +6,6 @@ import Pagination from '@dropins/storefront-product-discovery/containers/Paginat
 import { render as provider } from '@dropins/storefront-product-discovery/render.js';
 import { Button, Icon, provider as UI } from '@dropins/tools/components.js';
 import { search } from '@dropins/storefront-product-discovery/api.js';
-// Wishlist Dropin
-import { WishlistToggle } from '@dropins/storefront-wishlist/containers/WishlistToggle.js';
-import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
-// Cart Dropin
-import * as cartApi from '@dropins/storefront-cart/api.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 // Event Bus
 import { events } from '@dropins/tools/event-bus.js';
@@ -18,12 +13,15 @@ import { events } from '@dropins/tools/event-bus.js';
 import { readBlockConfig } from '../../scripts/aem.js';
 import { fetchPlaceholders, getProductLink } from '../../scripts/commerce.js';
 import { getSearchStateFromUrl, applySearchStateToUrl } from './search-url.js';
+import { hasCoreEndpoint } from '../../scripts/endpoints.js';
+import loadProductActions from '../../scripts/product-actions.js';
 
 // Initializers
 import '../../scripts/initializers/search.js';
-import '../../scripts/initializers/wishlist.js';
 
 export default async function decorate(block) {
+  const coreEnabled = hasCoreEndpoint();
+  const core = coreEnabled ? await loadProductActions() : null;
   const labels = await fetchPlaceholders();
 
   const config = readBlockConfig(block);
@@ -121,7 +119,7 @@ export default async function decorate(block) {
       'aria-label': addToCartLabel,
       children: labels.Global?.AddProductToCart,
       icon: Icon({ source: 'Cart' }),
-      onClick: () => cartApi.addProductsToCart([{ sku: product.sku, quantity: 1 }]),
+      onClick: () => core.cart.addProductsToCart([{ sku: product.sku, quantity: 1 }]),
       variant: 'primary',
       disabled: !product.inStock,
     })(button);
@@ -173,6 +171,10 @@ export default async function decorate(block) {
           });
         },
         ProductActions: (ctx) => {
+          if (!coreEnabled) {
+            ctx.replaceWith(document.createElement('span'));
+            return;
+          }
           const actionsWrapper = document.createElement('div');
           actionsWrapper.className = 'product-discovery-product-actions';
           // Add to Cart Button
@@ -181,7 +183,7 @@ export default async function decorate(block) {
           // Wishlist Button
           const $wishlistToggle = document.createElement('div');
           $wishlistToggle.classList.add('product-discovery-product-actions__wishlist-toggle');
-          wishlistRender.render(WishlistToggle, {
+          core.wishlistRender.render(core.WishlistToggle, {
             product: ctx.product,
             variant: 'tertiary',
           })($wishlistToggle);

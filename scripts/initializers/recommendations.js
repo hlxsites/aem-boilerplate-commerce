@@ -17,4 +17,4 @@ await initializeDropin(async () => {
 
   // Initialize recommendations
   return initializers.mountImmediately(initialize, { langDefinitions });
-})();
+}, { requiresCore: false })();

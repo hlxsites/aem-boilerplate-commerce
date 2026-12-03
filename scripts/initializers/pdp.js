@@ -77,7 +77,7 @@ await initializeDropin(async () => {
     acdl: true,
     persistURLParams: true,
   });
-})();
+}, { requiresCore: false })();
 
 async function preloadImageMiddleware(data) {
   const image = data?.images?.[0]?.url?.replace(/^https?:/, '');

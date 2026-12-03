@@ -12,7 +12,7 @@
     "check:shards": "node scripts/check-shard-coverage.js",
     "cypress:aco:open": "cypress open --browser chrome --config-file cypress.aco.config.js",
     "cypress:aco:run": "cypress run --config-file cypress.aco.config.js --env grepTags=-@skipAco,grepFilterSpecs=false,grepOmitFiltered=false",
-    "cypress:endpoints:run": "cypress run --browser chrome --config-file cypress.endpoint.config.cjs"
+    "cypress:endpoints:run": "cypress run --config-file cypress.endpoint.config.cjs"
   },
   "author": "Adobe Commerce",
   "license": "Apache License 2.0",

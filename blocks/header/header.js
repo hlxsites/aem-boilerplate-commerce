@@ -13,7 +13,7 @@ import {
   CUSTOMER_LOGIN_PATH,
 } from '../../scripts/commerce.js';
 
-import renderSellerAssistedBuyingBanner from './renderSellerAssistedBuyingBanner.js';
+import { hasCoreEndpoint } from '../../scripts/endpoints.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -171,10 +171,17 @@ function setupSubmenu(navSection) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // Render a banner at the top of the page if seller assisted buying session identified
-  const sellerAssistedBuyingBanner = await renderSellerAssistedBuyingBanner();
-  if (sellerAssistedBuyingBanner && !document.querySelector('.seller-assisted-buying-banner')) {
-    document.body.insertAdjacentElement('afterbegin', sellerAssistedBuyingBanner);
+  const coreEnabled = hasCoreEndpoint();
+  if (coreEnabled) {
+    const { default: renderSellerAssistedBuyingBanner } = await import('./renderSellerAssistedBuyingBanner.js');
+    const sellerAssistedBuyingBanner = await renderSellerAssistedBuyingBanner();
+    if (sellerAssistedBuyingBanner && !document.querySelector('.seller-assisted-buying-banner')) {
+      document.body.insertAdjacentElement('afterbegin', sellerAssistedBuyingBanner);
+    }
+  }
+
+  function onCoreEvent(name, listener, options) {
+    if (coreEnabled) events.on(name, listener, options);
   }
 
   // load nav as fragment
@@ -236,36 +243,36 @@ export default async function decorate(block) {
   const navTools = nav.querySelector('.nav-tools');
 
   /** Wishlist */
-  const wishlist = document.createRange().createContextualFragment(`
+  const wishlist = coreEnabled ? document.createRange().createContextualFragment(`
      <div class="wishlist-wrapper nav-tools-wrapper">
        <button type="button" class="nav-wishlist-button" aria-label="${labels.Global?.Wishlist ?? 'Wishlist'}"></button>
        <div class="wishlist-panel nav-tools-panel"></div>
      </div>
-   `);
+   `) : null;
 
-  navTools.append(wishlist);
+  if (wishlist) navTools.append(wishlist);
 
   const wishlistButton = navTools.querySelector('.nav-wishlist-button');
 
   const wishlistMeta = getMetadata('wishlist');
   const wishlistPath = wishlistMeta ? new URL(wishlistMeta, window.location).pathname : '/wishlist';
 
-  wishlistButton.addEventListener('click', () => {
+  wishlistButton?.addEventListener('click', () => {
     window.location.href = rootLink(wishlistPath);
   });
 
   /** Mini Cart */
   const excludeMiniCartFromPaths = ['/checkout'];
 
-  const minicart = document.createRange().createContextualFragment(`
+  const minicart = coreEnabled ? document.createRange().createContextualFragment(`
      <div class="minicart-wrapper nav-tools-wrapper">
        <button type="button" class="nav-cart-button" aria-label="${labels.Global?.Cart ?? 'Cart'}" aria-haspopup="dialog" aria-expanded="false" aria-controls="minicart-panel"></button>
        <div class="minicart-panel nav-tools-panel" id="minicart-panel"></div>
        <div class="nav-cart-status" role="status" aria-live="polite"></div>
      </div>
-   `);
+   `) : null;
 
-  navTools.append(minicart);
+  if (minicart) navTools.append(minicart);
 
   const minicartPanel = navTools.querySelector('.minicart-panel');
 
@@ -276,7 +283,7 @@ export default async function decorate(block) {
   // `data-count` attribute rendered via CSS and isn't announced on its own.
   const cartStatus = navTools.querySelector('.nav-cart-status');
 
-  if (excludeMiniCartFromPaths.includes(window.location.pathname)) {
+  if (coreEnabled && excludeMiniCartFromPaths.includes(window.location.pathname)) {
     cartButton.style.display = 'none';
   }
 
@@ -353,12 +360,12 @@ export default async function decorate(block) {
     );
   }
 
-  cartButton.addEventListener('click', () => toggleMiniCart(!minicartPanel.classList.contains('nav-tools-panel--show')));
+  cartButton?.addEventListener('click', () => toggleMiniCart(!minicartPanel.classList.contains('nav-tools-panel--show')));
 
   // Cart Item Counter
   let previousCartQuantity;
 
-  events.on('cart/data', (data) => {
+  onCoreEvent('cart/data', (data) => {
     const totalQuantity = data?.totalQuantity ?? 0;
 
     if (totalQuantity) {
@@ -529,7 +536,7 @@ export default async function decorate(block) {
   });
 
   /** Auth Dropdown */
-  const authFrag = document.createRange().createContextualFragment(`
+  const authFrag = coreEnabled ? document.createRange().createContextualFragment(`
     <div class="dropdown-wrapper nav-tools-wrapper">
       <button type="button" class="nav-dropdown-button"
         aria-haspopup="dialog" aria-expanded="false" aria-controls="login-modal">
@@ -541,9 +548,9 @@ export default async function decorate(block) {
           <li><button type="button">Logout</button></li>
         </ul>
       </div>
-    </div>`);
+    </div>`) : null;
 
-  navTools.append(authFrag);
+  if (authFrag) navTools.append(authFrag);
 
   const authPanel = navTools.querySelector('.nav-auth-menu-panel');
   const authButton = navTools.querySelector('.nav-dropdown-button');
@@ -552,7 +559,7 @@ export default async function decorate(block) {
   const authLogoutButton = navTools.querySelector('.authenticated-user-menu > li > button');
 
   // Reflect auth state and react to future changes (login/logout without a page reload).
-  events.on('authenticated', (isAuthenticated) => {
+  onCoreEvent('authenticated', (isAuthenticated) => {
     if (isAuthenticated) {
       authMenuList.style.display = 'block';
       authDropinContainer.style.display = 'none';
@@ -571,7 +578,7 @@ export default async function decorate(block) {
   }, { eager: true });
 
   // Prevent panel clicks from bubbling to the document close-handler.
-  authPanel.addEventListener('click', (e) => e.stopPropagation());
+  authPanel?.addEventListener('click', (e) => e.stopPropagation());
 
   // Lazy-load the SignIn dropin once, only when needed (unauthenticated users opening the panel).
   async function loadAuthPanel() {
@@ -597,9 +604,9 @@ export default async function decorate(block) {
     if (state) authPanel.focus();
   }
 
-  authButton.addEventListener('click', () => toggleAuthPanel(!authPanel.classList.contains('nav-tools-panel--show')));
+  authButton?.addEventListener('click', () => toggleAuthPanel(!authPanel.classList.contains('nav-tools-panel--show')));
 
-  authLogoutButton.addEventListener('click', async () => {
+  authLogoutButton?.addEventListener('click', async () => {
     const { revokeCustomerToken } = await import('@dropins/storefront-auth/api.js');
     await revokeCustomerToken();
     const logoutRedirects = {
@@ -618,7 +625,7 @@ export default async function decorate(block) {
   });
 
   // Mobile nav — convert the Account link to open the auth modal lazily.
-  if (navSections) {
+  if (coreEnabled && navSections) {
     const accountLi = Array.from(
       navSections.querySelectorAll('.default-content-wrapper > ul > li'),
     ).find((li) => li.textContent.includes('Account'));
@@ -654,11 +661,11 @@ export default async function decorate(block) {
         || miniCartElement.innerHTML?.includes('undo-remove-item'));
 
     // For mini cart: if undo is enabled, be more restrictive about when to close
-    const shouldCloseMiniCart = undoEnabled
+    const shouldCloseMiniCart = coreEnabled && (undoEnabled
       ? !minicartPanel.contains(e.target)
       && !cartButton.contains(e.target)
       && !e.target.closest('header')
-      : !minicartPanel.contains(e.target) && !cartButton.contains(e.target);
+      : !minicartPanel.contains(e.target) && !cartButton.contains(e.target));
 
     if (shouldCloseMiniCart) {
       toggleMiniCart(false);
@@ -668,7 +675,7 @@ export default async function decorate(block) {
       toggleSearch(false);
     }
 
-    if (!authPanel.contains(e.target) && !authButton.contains(e.target)) {
+    if (coreEnabled && !authPanel.contains(e.target) && !authButton.contains(e.target)) {
       toggleAuthPanel(false);
     }
   });

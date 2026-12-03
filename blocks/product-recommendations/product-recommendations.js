@@ -6,27 +6,21 @@ import { getConfigValue } from '@dropins/tools/lib/aem/configs.js';
 import { Button, Icon, provider as UI } from '@dropins/tools/components.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 
-// Cart Dropin
-import * as cartApi from '@dropins/storefront-cart/api.js';
-
 // Recommendations Dropin
 import ProductList from '@dropins/storefront-recommendations/containers/ProductList.js';
 import { render as provider } from '@dropins/storefront-recommendations/render.js';
 import { publishRecsItemAddToCartClick } from '@dropins/storefront-recommendations/api.js';
-
-// Wishlist Dropin
-import { WishlistToggle } from '@dropins/storefront-wishlist/containers/WishlistToggle.js';
-import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
 
 // Block-level
 import { readBlockConfig } from '../../scripts/aem.js';
 import {
   fetchPlaceholders, getProductLink, getStoreIdentifier, isConsentGranted,
 } from '../../scripts/commerce.js';
+import { hasCoreEndpoint } from '../../scripts/endpoints.js';
+import loadProductActions from '../../scripts/product-actions.js';
 
 // Initializers
 import '../../scripts/initializers/recommendations.js';
-import '../../scripts/initializers/wishlist.js';
 
 const isMobile = window.matchMedia('only screen and (max-width: 900px)').matches;
 
@@ -119,6 +113,8 @@ export function getPurchaseHistory() {
 }
 
 export default async function decorate(block) {
+  const coreEnabled = hasCoreEndpoint();
+  const core = coreEnabled ? await loadProductActions() : null;
   const labels = await fetchPlaceholders();
 
   // Hide configuration rows if they exist
@@ -210,7 +206,7 @@ export default async function decorate(block) {
 
       const requestContext = {
         currentProduct,
-        cartSkus: consented ? context.cartSkus : undefined,
+        cartSkus: coreEnabled && consented ? context.cartSkus : undefined,
         userViewHistory: getProductViewHistory(),
         userPurchaseHistory: getPurchaseHistory(),
       };
@@ -227,6 +223,10 @@ export default async function decorate(block) {
           ...requestContext,
           slots: {
             Footer: (ctx) => {
+              if (!coreEnabled) {
+                ctx.replaceWith(document.createElement('span'));
+                return;
+              }
               const wrapper = document.createElement('div');
               wrapper.className = 'footer__wrapper';
 
@@ -241,7 +241,7 @@ export default async function decorate(block) {
                   icon: Icon({ source: 'Cart' }),
                   onClick: ctx.item.inStock
                     ? (event) => {
-                      cartApi.addProductsToCart([
+                      core.cart.addProductsToCart([
                         { sku: ctx.item.sku, quantity: 1 },
                       ]);
                       // Prevent the click event from bubbling up to the parent span
@@ -281,7 +281,7 @@ export default async function decorate(block) {
               $wishlistToggle.classList.add('footer__button--wishlist-toggle');
 
               // Render Icon
-              wishlistRender.render(WishlistToggle, {
+              core.wishlistRender.render(core.WishlistToggle, {
                 product: ctx.item,
               })($wishlistToggle);
 
@@ -415,13 +415,16 @@ export default async function decorate(block) {
     updateContext({ cartSkus });
   }
 
-  events.on('cart/data', handleCartChanges, { eager: true });
+  if (coreEnabled) events.on('cart/data', handleCartChanges, { eager: true });
 
   window.adobeDataLayer.push((dl) => {
     dl.addEventListener('adobeDataLayer:change', handlePageTypeChanges, { path: 'pageContext' });
     dl.addEventListener('adobeDataLayer:change', handleProductChanges, { path: 'productContext' });
     dl.addEventListener('adobeDataLayer:change', handleCategoryChanges, { path: 'categoryContext' });
   });
+
+  // Catalog recommendations must not depend on cart initialization to start loading.
+  debouncedLoadRecommendation();
 
   if (isMobile) {
     const section = block.closest('.section');

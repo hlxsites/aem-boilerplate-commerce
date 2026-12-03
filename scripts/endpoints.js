@@ -1,7 +1,8 @@
 import { getConfigValue } from '@dropins/tools/lib/aem/configs.js';
 
-function getEndpoint(key) {
+function getEndpoint(key, optional = false) {
   const value = getConfigValue(key);
+  if (optional && (value == null || (typeof value === 'string' && !value.trim()))) return '';
   if (typeof value !== 'string' || !value.trim()) {
     throw new Error(`Missing "${key}" in Storefront Configuration`);
   }
@@ -23,5 +24,9 @@ export function getCatalogEndpoint() {
 }
 
 export function getCoreEndpoint() {
-  return getEndpoint('commerce-core-endpoint');
+  return getEndpoint('commerce-core-endpoint', true);
+}
+
+export function hasCoreEndpoint() {
+  return !!getCoreEndpoint();
 }

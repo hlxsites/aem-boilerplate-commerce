@@ -48,8 +48,6 @@ describe('Explicit storefront endpoint configuration', () => {
   });
 
   for (const [name, change] of [
-    ['missing core', (scope) => { delete scope['commerce-core-endpoint']; }],
-    ['empty core', (scope) => { scope['commerce-core-endpoint'] = ''; }],
     ['missing catalog', (scope) => { delete scope['commerce-catalog-endpoint']; }],
     ['legacy catalog key', (scope) => {
       scope['commerce-endpoint'] = scope['commerce-catalog-endpoint'];

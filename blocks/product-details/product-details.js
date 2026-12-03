@@ -9,10 +9,6 @@ import { events } from '@dropins/tools/event-bus.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 import * as pdpApi from '@dropins/storefront-pdp/api.js';
 import { render as pdpRendered } from '@dropins/storefront-pdp/render.js';
-import { render as wishlistRender } from '@dropins/storefront-wishlist/render.js';
-
-import { WishlistToggle } from '@dropins/storefront-wishlist/containers/WishlistToggle.js';
-import { WishlistAlert } from '@dropins/storefront-wishlist/containers/WishlistAlert.js';
 
 // Containers
 import ProductHeader from '@dropins/storefront-pdp/containers/ProductHeader.js';
@@ -28,11 +24,11 @@ import ProductCustomizableOptions from '@dropins/storefront-pdp/containers/Produ
 
 // Libs
 import { rootLink, fetchPlaceholders } from '../../scripts/commerce.js';
+import { hasCoreEndpoint } from '../../scripts/endpoints.js';
+import loadProductActions from '../../scripts/product-actions.js';
 
 // Initializers
 import { IMAGES_SIZES } from '../../scripts/initializers/pdp.js';
-import '../../scripts/initializers/cart.js';
-import '../../scripts/initializers/wishlist.js';
 
 // Function to update the Add to Cart button text and its accessible name
 function updateAddToCartButtonText(addToCartInstance, inCart, labels, productName) {
@@ -59,6 +55,8 @@ function formatNumericAttributeValue(value) {
 }
 
 export default async function decorate(block) {
+  const coreEnabled = hasCoreEndpoint();
+  const core = coreEnabled ? await loadProductActions() : null;
   const eventProduct = events.lastPayload('pdp/data') ?? null;
   // bug: the pdp sends an object with event data even if product is not found.
   let product = eventProduct?.sku ? eventProduct : null;
@@ -87,16 +85,15 @@ export default async function decorate(block) {
         <div class="product-details__price"></div>
         <div class="product-details__gallery"></div>
         <div class="product-details__short-description"></div>
-        <div class="product-details__gift-card-options"></div>
-        <div class="product-details__customizable-options"></div>
+        ${coreEnabled ? '<div class="product-details__gift-card-options"></div><div class="product-details__customizable-options"></div>' : ''}
         <div class="product-details__configuration">
           <div class="product-details__options"></div>
-          <div class="product-details__quantity"></div>
+          ${coreEnabled ? `<div class="product-details__quantity"></div>
           <div class="product-details__buttons">
             <div class="product-details__buttons__add-to-cart"></div>
             <div class="product-details__buttons__add-to-wishlist"></div>
           </div>
-          <div class="product-details__add-to-cart-status" role="status" aria-live="polite"></div>
+          <div class="product-details__add-to-cart-status" role="status" aria-live="polite"></div>` : ''}
         </div>
         <div class="product-details__description"></div>
         <div class="product-details__attributes"></div>
@@ -215,13 +212,13 @@ export default async function decorate(block) {
     })($options),
 
     // Configuration  Quantity
-    pdpRendered.render(ProductQuantity, {})($quantity),
+    coreEnabled ? pdpRendered.render(ProductQuantity, {})($quantity) : null,
 
     // Configuration  Gift Card Options
-    pdpRendered.render(ProductGiftCardOptions, {})($giftCardOptions),
+    coreEnabled ? pdpRendered.render(ProductGiftCardOptions, {})($giftCardOptions) : null,
 
     // Configuration  Customizable Options
-    pdpRendered.render(ProductCustomizableOptions, {})($customizableOptions),
+    coreEnabled ? pdpRendered.render(ProductCustomizableOptions, {})($customizableOptions) : null,
 
     // Description
     pdpRendered.render(ProductDescription, {})($description),
@@ -232,10 +229,26 @@ export default async function decorate(block) {
     })($attributes),
 
     // Wishlist button - WishlistToggle Container
-    wishlistRender.render(WishlistToggle, {
+    coreEnabled ? core.wishlistRender.render(core.WishlistToggle, {
       product,
-    })($wishlistToggleBtn),
+    })($wishlistToggleBtn) : null,
   ]);
+  events.on('commerce/customer-context', async () => {
+    if (!product?.sku) {
+      return;
+    }
+
+    const values = pdpApi.getProductConfigurationValues();
+    const refreshedProduct = await pdpApi.fetchProductData(product.sku, {
+      optionsUIDs: values?.optionsUIDs,
+    });
+
+    if (refreshedProduct) {
+      events.emit('pdp/data', refreshedProduct);
+    }
+  });
+
+  if (!coreEnabled) return;
 
   // Configuration – Button - Add to Cart
   const getProductName = () => product?.name || product?.sku;
@@ -361,8 +374,9 @@ export default async function decorate(block) {
     }
   }, { eager: true });
 
-  events.on('wishlist/alert', ({ action, item }) => {
-    wishlistRender.render(WishlistAlert, {
+  events.on('wishlist/alert', async ({ action, item }) => {
+    const { WishlistAlert } = await import('@dropins/storefront-wishlist/containers/WishlistAlert.js');
+    core.wishlistRender.render(WishlistAlert, {
       action,
       item,
       routeToWishlist,
@@ -398,23 +412,6 @@ export default async function decorate(block) {
     },
     { eager: true },
   );
-
-  events.on('commerce/customer-context', async () => {
-    if (!product?.sku) {
-      return;
-    }
-
-    const values = pdpApi.getProductConfigurationValues();
-    const refreshedProduct = await pdpApi.fetchProductData(product.sku, {
-      optionsUIDs: values?.optionsUIDs,
-    });
-
-    if (refreshedProduct) {
-      events.emit('pdp/data', refreshedProduct);
-    }
-  });
-
-  return Promise.resolve();
 }
 
 /**
