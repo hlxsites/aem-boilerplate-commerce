@@ -217,7 +217,8 @@ async function loadEager(doc) {
       await loadCommerceEager();
     } catch (e) {
       console.error('Error initializing commerce configuration:', e);
-      loadErrorPage(418);
+      await loadErrorPage(418);
+      return false;
     }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
@@ -231,6 +232,7 @@ async function loadEager(doc) {
   } catch (e) {
     // do nothing
   }
+  return true;
 }
 
 /**
@@ -265,7 +267,7 @@ function loadDelayed() {
 }
 
 async function loadPage() {
-  await loadEager(document);
+  if (!await loadEager(document)) return;
   await loadLazy(document);
   loadDelayed();
 }

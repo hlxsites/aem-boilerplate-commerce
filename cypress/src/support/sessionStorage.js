@@ -11,7 +11,7 @@
 //     "public": {
 //       "default": {
 //         "commerce-core-endpoint": "https://mcstaging.aemshop.net/graphql",
-//         "commerce-endpoint": "https://catalog-service-sandbox.adobe.io/graphql",
+//         "commerce-catalog-endpoint": "https://catalog-service-sandbox.adobe.io/graphql",
 //         "headers": {
 //           "all": {
 //             "Store": "default"

@@ -1,7 +1,6 @@
 import { getCookie } from '@dropins/tools/lib.js';
 import {
   getHeaders,
-  getConfigValue,
   getRootPath,
   initializeConfig,
   getListOfRootPaths,
@@ -14,6 +13,7 @@ import {
   readBlockConfig,
 } from './aem.js';
 import initializeDropins from './initializers/index.js';
+import { getCatalogEndpoint, getCoreEndpoint } from './endpoints.js';
 
 let consentGranted = false;
 
@@ -329,12 +329,16 @@ export async function initializeCommerce() {
   // Initialize Config
   initializeConfig(await getConfigFromSession());
 
+  // Validate both addresses before initializing either service.
+  const coreEndpoint = getCoreEndpoint();
+  const catalogEndpoint = await commerceEndpointWithQueryParams();
+
   // Set Fetch GraphQL (Core)
-  CORE_FETCH_GRAPHQL.setEndpoint(getConfigValue('commerce-core-endpoint') || await getConfigValue('commerce-endpoint'));
+  CORE_FETCH_GRAPHQL.setEndpoint(coreEndpoint);
   CORE_FETCH_GRAPHQL.setFetchGraphQlHeaders((prev) => ({ ...prev, ...getHeaders('all') }));
 
   // Set Fetch GraphQL (Catalog Service)
-  CS_FETCH_GRAPHQL.setEndpoint(await commerceEndpointWithQueryParams());
+  CS_FETCH_GRAPHQL.setEndpoint(catalogEndpoint);
   CS_FETCH_GRAPHQL.setFetchGraphQlHeaders((prev) => ({ ...prev, ...getHeaders('cs') }));
 
   return initializeDropins();
@@ -578,7 +582,8 @@ export async function getConfigFromSession() {
 
     const parsedConfig = JSON.parse(configJSON);
     if (
-      !parsedConfig[':expiry']
+      parsedConfig[':version'] !== 2
+      || !parsedConfig[':expiry']
       || parsedConfig[':expiry'] < Math.round(Date.now() / 1000)
     ) {
       throw new Error('Config expired');
@@ -589,6 +594,7 @@ export async function getConfigFromSession() {
     if (!config.ok) throw new Error('Failed to fetch config');
     const configJSON = await config.json();
     configJSON[':expiry'] = Math.round(Date.now() / 1000) + 7200;
+    configJSON[':version'] = 2;
     window.sessionStorage.setItem('config', JSON.stringify(configJSON));
     return configJSON;
   }
@@ -620,7 +626,7 @@ function createHashFromObject(obj, length = 5) {
  * @returns {Promise<URL>} A promise that resolves to the endpoint URL with query parameters
  */
 export async function commerceEndpointWithQueryParams() {
-  const urlWithQueryParams = new URL(getConfigValue('commerce-endpoint'));
+  const urlWithQueryParams = new URL(getCatalogEndpoint());
   const headers = getHeaders('cs');
   const shortHash = createHashFromObject(headers);
   urlWithQueryParams.searchParams.append('cb', shortHash);

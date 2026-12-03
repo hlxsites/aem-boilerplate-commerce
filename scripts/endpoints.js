@@ -1,0 +1,27 @@
+import { getConfigValue } from '@dropins/tools/lib/aem/configs.js';
+
+function getEndpoint(key) {
+  const value = getConfigValue(key);
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`Missing "${key}" in Storefront Configuration`);
+  }
+  const endpoint = value.trim();
+  let url;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    throw new Error(`"${key}" must be an absolute HTTP(S) URL`);
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    throw new Error(`"${key}" must be an absolute HTTP(S) URL`);
+  }
+  return endpoint;
+}
+
+export function getCatalogEndpoint() {
+  return getEndpoint('commerce-catalog-endpoint');
+}
+
+export function getCoreEndpoint() {
+  return getEndpoint('commerce-core-endpoint');
+}

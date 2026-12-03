@@ -5,7 +5,7 @@ const MAGENTO_ENVIRONMENT_ID_KEY = 'public.default.headers.cs.Magento-Environmen
 const MAGENTO_API_KEY_KEY = 'public.default.headers.cs.x-api-key';
 const ASSETS_ENABLED_KEY = 'public.default.commerce-assets-enabled';
 const COMMERCE_CORE_ENDPOINT_KEY = 'public.default.commerce-core-endpoint';
-const COMMERCE_ENDPOINT_KEY = 'public.default.commerce-endpoint';
+const COMMERCE_CATALOG_ENDPOINT_KEY = 'public.default.commerce-catalog-endpoint';
 
 describe('AEM Assets enabled', { tags: ["@skipSaas", "@skipPaas", "@skipAco"] }, () => {
   let aemAssetsEnvironment;
@@ -27,7 +27,7 @@ describe('AEM Assets enabled', { tags: ["@skipSaas", "@skipPaas", "@skipAco"] },
       Cypress._.set(config, MAGENTO_ENVIRONMENT_ID_KEY, envConfig.credentials.magentoEnvironmentId)
       Cypress._.set(config, MAGENTO_API_KEY_KEY, envConfig.credentials.xPublicApiKey)
       Cypress._.set(config, COMMERCE_CORE_ENDPOINT_KEY, envConfig.commerceConfig.coreEndpoint)
-      Cypress._.set(config, COMMERCE_ENDPOINT_KEY, envConfig.commerceConfig.endpoint)
+      Cypress._.set(config, COMMERCE_CATALOG_ENDPOINT_KEY, envConfig.commerceConfig.endpoint)
       Cypress._.set(config, ASSETS_ENABLED_KEY, 'true')
 
       return config

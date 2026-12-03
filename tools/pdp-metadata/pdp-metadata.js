@@ -40,16 +40,16 @@ function mergeStoreConfig(defaultConfig, storeConfig) {
     mergedConfig.headers = deepMerge(mergedConfig.headers || {}, storeConfig.headers);
   }
 
-  // Override commerce-endpoint if defined
-  if (storeConfig['commerce-endpoint']) {
-    mergedConfig['commerce-endpoint'] = storeConfig['commerce-endpoint'];
+  // Override the catalog endpoint if defined
+  if (storeConfig['commerce-catalog-endpoint']) {
+    mergedConfig['commerce-catalog-endpoint'] = storeConfig['commerce-catalog-endpoint'];
   }
 
   return mergedConfig;
 }
 
 export async function commerceEndpointWithQueryParams(config) {
-  const urlWithQueryParams = new URL(config['commerce-endpoint']);
+  const urlWithQueryParams = new URL(config['commerce-catalog-endpoint']);
   // Set some query parameters for use as a cache-buster. No other purpose.
   const hash = createHashFromObject(config.headers?.cs ?? {});
   urlWithQueryParams.searchParams.append('cb', hash);

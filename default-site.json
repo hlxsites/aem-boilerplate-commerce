@@ -26,7 +26,7 @@
   "public": {
     "default": {
       "commerce-core-endpoint": "{ENDPOINT}",
-      "commerce-endpoint": "{CS_ENDPOINT}",
+      "commerce-catalog-endpoint": "{CS_ENDPOINT}",
       "headers": {
         "all": {
           "Store": "default"

@@ -2,7 +2,7 @@
   "public": {
     "default": {
       "commerce-core-endpoint": "https://www.aemshop.net/graphql",
-      "commerce-endpoint": "https://www.aemshop.net/cs-graphql",
+      "commerce-catalog-endpoint": "https://www.aemshop.net/cs-graphql",
       "commerce-assets-enabled": true,
       "commerce-free-gifts-enabled": true,
       "headers": {
