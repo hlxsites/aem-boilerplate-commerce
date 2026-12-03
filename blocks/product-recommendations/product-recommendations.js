@@ -7,9 +7,12 @@ import { Button, Icon, provider as UI } from '@dropins/tools/components.js';
 import { tryRenderAemAssetsImage } from '@dropins/tools/lib/aem/assets.js';
 
 // Recommendations Dropin
-import ProductList from '@dropins/storefront-recommendations/containers/ProductList.js';
+import { ProductList } from '@dropins/storefront-recommendations/containers.js';
 import { render as provider } from '@dropins/storefront-recommendations/render.js';
 import { publishRecsItemAddToCartClick } from '@dropins/storefront-recommendations/api.js';
+
+// Ratings & Reviews Dropin
+import { config } from '@dropins/storefront-ratings-reviews/api.js';
 
 // Block-level
 import { readBlockConfig } from '../../scripts/aem.js';
@@ -21,6 +24,14 @@ import loadProductActions from '../../scripts/product-actions.js';
 
 // Initializers
 import '../../scripts/initializers/recommendations.js';
+
+const reviewsEnabled = (hasCoreEndpoint()
+  ? import('../../scripts/initializers/ratings-reviews.js') : Promise.resolve())
+  .then(() => hasCoreEndpoint() && config.getConfig()?.isProductReviewsEnabled === true)
+  .catch((error) => {
+    console.error('Unable to initialize recommendation ratings:', error);
+    return false;
+  });
 
 const isMobile = window.matchMedia('only screen and (max-width: 900px)').matches;
 
@@ -146,6 +157,23 @@ export default async function decorate(block) {
   let reloadPending = false;
   let consented = isConsentGranted();
 
+  // Get data from the event bus to set publish events
+  let recommendationUnitData = null;
+  events.on(
+    'recommendations/data',
+    (data) => {
+      // Check if the incoming recommendation data matches the current block's label or recid
+      if (data?.[0]?.items?.length) {
+        // Match by configured label when present; otherwise, use the unit ID.
+        const matches = label ? data[0].label === label : data[0].unitId === recid;
+        if (matches) {
+          [recommendationUnitData] = data;
+        }
+      }
+    },
+    { eager: true },
+  );
+
   async function loadRecommendation(
     context,
     isVisible,
@@ -170,20 +198,6 @@ export default async function decorate(block) {
     isLoading = true;
 
     const createProductLink = (item) => getProductLink(item.urlKey, item.sku);
-
-    let recommendationsData = null;
-
-    // Get data from the event bus to set publish events
-    events.on(
-      'recommendations/data',
-      (data) => {
-        recommendationsData = data;
-        if (data?.items?.length) {
-          recommendationsData = data;
-        }
-      },
-      { eager: true },
-    );
 
     try {
       const skuFromConfig = !!currentsku;
@@ -221,6 +235,7 @@ export default async function decorate(block) {
           label,
           recId: recid,
           ...requestContext,
+          showRatings: coreEnabled && config.getConfig()?.isProductReviewsEnabled === true,
           slots: {
             Footer: (ctx) => {
               if (!coreEnabled) {
@@ -248,13 +263,8 @@ export default async function decorate(block) {
                       // to avoid triggering the recs-item-click event
                       event.stopPropagation();
                       // Publish ACDL event for add to cart click
-                      const recommendationUnit = recommendationsData?.find(
-                        (unit) => unit.items?.some(
-                          (unitItem) => unitItem.sku === ctx.item.sku,
-                        ),
-                      );
                       publishRecsItemAddToCartClick({
-                        recommendationUnit,
+                        recommendationUnit: recommendationUnitData,
                         pagePlacement: 'product-list',
                         yOffsetTop: addToCart.getBoundingClientRect().top ?? 0,
                         yOffsetBottom:
@@ -310,6 +320,14 @@ export default async function decorate(block) {
           },
         })($wrapper),
       ]);
+      const currentList = recommendationList;
+      reviewsEnabled.then((showRatings) => {
+        if (block.isConnected && recommendationList === currentList) {
+          currentList.setProps((previous) => ({ ...previous, showRatings }));
+        }
+      }).catch((error) => {
+        console.error('Unable to update recommendation ratings:', error);
+      });
     } finally {
       isLoading = false;
       if (reloadPending) {

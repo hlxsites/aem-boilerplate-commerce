@@ -12,12 +12,14 @@ const CORE_BLOCKS = [
   'commerce-orders-list', 'commerce-return-header', 'commerce-returns-list',
   'commerce-search-order', 'commerce-seller-assisted-buying-activity',
   'commerce-seller-assisted-buying-settings', 'commerce-shipping-status', 'commerce-wishlist',
+  'commerce-customer-reviews', 'commerce-invoice-details', 'commerce-order-invoices',
+  'product-reviews',
 ];
 const CORE_SELECTOR = CORE_BLOCKS.map((name) => `.${name}`).join(',');
 const CORE_PATHS = [
   '/cart', '/mini-cart', '/checkout', '/wishlist', '/customer',
   '/order-status', '/order-details', '/return-details', '/create-return',
-  '/sales/guest/view', '/sales/order/view',
+  '/sales/guest/view', '/sales/order/view', '/invoice-details',
 ];
 
 function isCoreLink(anchor) {

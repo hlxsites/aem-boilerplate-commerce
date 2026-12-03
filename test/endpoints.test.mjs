@@ -17,7 +17,7 @@ globalThis.window = {
 };
 globalThis.document = { body: { classList: { toggle() {} } } };
 const { initializeConfig } = await import('@dropins/tools/lib/aem/configs.js');
-const { getCatalogEndpoint, getCoreEndpoint, hasCoreEndpoint } = await import('../scripts/endpoints.js');
+const { hasCoreEndpoint } = await import('../scripts/endpoints.js');
 const catalog = 'https://catalog.example/graphql';
 const core = 'https://core.example/graphql';
 
@@ -26,63 +26,38 @@ function configure(values = {}, scopes = {}, pathname = '/') {
   initializeConfig({ public: { default: values, ...scopes } });
 }
 
-test('routes distinct catalog and core endpoints independently', () => {
-  configure({ 'commerce-catalog-endpoint': catalog, 'commerce-core-endpoint': core });
-  assert.equal(getCatalogEndpoint(), catalog);
-  assert.equal(getCoreEndpoint(), core);
+test('enables core independently of catalog endpoint and optimizer mode', () => {
+  for (const optimizer of [true, false]) {
+    configure({ 'commerce-core-endpoint': core, 'adobe-commerce-optimizer': optimizer });
+    assert.equal(hasCoreEndpoint(), true);
+  }
 });
 
-test('allows equal explicit endpoints for ACCS and optimizer catalog context', () => {
-  configure({
-    'commerce-catalog-endpoint': core,
-    'commerce-core-endpoint': core,
-    'adobe-commerce-optimizer': true,
-  });
-  assert.equal(getCatalogEndpoint(), core);
-  assert.equal(getCoreEndpoint(), core);
-});
-
-test('trims endpoint values and allows local HTTP backends', () => {
-  configure({ 'commerce-catalog-endpoint': ` ${catalog} `, 'commerce-core-endpoint': ' http://localhost:9000/graphql ' });
-  assert.equal(getCatalogEndpoint(), catalog);
-  assert.equal(getCoreEndpoint(), 'http://localhost:9000/graphql');
-});
-
-test('does not accept the former catalog key or infer core from catalog', () => {
-  configure({ 'commerce-endpoint': catalog, 'commerce-core-endpoint': core });
-  assert.throws(getCatalogEndpoint, /Missing "commerce-catalog-endpoint"/);
-  configure({ 'commerce-catalog-endpoint': catalog });
-  assert.equal(getCoreEndpoint(), '');
+test('does not infer core availability from a catalog endpoint or legacy key', () => {
+  configure({ 'commerce-catalog-endpoint': catalog, 'commerce-endpoint': catalog });
   assert.equal(hasCoreEndpoint(), false);
 });
 
-test('rejects empty and malformed configured endpoints', () => {
-  for (const value of [undefined, '', '  ', null, 42]) {
-    configure({ 'commerce-catalog-endpoint': value, 'commerce-core-endpoint': value });
-    assert.throws(getCatalogEndpoint, /Missing "commerce-catalog-endpoint"/);
-    if (value === 42) assert.throws(getCoreEndpoint, /Missing "commerce-core-endpoint"/);
-    else assert.equal(getCoreEndpoint(), '');
+test('disables absent and whitespace-only core without validating endpoint syntax', () => {
+  for (const value of [undefined, '', '  ', null]) {
+    configure({ 'commerce-core-endpoint': value });
+    assert.equal(hasCoreEndpoint(), false);
   }
-  for (const value of ['/graphql', 'invalid', 'javascript:alert(1)', 'file:///graphql']) {
-    configure({ 'commerce-catalog-endpoint': value, 'commerce-core-endpoint': value });
-    assert.throws(getCatalogEndpoint, /absolute HTTP\(S\) URL/);
-    assert.throws(getCoreEndpoint, /absolute HTTP\(S\) URL/);
-  }
+  configure({ 'commerce-core-endpoint': ' http://localhost:9000/graphql ' });
+  assert.equal(hasCoreEndpoint(), true);
 });
 
-test('uses the selected store scope without leaking a default endpoint', () => {
+test('honors an explicit empty store override and inherited core values', () => {
   configure(
     { 'commerce-catalog-endpoint': catalog, 'commerce-core-endpoint': core },
-    { '/catalog': { 'commerce-catalog-endpoint': 'https://other.example/graphql', 'commerce-core-endpoint': '' } },
+    { '/catalog': { 'commerce-core-endpoint': '' } },
     '/catalog/product',
   );
-  assert.equal(getCatalogEndpoint(), 'https://other.example/graphql');
-  assert.equal(getCoreEndpoint(), '');
   assert.equal(hasCoreEndpoint(), false);
   configure(
     { 'commerce-catalog-endpoint': catalog, 'commerce-core-endpoint': core },
     { '/shop': { 'commerce-catalog-endpoint': catalog } },
     '/shop/product',
   );
-  assert.equal(getCoreEndpoint(), core);
+  assert.equal(hasCoreEndpoint(), true);
 });

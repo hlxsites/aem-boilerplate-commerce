@@ -6,7 +6,7 @@ export default async function loadProductActions() {
   const [cart, { render: wishlistRender }, { WishlistToggle }] = await Promise.all([
     import('@dropins/storefront-cart/api.js'),
     import('@dropins/storefront-wishlist/render.js'),
-    import('@dropins/storefront-wishlist/containers/WishlistToggle.js'),
+    import('@dropins/storefront-wishlist/containers.js'),
     import('./initializers/cart.js'),
     import('./initializers/wishlist.js'),
   ]);

@@ -1,5 +1,5 @@
 const origin = 'http://127.0.0.1:3100';
-const controls = '.nav-cart-button, .nav-dropdown-button, .nav-wishlist-button, .product-details__buttons, .product-details__quantity, .product-discovery-product-actions, .footer__button--add-to-cart, .footer__button--wishlist-toggle';
+const controls = '.nav-cart-button, .nav-dropdown-button, .nav-wishlist-button, .product-details__buttons, .product-details__quantity, .product-details__rating, .product-discovery-product-actions, .footer__button--add-to-cart, .footer__button--wishlist-toggle';
 const coreQuery = /\b(storeConfig|recaptchaFormConfig|commerceOptimizer|customerCart|createEmptyCart|createGuestCart|addProductsToCart|generateCustomerToken|customer)\b/;
 
 function configure(change = () => {}) {
@@ -36,6 +36,8 @@ const coreBlocks = [
   'commerce-orders-list', 'commerce-return-header', 'commerce-returns-list',
   'commerce-search-order', 'commerce-seller-assisted-buying-activity',
   'commerce-seller-assisted-buying-settings', 'commerce-shipping-status', 'commerce-wishlist',
+  'commerce-customer-reviews', 'commerce-invoice-details', 'commerce-order-invoices',
+  'product-reviews',
 ];
 
 describe('Catalog-only storefront', () => {

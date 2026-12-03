@@ -1,6 +1,7 @@
 import { getCookie } from '@dropins/tools/lib.js';
 import {
   getHeaders,
+  getConfigValue,
   getRootPath,
   initializeConfig,
   getListOfRootPaths,
@@ -13,7 +14,6 @@ import {
   readBlockConfig,
 } from './aem.js';
 import initializeDropins from './initializers/index.js';
-import { getCatalogEndpoint, getCoreEndpoint } from './endpoints.js';
 
 let consentGranted = false;
 
@@ -71,6 +71,7 @@ export const PRIVACY_POLICY_PATH = '/privacy-policy';
 // GUEST PATHS
 export const ORDER_STATUS_PATH = '/order-status';
 export const ORDER_DETAILS_PATH = '/order-details';
+export const INVOICE_DETAILS_PATH = '/invoice-details';
 export const RETURN_DETAILS_PATH = '/return-details';
 export const CREATE_RETURN_PATH = '/create-return';
 export const SALES_GUEST_VIEW_PATH = '/sales/guest/view/';
@@ -85,6 +86,7 @@ export const CUSTOMER_RETURNS_PATH = `${CUSTOMER_PATH}/returns`;
 export const CUSTOMER_ADDRESS_PATH = `${CUSTOMER_PATH}/address`;
 export const CUSTOMER_LOGIN_PATH = `${CUSTOMER_PATH}/login`;
 export const CUSTOMER_ACCOUNT_PATH = `${CUSTOMER_PATH}/account`;
+export const CUSTOMER_REVIEWS_PATH = `${CUSTOMER_PATH}/reviews`;
 export const CUSTOMER_FORGOTPASSWORD_PATH = `${CUSTOMER_PATH}/forgotpassword`;
 export const SALES_ORDER_VIEW_PATH = '/sales/order/view/';
 
@@ -329,16 +331,12 @@ export async function initializeCommerce() {
   // Initialize Config
   initializeConfig(await getConfigFromSession());
 
-  // Catalog remains required; an absent core address disables the core integration.
-  const coreEndpoint = getCoreEndpoint();
-  const catalogEndpoint = await commerceEndpointWithQueryParams();
-
   // Set Fetch GraphQL (Core)
-  CORE_FETCH_GRAPHQL.setEndpoint(coreEndpoint);
+  CORE_FETCH_GRAPHQL.setEndpoint(getConfigValue('commerce-core-endpoint'));
   CORE_FETCH_GRAPHQL.setFetchGraphQlHeaders((prev) => ({ ...prev, ...getHeaders('all') }));
 
   // Set Fetch GraphQL (Catalog Service)
-  CS_FETCH_GRAPHQL.setEndpoint(catalogEndpoint);
+  CS_FETCH_GRAPHQL.setEndpoint(await commerceEndpointWithQueryParams());
   CS_FETCH_GRAPHQL.setFetchGraphQlHeaders((prev) => ({ ...prev, ...getHeaders('cs') }));
 
   return initializeDropins();
@@ -582,8 +580,7 @@ export async function getConfigFromSession() {
 
     const parsedConfig = JSON.parse(configJSON);
     if (
-      parsedConfig[':version'] !== 2
-      || !parsedConfig[':expiry']
+      !parsedConfig[':expiry']
       || parsedConfig[':expiry'] < Math.round(Date.now() / 1000)
     ) {
       throw new Error('Config expired');
@@ -594,7 +591,6 @@ export async function getConfigFromSession() {
     if (!config.ok) throw new Error('Failed to fetch config');
     const configJSON = await config.json();
     configJSON[':expiry'] = Math.round(Date.now() / 1000) + 7200;
-    configJSON[':version'] = 2;
     window.sessionStorage.setItem('config', JSON.stringify(configJSON));
     return configJSON;
   }
@@ -626,7 +622,9 @@ function createHashFromObject(obj, length = 5) {
  * @returns {Promise<URL>} A promise that resolves to the endpoint URL with query parameters
  */
 export async function commerceEndpointWithQueryParams() {
-  const urlWithQueryParams = new URL(getCatalogEndpoint());
+  const endpoint = getConfigValue('commerce-catalog-endpoint');
+  if (!endpoint) return endpoint;
+  const urlWithQueryParams = new URL(endpoint);
   const headers = getHeaders('cs');
   const shortHash = createHashFromObject(headers);
   urlWithQueryParams.searchParams.append('cb', shortHash);
@@ -916,4 +914,15 @@ export function buildPDPBlock(main) {
     section.append(block);
     main.prepend(section);
   }
+}
+
+/**
+ * Appends a product-reviews section unless reviews are already authored.
+ * @param {Element} main The main element
+ */
+export function buildProductRatingsAndReviews(main) {
+  if (main.querySelector('.product-reviews')) return;
+  const section = document.createElement('div');
+  section.append(buildBlock('product-reviews', { elems: [] }));
+  main.append(section);
 }

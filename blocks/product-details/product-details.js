@@ -11,16 +11,19 @@ import * as pdpApi from '@dropins/storefront-pdp/api.js';
 import { render as pdpRendered } from '@dropins/storefront-pdp/render.js';
 
 // Containers
-import ProductHeader from '@dropins/storefront-pdp/containers/ProductHeader.js';
-import ProductPrice from '@dropins/storefront-pdp/containers/ProductPrice.js';
-import ProductShortDescription from '@dropins/storefront-pdp/containers/ProductShortDescription.js';
-import ProductOptions from '@dropins/storefront-pdp/containers/ProductOptions.js';
-import ProductQuantity from '@dropins/storefront-pdp/containers/ProductQuantity.js';
-import ProductDescription from '@dropins/storefront-pdp/containers/ProductDescription.js';
-import ProductAttributes from '@dropins/storefront-pdp/containers/ProductAttributes.js';
-import ProductGallery from '@dropins/storefront-pdp/containers/ProductGallery.js';
-import ProductGiftCardOptions from '@dropins/storefront-pdp/containers/ProductGiftCardOptions.js';
-import ProductCustomizableOptions from '@dropins/storefront-pdp/containers/ProductCustomizableOptions.js';
+import {
+  ProductHeader,
+  ProductRating,
+  ProductPrice,
+  ProductShortDescription,
+  ProductOptions,
+  ProductQuantity,
+  ProductDescription,
+  ProductAttributes,
+  ProductGallery,
+  ProductGiftCardOptions,
+  ProductCustomizableOptions,
+} from '@dropins/storefront-pdp/containers.js';
 
 // Libs
 import { rootLink, fetchPlaceholders } from '../../scripts/commerce.js';
@@ -82,6 +85,7 @@ export default async function decorate(block) {
       </div>
       <div class="product-details__right-column">
         <div class="product-details__header"></div>
+        ${coreEnabled ? '<div class="product-details__rating"></div>' : ''}
         <div class="product-details__price"></div>
         <div class="product-details__gallery"></div>
         <div class="product-details__short-description"></div>
@@ -104,6 +108,7 @@ export default async function decorate(block) {
   const $alert = fragment.querySelector('.product-details__alert');
   const $gallery = fragment.querySelector('.product-details__gallery');
   const $header = fragment.querySelector('.product-details__header');
+  const $rating = fragment.querySelector('.product-details__rating');
   const $price = fragment.querySelector('.product-details__price');
   const $galleryMobile = fragment.querySelector('.product-details__right-column .product-details__gallery');
   const $shortDescription = fragment.querySelector('.product-details__short-description');
@@ -149,6 +154,7 @@ export default async function decorate(block) {
     _galleryMobile,
     _gallery,
     _header,
+    _rating,
     _price,
     _shortDescription,
     _options,
@@ -191,6 +197,9 @@ export default async function decorate(block) {
 
     // Header
     pdpRendered.render(ProductHeader, {})($header),
+
+    // Rating
+    coreEnabled ? pdpRendered.render(ProductRating, {})($rating) : null,
 
     // Price
     pdpRendered.render(ProductPrice, {})($price),
@@ -375,7 +384,7 @@ export default async function decorate(block) {
   }, { eager: true });
 
   events.on('wishlist/alert', async ({ action, item }) => {
-    const { WishlistAlert } = await import('@dropins/storefront-wishlist/containers/WishlistAlert.js');
+    const { WishlistAlert } = await import('@dropins/storefront-wishlist/containers.js');
     core.wishlistRender.render(WishlistAlert, {
       action,
       item,
