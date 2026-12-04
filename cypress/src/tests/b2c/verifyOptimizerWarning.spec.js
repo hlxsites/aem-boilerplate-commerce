@@ -1,9 +1,14 @@
 describe('Optimizer developer configuration warning', () => {
   const endpoint = 'https://catalog.example/graphql';
 
+  function importWarning() {
+    return cy.window().then((win) => win.eval('import("/scripts/commerce-config-warning.js")'));
+  }
+
   function renderPage() {
     cy.window().then((win) => win.eval('import("/scripts/scripts.js")'));
-    return cy.window().its('optimizerLazyLoaded').should('equal', true);
+    cy.window().its('optimizerLazyLoaded').should('equal', true);
+    return cy.wait('@optimizerWarning').then(() => importWarning());
   }
 
   function initialize(config, { prerendering = false, render = true } = {}) {
@@ -23,7 +28,13 @@ describe('Optimizer developer configuration warning', () => {
   }
 
   beforeEach(() => {
-    // Exercise the real page loader; isolate unrelated drop-in, header, footer, and analytics startup.
+    cy.intercept('GET', '**/scripts/commerce-config-warning.js', (req) => {
+      req.on('before:response', (res) => {
+        res.headers['cache-control'] = 'no-store';
+      });
+    }).as('optimizerWarning');
+    // Exercise the real page loader; isolate unrelated drop-in, header, footer,
+    // and analytics startup.
     cy.intercept('GET', '**/optimizer-warning-test', {
       headers: { 'content-type': 'text/html' },
       body: '<!doctype html><html><head><link rel="stylesheet" href="/styles/styles.css"><script type="importmap">{"imports":{"@dropins/tools/":"/scripts/__dropins__/tools/"}}</script></head><body><header></header><main><div><h1>Test page</h1></div></main><footer></footer></body></html>',
@@ -69,10 +80,8 @@ describe('Optimizer developer configuration warning', () => {
         .and('have.attr', 'target', '_blank');
       cy.get('dialog .close-button').click();
       cy.get('dialog').should('not.exist');
-      cy.get('@commerce').then(async (commerce) => {
-        await commerce.initializeCommerce();
-        await commerce.loadCommerceLazy();
-      });
+      cy.get('@commerce').then((commerce) => commerce.initializeCommerce());
+      importWarning();
       cy.get('dialog').should('not.exist');
     });
   });
@@ -124,7 +133,7 @@ describe('Optimizer developer configuration warning', () => {
       'commerce-endpoint': endpoint,
       'commerce-core-endpoint': '',
       'adobe-commerce-optimizer': true,
-    }, { prerendering: true }).then((commerce) => commerce.loadCommerceLazy());
+    }, { prerendering: true }).then(() => importWarning());
     cy.get('dialog').should('not.exist');
     cy.window().then((win) => {
       Object.defineProperty(win.document, 'prerendering', { value: false });

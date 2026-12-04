@@ -11,13 +11,11 @@ import { FetchGraphQL } from '@dropins/tools/fetch-graphql.js';
 import {
   buildBlock,
   getMetadata,
-  loadCSS,
   readBlockConfig,
 } from './aem.js';
 import initializeDropins from './initializers/index.js';
 
 let consentGranted = false;
-let optimizerWarningShown = false;
 
 /** Returns the latest upstream consent notification for this document. */
 export function isConsentGranted() {
@@ -319,48 +317,6 @@ export function decorateLinks(main) {
 export async function loadCommerceLazy() {
   // Initialize modal functionality
   autolinkModals(document);
-
-  const optimizer = getConfigValue('adobe-commerce-optimizer');
-  const coreEndpoint = getConfigValue('commerce-core-endpoint');
-  if (
-    (optimizer === true || optimizer === 'true')
-    && coreEndpoint === ''
-    && !optimizerWarningShown
-  ) {
-    optimizerWarningShown = true;
-    const warn = async () => {
-      // Developer configuration warning; do not change endpoint routing or disable features.
-      const { default: createModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
-      const content = document.createElement('div');
-      content.innerHTML = `
-        <div class="commerce-config-warning-heading">
-          <h2 id="commerce-config-warning-title">Developer configuration warning</h2>
-        </div>
-        <p id="commerce-config-warning-description">Adobe Commerce Optimizer is enabled for this site,
-        but <code>commerce-core-endpoint</code> is empty. ACO-only endpoints do not support core
-        capabilities such as cart, checkout, or customer accounts.</p>
-        <p id="commerce-config-warning-action"><a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections" title="Storefront Configuration" target="_blank" rel="noopener noreferrer">Configure</a>
-        a working <code>commerce-core-endpoint</code> to use these features.</p>
-      `;
-      const [modal] = await Promise.all([
-        createModal([content]),
-        loadCSS(`${window.hlx.codeBasePath}/styles/commerce-config-warning.css`),
-      ]);
-      modal.block.classList.add('commerce-config-warning');
-      content.querySelector('.commerce-config-warning-heading')
-        .append(modal.block.querySelector('.close-button'));
-      const dialog = modal.block.querySelector('dialog');
-      dialog.setAttribute('role', 'alertdialog');
-      dialog.setAttribute('aria-labelledby', 'commerce-config-warning-title');
-      dialog.setAttribute('aria-describedby', 'commerce-config-warning-description commerce-config-warning-action');
-      modal.showModal();
-    };
-    if (document.prerendering) {
-      document.addEventListener('prerenderingchange', warn, { once: true });
-    } else {
-      await warn();
-    }
-  }
 
   // Initialize Adobe Client Data Layer
   await import('./acdl/adobe-client-data-layer.min.js');
