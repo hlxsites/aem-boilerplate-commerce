@@ -20,13 +20,12 @@ describe('Optimizer developer configuration warning', () => {
     // Isolate configuration initialization from unrelated drop-in startup and live data.
     cy.intercept('GET', '**/optimizer-warning-test', {
       headers: { 'content-type': 'text/html' },
-      body: '<!doctype html><html><head><script type="importmap">{"imports":{"@dropins/tools/":"/scripts/__dropins__/tools/"}}</script></head><body></body></html>',
+      body: '<!doctype html><html><head><link rel="stylesheet" href="/styles/styles.css"><script type="importmap">{"imports":{"@dropins/tools/":"/scripts/__dropins__/tools/"}}</script></head><body class="appear"><main></main></body></html>',
     });
     cy.intercept('GET', '**/scripts/initializers/index.js', {
       headers: { 'content-type': 'text/javascript' },
       body: 'export default async function initializeDropins() {}',
     });
-    cy.on('window:alert', cy.stub().as('warning'));
   });
 
   [true, 'true'].forEach((optimizer) => {
@@ -40,9 +39,18 @@ describe('Optimizer developer configuration warning', () => {
         expect(commerce.CORE_FETCH_GRAPHQL.getConfig().endpoint).to.equal(endpoint);
         expect(new URL(commerce.CS_FETCH_GRAPHQL.getConfig().endpoint).origin)
           .to.equal(new URL(endpoint).origin);
-      });
-      cy.get('@warning').should('have.been.calledOnce')
-        .and('have.been.calledWithMatch', 'commerce-core-endpoint');
+        return commerce;
+      }).as('commerce');
+      cy.get('dialog[open]').should('have.length', 1)
+        .and('have.attr', 'aria-label', 'Developer configuration warning');
+      cy.get('dialog a').should('have.text', 'Configure')
+        .and('have.attr', 'href', 'https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections');
+      cy.get('dialog a').should('have.attr', 'title', 'Storefront Configuration')
+        .and('have.attr', 'target', '_blank');
+      cy.get('dialog .close-button').click();
+      cy.get('dialog').should('not.exist');
+      cy.get('@commerce').then((commerce) => commerce.initializeCommerce());
+      cy.get('dialog').should('not.exist');
     });
   });
 
@@ -52,12 +60,12 @@ describe('Optimizer developer configuration warning', () => {
       'commerce-core-endpoint': '',
       'adobe-commerce-optimizer': true,
     }, true).then((commerce) => commerce.initializeCommerce());
-    cy.get('@warning').should('not.have.been.called');
+    cy.get('dialog').should('not.exist');
     cy.window().then((win) => {
       win.document.dispatchEvent(new win.Event('prerenderingchange'));
       win.document.dispatchEvent(new win.Event('prerenderingchange'));
     });
-    cy.get('@warning').should('have.been.calledOnce');
+    cy.get('dialog[open]').should('have.length', 1);
   });
 
   [
@@ -74,7 +82,7 @@ describe('Optimizer developer configuration warning', () => {
       initialize(config).then((commerce) => {
         expect(commerce.CORE_FETCH_GRAPHQL.getConfig().endpoint).to.equal(core || endpoint);
       });
-      cy.get('@warning').should('not.have.been.called');
+      cy.get('dialog').should('not.exist');
     });
   });
 });

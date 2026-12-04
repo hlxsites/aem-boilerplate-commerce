@@ -340,15 +340,27 @@ export async function initializeCommerce() {
     && !optimizerWarningShown
   ) {
     optimizerWarningShown = true;
-    const warn = () => {
+    const warn = async () => {
       // Developer configuration warning; do not change endpoint routing or disable features.
-      // eslint-disable-next-line no-alert
-      window.alert('Developer configuration warning: Adobe Commerce Optimizer is enabled for this site, but "commerce-core-endpoint" is empty. ACO-only endpoints do not support core capabilities such as cart, checkout, or customer accounts. Configure a working "commerce-core-endpoint" to use these features.');
+      const { default: createModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
+      const content = document.createElement('div');
+      content.innerHTML = `
+        <h2>Developer configuration warning</h2>
+        <p>Adobe Commerce Optimizer is enabled for this site, but "commerce-core-endpoint" is empty.
+        ACO-only endpoints do not support core capabilities such as cart, checkout, or customer accounts.
+        <a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections" title="Storefront Configuration" target="_blank" rel="noopener noreferrer">Configure</a>
+        a working "commerce-core-endpoint" to use these features.</p>
+      `;
+      const modal = await createModal([content]);
+      const dialog = modal.block.querySelector('dialog');
+      dialog.setAttribute('role', 'alertdialog');
+      dialog.setAttribute('aria-label', 'Developer configuration warning');
+      modal.showModal();
     };
     if (document.prerendering) {
       document.addEventListener('prerenderingchange', warn, { once: true });
     } else {
-      warn();
+      await warn();
     }
   }
 
