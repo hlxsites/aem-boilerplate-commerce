@@ -16,6 +16,7 @@ import {
 import initializeDropins from './initializers/index.js';
 
 let consentGranted = false;
+let optimizerWarningShown = false;
 
 /** Returns the latest upstream consent notification for this document. */
 export function isConsentGranted() {
@@ -330,6 +331,26 @@ export async function loadCommerceLazy() {
 export async function initializeCommerce() {
   // Initialize Config
   initializeConfig(await getConfigFromSession());
+
+  const optimizer = getConfigValue('adobe-commerce-optimizer');
+  const coreEndpoint = getConfigValue('commerce-core-endpoint');
+  if (
+    (optimizer === true || optimizer === 'true')
+    && coreEndpoint === ''
+    && !optimizerWarningShown
+  ) {
+    optimizerWarningShown = true;
+    const warn = () => {
+      // Developer configuration warning; do not change endpoint routing or disable features.
+      // eslint-disable-next-line no-alert
+      window.alert('Developer configuration warning: Adobe Commerce Optimizer is enabled for this site, but "commerce-core-endpoint" is empty. ACO-only endpoints do not support core capabilities such as cart, checkout, or customer accounts. Configure a working "commerce-core-endpoint" to use these features.');
+    };
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', warn, { once: true });
+    } else {
+      warn();
+    }
+  }
 
   // Set Fetch GraphQL (Core)
   CORE_FETCH_GRAPHQL.setEndpoint(getConfigValue('commerce-core-endpoint') || await getConfigValue('commerce-endpoint'));
