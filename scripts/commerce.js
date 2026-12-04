@@ -11,6 +11,7 @@ import { FetchGraphQL } from '@dropins/tools/fetch-graphql.js';
 import {
   buildBlock,
   getMetadata,
+  loadCSS,
   readBlockConfig,
 } from './aem.js';
 import initializeDropins from './initializers/index.js';
@@ -319,19 +320,6 @@ export async function loadCommerceLazy() {
   // Initialize modal functionality
   autolinkModals(document);
 
-  // Initialize Adobe Client Data Layer
-  await import('./acdl/adobe-client-data-layer.min.js');
-
-  trackHistory();
-}
-
-/**
- * Initializes commerce configuration
- */
-export async function initializeCommerce() {
-  // Initialize Config
-  initializeConfig(await getConfigFromSession());
-
   const optimizer = getConfigValue('adobe-commerce-optimizer');
   const coreEndpoint = getConfigValue('commerce-core-endpoint');
   if (
@@ -345,16 +333,26 @@ export async function initializeCommerce() {
       const { default: createModal } = await import(`${window.hlx.codeBasePath}/blocks/modal/modal.js`);
       const content = document.createElement('div');
       content.innerHTML = `
-        <h2>Developer configuration warning</h2>
-        <p>Adobe Commerce Optimizer is enabled for this site, but "commerce-core-endpoint" is empty.
-        ACO-only endpoints do not support core capabilities such as cart, checkout, or customer accounts.
-        <a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections" title="Storefront Configuration" target="_blank" rel="noopener noreferrer">Configure</a>
-        a working "commerce-core-endpoint" to use these features.</p>
+        <div class="commerce-config-warning-heading">
+          <h2 id="commerce-config-warning-title">Developer configuration warning</h2>
+        </div>
+        <p id="commerce-config-warning-description">Adobe Commerce Optimizer is enabled for this site,
+        but <code>commerce-core-endpoint</code> is empty. ACO-only endpoints do not support core
+        capabilities such as cart, checkout, or customer accounts.</p>
+        <p id="commerce-config-warning-action"><a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections" title="Storefront Configuration" target="_blank" rel="noopener noreferrer">Configure</a>
+        a working <code>commerce-core-endpoint</code> to use these features.</p>
       `;
-      const modal = await createModal([content]);
+      const [modal] = await Promise.all([
+        createModal([content]),
+        loadCSS(`${window.hlx.codeBasePath}/styles/commerce-config-warning.css`),
+      ]);
+      modal.block.classList.add('commerce-config-warning');
+      content.querySelector('.commerce-config-warning-heading')
+        .append(modal.block.querySelector('.close-button'));
       const dialog = modal.block.querySelector('dialog');
       dialog.setAttribute('role', 'alertdialog');
-      dialog.setAttribute('aria-label', 'Developer configuration warning');
+      dialog.setAttribute('aria-labelledby', 'commerce-config-warning-title');
+      dialog.setAttribute('aria-describedby', 'commerce-config-warning-description commerce-config-warning-action');
       modal.showModal();
     };
     if (document.prerendering) {
@@ -363,6 +361,19 @@ export async function initializeCommerce() {
       await warn();
     }
   }
+
+  // Initialize Adobe Client Data Layer
+  await import('./acdl/adobe-client-data-layer.min.js');
+
+  trackHistory();
+}
+
+/**
+ * Initializes commerce configuration
+ */
+export async function initializeCommerce() {
+  // Initialize Config
+  initializeConfig(await getConfigFromSession());
 
   // Set Fetch GraphQL (Core)
   CORE_FETCH_GRAPHQL.setEndpoint(getConfigValue('commerce-core-endpoint') || await getConfigValue('commerce-endpoint'));

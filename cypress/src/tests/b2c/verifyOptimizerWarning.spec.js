@@ -1,30 +1,50 @@
 describe('Optimizer developer configuration warning', () => {
   const endpoint = 'https://catalog.example/graphql';
 
-  function initialize(config, prerendering = false) {
+  function renderPage() {
+    cy.window().then((win) => win.eval('import("/scripts/scripts.js")'));
+    return cy.window().its('optimizerLazyLoaded').should('equal', true);
+  }
+
+  function initialize(config, { prerendering = false, render = true } = {}) {
     cy.intercept('GET', '**/config.json', { public: { default: config } });
     cy.visit('/optimizer-warning-test');
     return cy.window().then((win) => {
       if (prerendering) {
-        Object.defineProperty(win.document, 'prerendering', { value: true });
+        Object.defineProperty(win.document, 'prerendering', { value: true, configurable: true });
       }
       return win.eval('import("/scripts/commerce.js")');
     })
       .then(async (commerce) => {
         await commerce.initializeCommerce();
         return commerce;
-      });
+      })
+      .then((commerce) => (render ? renderPage().then(() => commerce) : commerce));
   }
 
   beforeEach(() => {
-    // Isolate configuration initialization from unrelated drop-in startup and live data.
+    // Exercise the real page loader; isolate unrelated drop-in, header, footer, and analytics startup.
     cy.intercept('GET', '**/optimizer-warning-test', {
       headers: { 'content-type': 'text/html' },
-      body: '<!doctype html><html><head><link rel="stylesheet" href="/styles/styles.css"><script type="importmap">{"imports":{"@dropins/tools/":"/scripts/__dropins__/tools/"}}</script></head><body class="appear"><main></main></body></html>',
+      body: '<!doctype html><html><head><link rel="stylesheet" href="/styles/styles.css"><script type="importmap">{"imports":{"@dropins/tools/":"/scripts/__dropins__/tools/"}}</script></head><body><header></header><main><div><h1>Test page</h1></div></main><footer></footer></body></html>',
     });
     cy.intercept('GET', '**/scripts/initializers/index.js', {
       headers: { 'content-type': 'text/javascript' },
       body: 'export default async function initializeDropins() {}',
+    });
+    ['header', 'footer'].forEach((block) => {
+      cy.intercept('GET', `**/blocks/${block}/${block}.js`, {
+        headers: { 'content-type': 'text/javascript' },
+        body: 'export default function decorate() {}',
+      });
+    });
+    cy.intercept('GET', '**/scripts/acdl/adobe-client-data-layer.min.js', {
+      headers: { 'content-type': 'text/javascript' },
+      body: 'window.optimizerLazyLoaded = true;',
+    });
+    cy.intercept('GET', '**/scripts/consent-check.js', {
+      headers: { 'content-type': 'text/javascript' },
+      body: 'export {};',
     });
   });
 
@@ -41,17 +61,62 @@ describe('Optimizer developer configuration warning', () => {
           .to.equal(new URL(endpoint).origin);
         return commerce;
       }).as('commerce');
-      cy.get('dialog[open]').should('have.length', 1)
-        .and('have.attr', 'aria-label', 'Developer configuration warning');
+      cy.get('dialog[open]').should('have.length', 1).and('be.visible').and('match', ':modal')
+        .and('have.attr', 'role', 'alertdialog');
       cy.get('dialog a').should('have.text', 'Configure')
         .and('have.attr', 'href', 'https://experienceleague.adobe.com/en/tools/commerce-storefront/setup/configuration/commerce-configuration/#configuration-sections');
       cy.get('dialog a').should('have.attr', 'title', 'Storefront Configuration')
         .and('have.attr', 'target', '_blank');
       cy.get('dialog .close-button').click();
       cy.get('dialog').should('not.exist');
-      cy.get('@commerce').then((commerce) => commerce.initializeCommerce());
+      cy.get('@commerce').then(async (commerce) => {
+        await commerce.initializeCommerce();
+        await commerce.loadCommerceLazy();
+      });
       cy.get('dialog').should('not.exist');
     });
+  });
+
+  [[320, 568], [390, 400], [768, 700], [1280, 800]].forEach(([width, height]) => {
+    it(`keeps the heading and close control separate at ${width}×${height}`, () => {
+      cy.viewport(width, height);
+      initialize({
+        'commerce-endpoint': endpoint,
+        'commerce-core-endpoint': '',
+        'adobe-commerce-optimizer': true,
+      });
+      cy.get('dialog').should('be.visible').and('match', ':modal').should(($dialog) => {
+        const dialog = $dialog[0];
+        const bounds = dialog.getBoundingClientRect();
+        const heading = dialog.querySelector('h2').getBoundingClientRect();
+        const close = dialog.querySelector('.close-button').getBoundingClientRect();
+        const viewport = dialog.ownerDocument.defaultView;
+        expect(heading.right, 'heading ends before the close control').to.be.at.most(close.left);
+        expect(close.width, 'close target width').to.be.at.least(44);
+        expect(close.height, 'close target height').to.be.at.least(44);
+        expect(close.right, 'close control fits horizontally').to.be.at.most(bounds.right);
+        expect(close.bottom, 'close control fits vertically').to.be.at.most(viewport.innerHeight);
+        expect(bounds.left, 'dialog fits left edge').to.be.at.least(0);
+        expect(bounds.right, 'dialog fits right edge').to.be.at.most(viewport.innerWidth);
+        expect(dialog.scrollWidth, 'dialog has no horizontal overflow').to.be.at.most(dialog.clientWidth);
+      });
+      cy.get('dialog a').scrollIntoView().should('be.visible');
+      cy.get('dialog .close-button').focus().type('{enter}');
+      cy.get('dialog').should('not.exist');
+      cy.get('body').should('not.have.class', 'modal-open');
+    });
+  });
+
+  it('waits for the page to render before opening the warning', () => {
+    initialize({
+      'commerce-endpoint': endpoint,
+      'commerce-core-endpoint': '',
+      'adobe-commerce-optimizer': true,
+    }, { render: false });
+    cy.get('dialog').should('not.exist');
+    renderPage();
+    cy.get('main .section').should('have.attr', 'data-section-status', 'loaded');
+    cy.get('dialog').should('be.visible').and('match', ':modal');
   });
 
   it('defers the warning until prerender activation and registers it only once', () => {
@@ -59,13 +124,28 @@ describe('Optimizer developer configuration warning', () => {
       'commerce-endpoint': endpoint,
       'commerce-core-endpoint': '',
       'adobe-commerce-optimizer': true,
-    }, true).then((commerce) => commerce.initializeCommerce());
+    }, { prerendering: true }).then((commerce) => commerce.loadCommerceLazy());
     cy.get('dialog').should('not.exist');
     cy.window().then((win) => {
+      Object.defineProperty(win.document, 'prerendering', { value: false });
       win.document.dispatchEvent(new win.Event('prerenderingchange'));
       win.document.dispatchEvent(new win.Event('prerenderingchange'));
     });
-    cy.get('dialog[open]').should('have.length', 1);
+    cy.get('dialog[open]').should('have.length', 1).and('be.visible').and('match', ':modal');
+  });
+
+  it('shows the warning when prerender activation happens before page rendering', () => {
+    initialize({
+      'commerce-endpoint': endpoint,
+      'commerce-core-endpoint': '',
+      'adobe-commerce-optimizer': true,
+    }, { prerendering: true, render: false });
+    cy.window().then((win) => {
+      Object.defineProperty(win.document, 'prerendering', { value: false });
+      win.document.dispatchEvent(new win.Event('prerenderingchange'));
+    });
+    renderPage();
+    cy.get('dialog[open]').should('have.length', 1).and('be.visible').and('match', ':modal');
   });
 
   [
