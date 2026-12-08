@@ -19,8 +19,14 @@ const WORKFLOW_FILES = [
 
 // Backend-agnostic specs that intentionally run in a single workflow only.
 const SPECS_EXEMPT_FROM_WORKFLOW = {
-  'run-e2e-tests-saas.yaml': ['src/tests/b2c/events/consent.spec.js'],
-  'run-e2e-tests-aco.yaml': ['src/tests/b2c/events/consent.spec.js'],
+  'run-e2e-tests-saas.yaml': [
+    'src/tests/b2c/events/consent.spec.js',
+    'src/tests/b2c/verifyOauthAuthorization.spec.js',
+  ],
+  'run-e2e-tests-aco.yaml': [
+    'src/tests/b2c/events/consent.spec.js',
+    'src/tests/b2c/verifyOauthAuthorization.spec.js',
+  ],
   // The card vault is not enabled on the PaaS stage tenant.
   'run-e2e-tests.yaml': ['src/tests/b2c/verifyAuthUserCheckoutVaultedCard.spec.js'],
 };
