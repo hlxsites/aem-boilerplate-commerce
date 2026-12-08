@@ -214,6 +214,10 @@ async function loadEager(doc) {
   if (main) {
     try {
       await initializeCommerce();
+      // Register WebMCP tools early so browser agents find them; not awaited, no-op elsewhere.
+      if (document.modelContext?.registerTool || navigator.modelContext?.registerTool) {
+        import('./webmcp.js').then(({ default: loadWebMcp }) => loadWebMcp()).catch(console.warn);
+      }
       decorateMain(main);
       applyTemplates(doc);
       await loadCommerceEager();
