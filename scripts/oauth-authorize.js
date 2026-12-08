@@ -1,5 +1,4 @@
-import { SignIn } from '@dropins/storefront-auth/containers/SignIn.js';
-import { SignUp } from '@dropins/storefront-auth/containers/SignUp.js';
+import { SignIn, SignUp } from '@dropins/storefront-auth/containers.js';
 import { render as authRenderer } from '@dropins/storefront-auth/render.js';
 import {
   CORE_FETCH_GRAPHQL,

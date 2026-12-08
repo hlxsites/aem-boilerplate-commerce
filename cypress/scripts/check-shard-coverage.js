@@ -27,6 +27,8 @@ const SPECS_EXEMPT_FROM_WORKFLOW = {
     'src/tests/b2c/events/consent.spec.js',
     'src/tests/b2c/verifyOauthAuthorization.spec.js',
   ],
+  // The card vault is not enabled on the PaaS stage tenant.
+  'run-e2e-tests.yaml': ['src/tests/b2c/verifyAuthUserCheckoutVaultedCard.spec.js'],
 };
 
 const allSpecs = glob.sync('src/tests/b2c/**/*.spec.js', { cwd: CYPRESS_DIR });
