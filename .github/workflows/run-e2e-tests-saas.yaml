@@ -95,8 +95,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check shards result
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ needs.cypress-saas-groups.result }}" != "success" ] && [ "${{ needs.cypress-saas-groups.result }}" != "skipped" ]; then
-            echo "One or more test shards failed: ${{ needs.cypress-saas-groups.result }}"
+          RESULT="${{ needs.cypress-saas-groups.result }}"
+          if [ "$RESULT" = "success" ]; then
+            exit 0
+          fi
+          if [ "$RESULT" != "skipped" ]; then
+            echo "One or more test shards failed: $RESULT"
+            exit 1
+          fi
+
+          # When shards are skipped (e.g. PR title/description edit), preserve
+          # the latest workflow result on this commit so an edit cannot mask a
+          # prior failure or bypass an in-progress run.
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          RUN_ID="${{ github.run_id }}"
+          WORKFLOW_ID=$(gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}" --jq '.workflow_id')
+          RUNS=$(gh api "repos/${{ github.repository }}/actions/workflows/${WORKFLOW_ID}/runs?head_sha=${HEAD_SHA}&per_page=100")
+
+          IN_PROGRESS=$(printf '%s' "$RUNS" | jq -r --argjson id "$RUN_ID" \
+            '[.workflow_runs[] | select(.id != $id and .status != "completed")] | length')
+          if [ "$IN_PROGRESS" -gt 0 ]; then
+            echo "Another workflow run for commit $HEAD_SHA is still in progress."
+            exit 1
+          fi
+
+          LAST_CONCLUSION=$(printf '%s' "$RUNS" | jq -r --argjson id "$RUN_ID" \
+            '[.workflow_runs[] | select(.id != $id and .status == "completed")] | sort_by(.run_started_at // .updated_at) | last | .conclusion // empty')
+          if [ "$LAST_CONCLUSION" != "success" ]; then
+            echo "No passing prior run for commit $HEAD_SHA (last conclusion: ${LAST_CONCLUSION:-none})."
             exit 1
           fi
