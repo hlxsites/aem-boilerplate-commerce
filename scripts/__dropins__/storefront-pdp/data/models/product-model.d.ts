@@ -34,6 +34,10 @@ export interface ProductModel {
     attributes?: Attribute[];
     options?: Option[];
     optionUIDs?: string[];
+    /** Serializable pricing metadata for dynamic bundles; survives event-bus cloning. */
+    bundlePricing?: {
+        priceRatio: number;
+    };
     url?: string;
     urlKey?: string;
     externalId?: string;

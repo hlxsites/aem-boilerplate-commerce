@@ -1,586 +1,600 @@
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-import { useState as O, useEffect as B, useCallback as dt, useMemo as nt, jsxs as it, jsx as o, Fragment as bt, useRef as Tt } from "@dropins/tools/preact-bundle.js";
-import { Slot as U, toLanguageTag as ft, classes as mt } from "@dropins/tools/lib.js";
-import { Incrementer as Jt, Button as Mt, Icon as Nt, Breadcrumbs as Ut, Image as xt, StarRating as Ne } from "@dropins/tools/components.js";
-import { i as Yt, t as Kt, c as Ue, b as kt, S as Wt, G as Zt, D as Xt, C as te, P as ze, a as Te, d as zt, O as Be, Z as $e, H as je } from "./chunks/components.js";
+import { useState as C, useEffect as j, useCallback as it, useRef as ft, useMemo as at, jsxs as nt, jsx as e, Fragment as ht } from "@dropins/tools/preact-bundle.js";
+import { Slot as B, toLanguageTag as vt, classes as ut } from "@dropins/tools/lib.js";
+import { Incrementer as Ht, Button as qt, Icon as Nt, Breadcrumbs as St, Image as yt, StarRating as Co } from "@dropins/tools/components.js";
+import { i as Ft, t as Gt, c as Ao, b as wt, S as Jt, G as Kt, D as Yt, C as Zt, P as No, a as So, d as Ut, O as Uo, Z as zo, H as Bo } from "./chunks/components.js";
 import "@dropins/tools/preact.js";
-import { config as gt, g as ee, c as Ve, d as Re, i as yt, m as oe, e as Et, fetchProductData as It, b as ae, a as le, s as Dt, t as Qe, p as Le, getFetchedProductData as H, getProductConfigurationValues as ne, setProductConfigurationValues as tt, setProductConfigurationValid as Bt, R as qe, f as Me } from "./api.js";
-import { events as T } from "@dropins/tools/event-bus.js";
-import { p as ut, u as $t, g as Pt, a as Gt } from "./chunks/useProductData.js";
-import { g as vt, i as ie, a as re, b as se } from "./chunks/videoUtils.js";
-import { useText as pt } from "@dropins/tools/i18n.js";
+import { config as pt, g as Xt, c as Vo, d as jo, i as _t, m as Bt, e as zt, fetchProductData as xt, b as Wt, a as to, s as kt, r as oo, t as To, p as Ro, getProductConfigurationValues as It, getFetchedProductData as G, setProductConfigurationValues as tt, setProductConfigurationValid as Vt, R as Qo, f as Lo } from "./api.js";
+import { events as V } from "@dropins/tools/event-bus.js";
+import { p as rt, u as jt, g as Dt, a as Mt } from "./chunks/useProductData.js";
+import { g as gt, i as eo, a as ao, b as no } from "./chunks/videoUtils.js";
+import { useText as st } from "@dropins/tools/i18n.js";
 import "./fragments.js";
 import "@dropins/tools/fetch-graphql.js";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-function Ee(s, e) {
-  const n = !!(e && Object.keys(e).length > 0);
-  return (s ?? []).map((t) => {
-    var r, c, h, w, l, u, d;
-    if (t.type === "image") return { type: "image", node: o(xt, { title: t.label, alt: t.label, src: t.url, width: ((r = e == null ? void 0 : e.imageParams) == null ? void 0 : r.width) ?? 960, height: ((c = e == null ? void 0 : e.imageParams) == null ? void 0 : c.height) ?? 1191, params: (e == null ? void 0 : e.imageParams) ?? { width: 960 } }, t.url), ...n && { thumbnail: o(xt, { title: t.label, alt: t.label, src: t.url, width: ((h = e == null ? void 0 : e.thumbnailParams) == null ? void 0 : h.width) ?? 200, height: ((w = e == null ? void 0 : e.thumbnailParams) == null ? void 0 : w.height) ?? 248, params: (e == null ? void 0 : e.thumbnailParams) ?? { width: 200 } }, t.url) } };
-    const b = vt(t.url, (l = t.preview) == null ? void 0 : l.url), i = ((u = e == null ? void 0 : e.imageParams) == null ? void 0 : u.width) ?? 960, _ = ((d = e == null ? void 0 : e.imageParams) == null ? void 0 : d.height) ?? 1191, y = t.title || "Product video";
-    return { type: "video", node: ie(t.url) ? it("video", { className: "pdp-product-gallery__video", controls: !0, preload: "metadata", poster: b, width: i, height: _, children: [o("source", { src: t.url, type: re(t.url) }), "Your browser does not support the video tag."] }, t.url) : o("iframe", { className: "pdp-product-gallery__video-iframe", src: se(t.url), title: y, width: i, height: _, loading: "lazy", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowFullScreen: !0 }), ...n && { thumbnail: it("span", { className: "pdp-product-gallery__video-thumbnail", role: "img", "aria-label": `Play video: ${y}`, children: [b ? o("img", { src: b, alt: "", loading: "lazy", "aria-hidden": "true" }) : o("span", { className: "pdp-product-gallery__video-thumbnail-placeholder", "aria-hidden": "true" }), o("span", { className: "pdp-product-gallery__video-icon", "aria-hidden": "true", children: "▶" })] }) } };
+function qo(s, t) {
+  const n = !!(t && Object.keys(t).length > 0);
+  return (s ?? []).map((o) => {
+    var i, g, v, f, a, u, d;
+    if (o.type === "image") return { type: "image", node: e(yt, { title: o.label, alt: o.label, src: o.url, width: ((i = t == null ? void 0 : t.imageParams) == null ? void 0 : i.width) ?? 960, height: ((g = t == null ? void 0 : t.imageParams) == null ? void 0 : g.height) ?? 1191, params: (t == null ? void 0 : t.imageParams) ?? { width: 960 } }, o.url), ...n && { thumbnail: e(yt, { title: o.label, alt: o.label, src: o.url, width: ((v = t == null ? void 0 : t.thumbnailParams) == null ? void 0 : v.width) ?? 200, height: ((f = t == null ? void 0 : t.thumbnailParams) == null ? void 0 : f.height) ?? 248, params: (t == null ? void 0 : t.thumbnailParams) ?? { width: 200 } }, o.url) } };
+    const _ = gt(o.url, (a = o.preview) == null ? void 0 : a.url), l = ((u = t == null ? void 0 : t.imageParams) == null ? void 0 : u.width) ?? 960, b = ((d = t == null ? void 0 : t.imageParams) == null ? void 0 : d.height) ?? 1191, w = o.title || "Product video";
+    return { type: "video", node: eo(o.url) ? nt("video", { className: "pdp-product-gallery__video", controls: !0, preload: "metadata", poster: _, width: l, height: b, children: [e("source", { src: o.url, type: ao(o.url) }), "Your browser does not support the video tag."] }, o.url) : e("iframe", { className: "pdp-product-gallery__video-iframe", src: no(o.url), title: w, width: l, height: b, loading: "lazy", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowFullScreen: !0 }), ...n && { thumbnail: nt("span", { className: "pdp-product-gallery__video-thumbnail", role: "img", "aria-label": `Play video: ${w}`, children: [_ ? e("img", { src: _, alt: "", loading: "lazy", "aria-hidden": "true" }) : e("span", { className: "pdp-product-gallery__video-thumbnail-placeholder", "aria-hidden": "true" }), e("span", { className: "pdp-product-gallery__video-icon", "aria-hidden": "true", children: "▶" })] }) } };
   });
 }
-const de = ({ sku: s, hideSku: e, hideQuantity: n, hideShortDescription: t, hideDescription: r, hideAttributes: c, hideURLParams: h, hideSelectedOptionValue: w, slots: l, children: u, initialData: d, carousel: b, optionsConfig: i, useACDL: _, onAddToCart: y, zoomType: I, closeButton: g = !0, disableDropdownPreselection: S, ...P }) => {
-  var C, et, L, rt, N, V, q, z, ot;
-  const F = pt("PDP.Product.AddToCart.label").label, G = pt("PDP.Product.Incrementer.label").label, ct = pt("PDP.Product.Details.label").label, D = pt("PDP.Swatches.ChooseOption.label").label, [Y, st] = O(gt.getConfig().defaultLocale || "en-US"), [K, A] = O(), [a = null, ht] = O(d), [M, at] = O(() => {
-    const m = ee(1), v = { sku: s, quantity: m };
-    if (a != null && a.optionUIDs && (v.optionsUIDs = a.optionUIDs), a != null && a.isBundle && a != null && a.options) {
-      const p = Ve(a.options, a.optionUIDs ?? []);
-      v.bundleOptionQuantities = p, v.enteredOptions = Re(p);
+const lo = ({ sku: s, hideSku: t, hideQuantity: n, hideShortDescription: o, hideDescription: i, hideAttributes: g, hideURLParams: v, hideSelectedOptionValue: f, slots: a, children: u, initialData: d, carousel: _, optionsConfig: l, useACDL: b, onAddToCart: w, zoomType: P, closeButton: c = !0, disableDropdownPreselection: A, ...O }) => {
+  var N, ct;
+  const K = st("PDP.Product.AddToCart.label").label, dt = st("PDP.Product.Incrementer.label").label, U = st("PDP.Product.Details.label").label, q = st("PDP.Swatches.ChooseOption.label").label, [T, R] = C(pt.getConfig().defaultLocale || "en-US"), [lt, Y] = C(), [r = null, Z] = C(d), [y, M] = C(() => {
+    const m = Xt(1), h = { sku: s, quantity: m };
+    if (r != null && r.optionUIDs && (h.optionsUIDs = r.optionUIDs), r != null && r.isBundle && r != null && r.options) {
+      const p = Vo(r.options, r.optionUIDs ?? []);
+      h.bundleOptionQuantities = p, h.enteredOptions = jo(p);
     }
-    return v;
-  }), [jt, wt] = O(() => {
+    return h;
+  }), [ot, H] = C(() => {
     var m;
-    return (m = a == null ? void 0 : a.options) != null && m.length ? yt(a.options, a.optionUIDs, a.isBundle) : !0;
-  }), R = { data: a, values: M, valid: jt };
-  function Vt(m) {
-    return m == null ? void 0 : m.some((v) => (v == null ? void 0 : v.typename) === "ProductViewOptionValueProduct");
+    return (m = r == null ? void 0 : r.options) != null && m.length ? _t(r.options, r.optionUIDs, r.isBundle) : !0;
+  }), D = { data: r, values: y, valid: ot };
+  function F(m) {
+    return m == null ? void 0 : m.some((h) => (h == null ? void 0 : h.typename) === "ProductViewOptionValueProduct");
   }
-  B(() => {
-    const m = T.on("pdp/data", (p) => {
-      p && (ht(p), at((x) => {
-        const f = { ...x, sku: p.sku, enteredOptions: x.sku === p.sku ? x.enteredOptions : void 0, optionsUIDs: ut(p, x.optionsUIDs, p.optionUIDs) };
+  j(() => {
+    const m = V.on("pdp/data", (p) => {
+      p && (Z(p), M((I) => {
+        const x = { ...I, sku: p.sku, enteredOptions: I.sku === p.sku ? I.enteredOptions : void 0, optionsUIDs: rt(p, I.optionsUIDs, p.optionUIDs) };
         if (p.isBundle && p.options) {
-          const k = oe(x.sku === p.sku ? x.bundleOptionQuantities : void 0, p.options, p.optionUIDs ?? []);
-          f.bundleOptionQuantities = k, f.enteredOptions = Et(f.enteredOptions, x.sku === p.sku ? x.bundleOptionQuantities : void 0, k);
-        } else x.sku !== p.sku && (f.bundleOptionQuantities = void 0);
-        return f;
+          const k = Bt(I.sku === p.sku ? I.bundleOptionQuantities : void 0, p.options, p.optionUIDs ?? []);
+          x.bundleOptionQuantities = k, x.enteredOptions = zt(x.enteredOptions, I.sku === p.sku ? I.bundleOptionQuantities : void 0, k);
+        } else I.sku !== p.sku && (x.bundleOptionQuantities = void 0);
+        return x;
       }));
-    }), v = T.on("pdp/setValues", (p) => {
-      at((x) => ({ ...x, ...p }));
+    }), h = V.on("pdp/setValues", (p) => {
+      M((I) => ({ ...I, ...p }));
     });
     return () => {
-      v == null || v.off(), m == null || m.off();
+      h == null || h.off(), m == null || m.off();
     };
-  }, []), B(() => {
-    const m = T.on("locale", (v) => {
-      v !== Y && (st(v), It(s, { preselectFirstOption: !S, anchors: i == null ? void 0 : i.anchorOptions }).then(ht));
+  }, []), j(() => {
+    const m = V.on("locale", (h) => {
+      h !== T && (R(h), xt(s, { preselectFirstOption: !A, anchors: l == null ? void 0 : l.anchorOptions }).then(Z));
     });
     return () => {
       m == null || m.off();
     };
-  }, [S, Y, i == null ? void 0 : i.anchorOptions, s]), B(() => {
-    _ && d && Object.keys(d).length > 0 && ae(d);
+  }, [A, T, l == null ? void 0 : l.anchorOptions, s]), j(() => {
+    b && d && Object.keys(d).length > 0 && Wt(d);
   }, [d]);
-  const Rt = dt((m) => {
-    at((v) => ({ ...v, ...m }));
-  }, []), xe = dt((m, v) => {
+  const bt = it((m) => {
+    M((h) => ({ ...h, ...m }));
+  }, []), fo = it((m, h) => {
     var p;
-    const x = (p = a == null ? void 0 : a.options) == null ? void 0 : p.flatMap((f) => f.items).find((f) => f.id === m);
-    x != null && x.canEditQuantity && at((f) => {
-      const k = { ...f.bundleOptionQuantities ?? {}, [m]: v };
-      return { ...f, bundleOptionQuantities: k, enteredOptions: Et(f.enteredOptions, f.bundleOptionQuantities, k) };
+    const I = (p = r == null ? void 0 : r.options) == null ? void 0 : p.flatMap((x) => x.items).find((x) => x.id === m);
+    I != null && I.canEditQuantity && M((x) => {
+      const k = { ...x.bundleOptionQuantities ?? {}, [m]: h };
+      return { ...x, bundleOptionQuantities: k, enteredOptions: zt(x.enteredOptions, x.bundleOptionQuantities, k) };
     });
-  }, [a == null ? void 0 : a.options]);
-  B(() => {
-    T.emit("pdp/values", M);
-  }, [JSON.stringify(M)]);
-  const ke = dt(async (m) => {
-    var v;
-    const p = Object.fromEntries(Object.entries(m).filter(([, k]) => k.label !== D)), x = le(p, a == null ? void 0 : a.options);
-    !h && a != null && a.options && !Vt(a.options) && Dt({ optionsUIDs: x.join(",") }), at((k) => ({ ...k, optionsUIDs: ut(a, k.optionsUIDs, x) }));
-    const f = await It(s, { anchors: i == null ? void 0 : i.anchorOptions, isBundle: a == null ? void 0 : a.isBundle, optionsUIDs: x, preselectFirstOption: !S });
-    ht(f), wt(yt(f == null ? void 0 : f.options, (f == null ? void 0 : f.optionUIDs) ?? x, f == null ? void 0 : f.isBundle)), (v = i == null ? void 0 : i.anchorOptions) != null && v.length && Ie(f, x);
-  }, [s]), Ie = dt((m, v) => {
+  }, [r == null ? void 0 : r.options]);
+  j(() => {
+    V.emit("pdp/values", y);
+  }, [JSON.stringify(y)]);
+  const Tt = ft(r);
+  Tt.current = r;
+  const yo = it(async (m) => {
+    var h;
+    const p = Tt.current, I = Object.fromEntries(Object.entries(m).filter(([, S]) => S.label !== q)), x = to(I, p == null ? void 0 : p.options);
+    !v && p != null && p.options && !F(p.options) && kt({ optionsUIDs: x.join(",") }), M((S) => ({ ...S, optionsUIDs: rt(p, S.optionsUIDs, x) }));
+    const k = await xt(s, { anchors: l == null ? void 0 : l.anchorOptions, isBundle: p == null ? void 0 : p.isBundle, optionsUIDs: x, preselectFirstOption: !A });
+    if (Z(k), k != null && k.isBundle && k.options) {
+      const S = k.optionUIDs ?? x;
+      M((Q) => {
+        const z = Bt(Q.bundleOptionQuantities, k.options, S);
+        return { ...Q, optionsUIDs: rt(k, Q.optionsUIDs, S), bundleOptionQuantities: z, enteredOptions: zt(Q.enteredOptions, Q.bundleOptionQuantities, z) };
+      });
+    }
+    H(_t(k == null ? void 0 : k.options, (k == null ? void 0 : k.optionUIDs) ?? x, k == null ? void 0 : k.isBundle)), (h = l == null ? void 0 : l.anchorOptions) != null && h.length && wo(k, x);
+  }, [s]), wo = it((m, h) => {
     const p = (m == null ? void 0 : m.optionUIDs) ?? [];
-    v.every((x) => p.includes(x)) || (A(m == null ? void 0 : m.options), at((x) => ({ ...x, optionsUIDs: ut(a, x.optionsUIDs, p) })), wt(yt(m == null ? void 0 : m.options, p, m == null ? void 0 : m.isBundle)));
-  }, [s]), Qt = dt((m) => {
-    Object.keys(m).length !== 0 && wt(!1);
-  }, []), St = nt(() => {
+    h.every((I) => p.includes(I)) || (Y(m == null ? void 0 : m.options), M((I) => ({ ...I, optionsUIDs: rt(r, I.optionsUIDs, p) })), H(_t(m == null ? void 0 : m.options, p, m == null ? void 0 : m.isBundle)));
+  }, [s]), Rt = it((m) => {
+    Object.keys(m).length !== 0 && H(!1);
+  }, []), Ot = at(() => {
     var m;
-    return (m = a == null ? void 0 : a.attributes) == null ? void 0 : m.map(({ label: v, value: p, id: x }, f) => {
-      if (x === "ac_giftcard" || x === "ac_customizable_options") return "";
-      const k = Yt(p) ? Kt(p, Y) : p.toString();
-      return it("li", { children: [v, ": ", o("span", { dangerouslySetInnerHTML: { __html: k } })] }, f);
+    return (m = r == null ? void 0 : r.attributes) == null ? void 0 : m.map(({ label: h, value: p, id: I }, x) => {
+      if (I === "ac_giftcard" || I === "ac_customizable_options") return "";
+      const k = Ft(p) ? Gt(p, T) : p.toString();
+      return nt("li", { children: [h, ": ", e("span", { dangerouslySetInnerHTML: { __html: k } })] }, x);
     });
-  }, [a == null ? void 0 : a.attributes, Y]), De = !n && a != null && a.inStock ? o(U, { name: "Quantity", slot: l == null ? void 0 : l.Quantity, context: { ...R }, children: o(Jt, { name: "quantity", defaultValue: M.quantity.toString(), value: M.quantity.toString(), min: 1, "aria-label": G, className: "pdp-product__quantity", onValue: (m) => {
-    const v = Number(m);
-    Rt({ quantity: v }), !h && a != null && a.options && (Vt(a.options) || Dt({ quantity: v }));
-  } }, "quantity") }) : void 0, Pe = () => {
-    if (a != null && a.options) return o(U, { name: "Options", slot: l == null ? void 0 : l.Options, context: { ...R }, children: o(Wt, { selectedUIDs: M.optionsUIDs, options: a.options, defaultOptions: M.optionsUIDs, selectionsToUpdate: K, hideSelectedValue: w, disablePreselections: S, onValues: ke, onErrors: Qt, bundleOptionQuantities: M.bundleOptionQuantities, onBundleOptionQuantityChange: xe }) });
-  }, Oe = () => {
-    if (a != null && a.attributes) {
-      const m = a.attributes.filter((v) => v.id === "ac_giftcard");
+  }, [r == null ? void 0 : r.attributes, T]), xo = !n && r != null && r.inStock ? e(B, { name: "Quantity", slot: a == null ? void 0 : a.Quantity, context: { ...D }, children: e(Ht, { name: "quantity", defaultValue: y.quantity.toString(), value: y.quantity.toString(), min: 1, "aria-label": dt, className: "pdp-product__quantity", onValue: (m) => {
+    const h = Number(m);
+    bt({ quantity: h }), !v && r != null && r.options && (F(r.options) || kt({ quantity: h }));
+  } }, "quantity") }) : void 0, ko = () => {
+    if (r != null && r.options) return e(B, { name: "Options", slot: a == null ? void 0 : a.Options, context: { ...D }, children: e(Jt, { selectedUIDs: y.optionsUIDs, options: r.options, defaultOptions: y.optionsUIDs, selectionsToUpdate: lt, hideSelectedValue: f, disablePreselections: A, onValues: yo, onErrors: Rt, bundleOptionQuantities: y.bundleOptionQuantities, onBundleOptionQuantityChange: fo }) });
+  }, Io = () => {
+    if (r != null && r.attributes) {
+      const m = r.attributes.filter((h) => h.id === "ac_giftcard");
       if (m.length > 0) {
-        const v = m.map((p, x) => {
-          var f;
+        const h = m.map((p, I) => {
+          var x;
           try {
-            const k = JSON.parse(p.value), E = M.enteredOptions || [], W = ((f = k.options) == null ? void 0 : f.map(($) => {
-              const Q = E.find((j) => j.uid === $.uid);
-              return { id: $.uid, value: (Q == null ? void 0 : Q.value) || "" };
+            const k = JSON.parse(p.value), S = y.enteredOptions || [], Q = ((x = k.options) == null ? void 0 : x.map((z) => {
+              const E = S.find((L) => L.uid === z.uid);
+              return { id: z.uid, value: (E == null ? void 0 : E.value) || "" };
             })) || [];
-            return o(Zt, { options: k.options || [], optionValues: W, onOptionChange: ($, Q) => {
-              var j;
-              const Z = M.enteredOptions || [], lt = Z.findIndex((J) => J.uid === $);
-              let X;
-              if (lt !== -1 ? X = Z.map((J) => J.uid === $ ? { ...J, value: Q } : J) : X = [...Z, { uid: $, value: Q }], Rt({ enteredOptions: X }), a) {
-                const J = { ...a }, Ct = ((j = J.attributes) == null ? void 0 : j.map((_t) => {
-                  var Lt;
-                  if (_t.id === "ac_giftcard") try {
-                    const qt = JSON.parse(_t.value), Ae = ((Lt = qt.options) == null ? void 0 : Lt.map((At) => At.uid === $ ? { ...At, value: Q } : At)) || [];
-                    return { ..._t, value: JSON.stringify({ ...qt, options: Ae }) };
+            return e(Kt, { options: k.options || [], optionValues: Q, onOptionChange: (z, E) => {
+              var L;
+              const X = y.enteredOptions || [], et = X.findIndex((J) => J.uid === z);
+              let W;
+              if (et !== -1 ? W = X.map((J) => J.uid === z ? { ...J, value: E } : J) : W = [...X, { uid: z, value: E }], bt({ enteredOptions: W }), r) {
+                const J = { ...r }, Ct = ((L = J.attributes) == null ? void 0 : L.map((mt) => {
+                  var Qt;
+                  if (mt.id === "ac_giftcard") try {
+                    const Lt = JSON.parse(mt.value), Oo = ((Qt = Lt.options) == null ? void 0 : Qt.map((At) => At.uid === z ? { ...At, value: E } : At)) || [];
+                    return { ...mt, value: JSON.stringify({ ...Lt, options: Oo }) };
                   } catch {
-                    return _t;
+                    return mt;
                   }
-                  return _t;
+                  return mt;
                 })) || [];
-                J.attributes = Ct, ht(J);
+                J.attributes = Ct, Z(J);
               }
-            }, onValidationChange: ($) => {
-              $ || Qt({ giftCard: "Invalid gift card data" }), wt($);
-            }, className: "pdp-product__gift-card-options" }, `giftcard-${x}`);
+            }, onValidationChange: (z) => {
+              z || Rt({ giftCard: "Invalid gift card data" }), H(z);
+            }, className: "pdp-product__gift-card-options" }, `giftcard-${I}`);
           } catch (k) {
             return console.warn("Invalid gift card data format:", k), null;
           }
         }).filter((p) => p !== null);
-        return v.length > 0 ? o("div", { className: "pdp-product__gift-card-options-container", children: v }) : void 0;
+        return h.length > 0 ? e("div", { className: "pdp-product__gift-card-options-container", children: h }) : void 0;
       }
     }
-  }, Se = () => {
-    if (a != null && a.attributes) {
-      const m = a.attributes.filter((v) => {
+  }, Do = () => {
+    if (r != null && r.attributes) {
+      const m = r.attributes.filter((h) => {
         var p;
-        return v.id === "ac_downloadable" && ((p = v.roles) == null ? void 0 : p.includes("visible_in_pdp"));
+        return h.id === "ac_downloadable" && ((p = h.roles) == null ? void 0 : p.includes("visible_in_pdp"));
       });
       if (m.length > 0) {
-        const v = m.map((p, x) => {
-          var f, k;
+        const h = m.map((p, I) => {
+          var x, k;
           try {
-            const E = typeof p.value == "string" ? JSON.parse(p.value) : p.value;
-            return o(Xt, { label: p.label, value: E, onLinkChange: (W, $) => {
-              at((Q) => {
-                const j = Q.optionsUIDs || [], Z = $ ? j.includes(W) ? j : [...j, W] : j.filter((lt) => lt !== W);
-                return { ...Q, optionsUIDs: Z };
+            const S = typeof p.value == "string" ? JSON.parse(p.value) : p.value;
+            return e(Yt, { label: p.label, value: S, onLinkChange: (Q, z) => {
+              M((E) => {
+                const L = E.optionsUIDs || [], X = z ? L.includes(Q) ? L : [...L, Q] : L.filter((et) => et !== Q);
+                return { ...E, optionsUIDs: X };
               });
-            }, currency: (k = (f = a.prices) == null ? void 0 : f.final) == null ? void 0 : k.currency, className: "pdp-product__downloadable-options" }, `downloadable-${x}`);
-          } catch (E) {
-            return console.warn("Invalid downloadable data format:", E), null;
+            }, currency: (k = (x = r.prices) == null ? void 0 : x.final) == null ? void 0 : k.currency, className: "pdp-product__downloadable-options" }, `downloadable-${I}`);
+          } catch (S) {
+            return console.warn("Invalid downloadable data format:", S), null;
           }
         }).filter((p) => p !== null);
-        return v.length > 0 ? o("div", { className: "pdp-product__downloadable-options-container", children: v }) : void 0;
+        return h.length > 0 ? e("div", { className: "pdp-product__downloadable-options-container", children: h }) : void 0;
       }
     }
-  }, Ce = () => {
-    if (a != null && a.attributes) {
-      const m = a.attributes.filter((v) => v.id === "ac_customizable_options");
+  }, Po = () => {
+    if (r != null && r.attributes) {
+      const m = r.attributes.filter((h) => h.id === "ac_customizable_options");
       if (m.length > 0) {
-        const v = m.map((p, x) => {
-          var f, k, E, W;
+        const h = m.map((p, I) => {
+          var x, k, S, Q;
           try {
-            const $ = typeof p.value == "string" ? JSON.parse(p.value) : p.value, Q = Le($);
-            return !((f = Q.selectable) != null && f.length) && !((k = Q.shopperInput) != null && k.length) ? null : o(te, { options: Q.selectable, selectedUIDs: M.optionsUIDs || [], currency: (W = (E = a.prices) == null ? void 0 : E.final) == null ? void 0 : W.currency, shopperInput: Q.shopperInput, enteredOptions: M.enteredOptions, onEnteredValueChange: (j, Z) => {
-              at((lt) => ({ ...lt, enteredOptions: [...(lt.enteredOptions || []).filter((X) => X.uid !== j), ...Z === "" ? [] : [{ uid: j, value: Z }]] }));
-            }, onValueToggle: (j, Z) => {
-              at((lt) => {
-                const X = lt.optionsUIDs || [], J = Z ? X.includes(j) ? X : [...X, j] : X.filter((Ct) => Ct !== j);
-                return { ...lt, optionsUIDs: J };
+            const z = typeof p.value == "string" ? JSON.parse(p.value) : p.value, E = Ro(z);
+            return !((x = E.selectable) != null && x.length) && !((k = E.shopperInput) != null && k.length) ? null : e(Zt, { options: E.selectable, selectedUIDs: y.optionsUIDs || [], currency: (Q = (S = r.prices) == null ? void 0 : S.final) == null ? void 0 : Q.currency, shopperInput: E.shopperInput, enteredOptions: y.enteredOptions, onEnteredValueChange: (L, X) => {
+              M((et) => ({ ...et, enteredOptions: [...(et.enteredOptions || []).filter((W) => W.uid !== L), ...X === "" ? [] : [{ uid: L, value: X }]] }));
+            }, onValueToggle: (L, X) => {
+              M((et) => {
+                const W = et.optionsUIDs || [], J = X ? W.includes(L) ? W : [...W, L] : W.filter((Ct) => Ct !== L);
+                return { ...et, optionsUIDs: J };
               });
-            }, className: "pdp-product__customizable-options" }, `customizable-options-${x}`);
-          } catch ($) {
-            return console.warn("Invalid customizable options data format:", $), null;
+            }, className: "pdp-product__customizable-options" }, `customizable-options-${I}`);
+          } catch (z) {
+            return console.warn("Invalid customizable options data format:", z), null;
           }
         }).filter((p) => p !== null);
-        return v.length > 0 ? o("div", { className: "pdp-product__customizable-options-container", children: v }) : void 0;
+        return h.length > 0 ? e("div", { className: "pdp-product__customizable-options-container", children: h }) : void 0;
       }
     }
-  };
-  return o("div", { ...P, children: o(Ue, { title: o(U, { name: "Title", slot: l == null ? void 0 : l.Title, context: { ...R }, children: a == null ? void 0 : a.name }), sku: e ? void 0 : o(U, { name: "SKU", slot: l == null ? void 0 : l.SKU, context: { ...R }, children: a == null ? void 0 : a.sku }), options: Pe(), giftCardOptions: Oe(), downloadableOptions: Se(), customizableOptions: Ce(), breadcrumbs: (l == null ? void 0 : l.Breadcrumbs) && o(U, { name: "Breadcrumbs", slot: l == null ? void 0 : l.Breadcrumbs, context: { ...R, setSeparator(m) {
-    this._registerMethod((...v) => {
-      const p = m(...v), x = p && o(Nt, { source: p });
-      this._setProps((f) => ({ ...f, separator: x, children: [o(Ut, { separator: x, categories: f.categories })] }));
+  }, $ = oo(r, y.bundleOptionQuantities, y.optionsUIDs);
+  return e("div", { ...O, children: e(Ao, { title: e(B, { name: "Title", slot: a == null ? void 0 : a.Title, context: { ...D }, children: r == null ? void 0 : r.name }), sku: t ? void 0 : e(B, { name: "SKU", slot: a == null ? void 0 : a.SKU, context: { ...D }, children: r == null ? void 0 : r.sku }), options: ko(), giftCardOptions: Io(), downloadableOptions: Do(), customizableOptions: Po(), breadcrumbs: (a == null ? void 0 : a.Breadcrumbs) && e(B, { name: "Breadcrumbs", slot: a == null ? void 0 : a.Breadcrumbs, context: { ...D, setSeparator(m) {
+    this._registerMethod((...h) => {
+      const p = m(...h), I = p && e(Nt, { source: p });
+      this._setProps((x) => ({ ...x, separator: I, children: [e(St, { separator: I, categories: x.categories })] }));
     });
   }, appendLink(m) {
-    this._registerMethod((...v) => {
-      const { text: p, ...x } = m(...v), f = o("a", { ...x, children: p });
+    this._registerMethod((...h) => {
+      const { text: p, ...I } = m(...h), x = e("a", { ...I, children: p });
       this._setProps((k) => {
-        const E = [...k.categories || [], f];
-        return { ...k, categories: E, children: [o(Ut, { separator: k.separator, categories: E })] };
+        const S = [...k.categories || [], x];
+        return { ...k, categories: S, children: [e(St, { separator: k.separator, categories: S })] };
       });
     });
   }, appendHTMLElement(m) {
-    this._registerMethod((...v) => {
-      const p = m(...v), x = this._htmlElementToVNode(p);
-      this._setProps((f) => {
-        const k = [...f.categories || [], x];
-        return { ...f, categories: k, children: [o(Ut, { separator: f.separator, categories: k })] };
+    this._registerMethod((...h) => {
+      const p = m(...h), I = this._htmlElementToVNode(p);
+      this._setProps((x) => {
+        const k = [...x.categories || [], I];
+        return { ...x, categories: k, children: [e(St, { separator: x.separator, categories: k })] };
       });
     });
-  } } }), quantity: De, actions: o(U, { name: "Actions", slot: l == null ? void 0 : l.Actions, context: { ...R, appendButton(m) {
-    this._registerMethod((...v) => {
-      const p = m(...v);
+  } } }), quantity: xo, actions: e(B, { name: "Actions", slot: a == null ? void 0 : a.Actions, context: { ...D, appendButton(m) {
+    this._registerMethod((...h) => {
+      const p = m(...h);
       if (!p) return;
-      const { text: x, icon: f, ...k } = p, E = o(Mt, { type: "button", ...k, icon: f && o(Nt, { source: f }), children: x });
-      this._setProps((W) => ({ children: [...W.children || [], E] }));
+      const { text: I, icon: x, ...k } = p, S = e(qt, { type: "button", ...k, icon: x && e(Nt, { source: x }), children: I });
+      this._setProps((Q) => ({ children: [...Q.children || [], S] }));
     });
-  } }, children: !(l != null && l.Actions) && o(Mt, { size: "medium", type: "submit", icon: o(Nt, { source: "Cart" }), disabled: !(a != null && a.inStock) || !jt, "aria-label": F, onClick: () => y == null ? void 0 : y(M), children: F }) }), shortDescription: t ? void 0 : o(U, { name: "ShortDescription", slot: l == null ? void 0 : l.ShortDescription, context: { ...R }, children: o("div", { dangerouslySetInnerHTML: { __html: (a == null ? void 0 : a.shortDescription) ?? "" } }) }), description: r ? void 0 : o(U, { name: "Description", slot: l == null ? void 0 : l.Description, context: { ...R }, children: o("div", { dangerouslySetInnerHTML: { __html: (a == null ? void 0 : a.description) ?? "" } }) }), media: Ee(a == null ? void 0 : a.gallery, b), specialPrice: (C = a == null ? void 0 : a.prices) != null && C.visible ? o(U, { name: "SpecialPrice", slot: l == null ? void 0 : l.SpecialPrice, context: { ...R }, children: o(kt, { ...(et = a.prices) == null ? void 0 : et.final, locale: ft(Y) }) }) : void 0, price: (L = a == null ? void 0 : a.prices) != null && L.visible && (rt = a == null ? void 0 : a.prices) != null && rt.regular && ((V = (N = a == null ? void 0 : a.prices) == null ? void 0 : N.final) == null ? void 0 : V.amount) !== ((z = (q = a == null ? void 0 : a.prices) == null ? void 0 : q.regular) == null ? void 0 : z.amount) ? o(U, { name: "RegularPrice", slot: l == null ? void 0 : l.RegularPrice, context: { ...R }, children: o(kt, { ...(ot = a.prices) == null ? void 0 : ot.regular, locale: ft(Y) }) }) : void 0, zoomType: I, closeButton: g, carouselConfig: { ...b }, outOfStock: !(a != null && a.inStock), attributes: c ? void 0 : o(U, { name: "Attributes", slot: l == null ? void 0 : l.Attributes, context: { ...R }, children: St != null && St.length ? it(bt, { children: [ct, o("ul", { children: St })] }) : null }), galleryContent: (l == null ? void 0 : l.GalleryContent) && o(U, { name: "GalleryContent", slot: l.GalleryContent, context: { ...R } }), infoContent: (l == null ? void 0 : l.InfoContent) && o(U, { name: "InfoContent", slot: l.InfoContent, context: { ...R } }), productContent: (l == null ? void 0 : l.Content) && o(U, { name: "Content", slot: l.Content, context: { ...R } }) }) });
+  } }, children: !(a != null && a.Actions) && e(qt, { size: "medium", type: "submit", icon: e(Nt, { source: "Cart" }), disabled: !(r != null && r.inStock) || !ot, "aria-label": K, onClick: () => w == null ? void 0 : w(y), children: K }) }), shortDescription: o ? void 0 : e(B, { name: "ShortDescription", slot: a == null ? void 0 : a.ShortDescription, context: { ...D }, children: e("div", { dangerouslySetInnerHTML: { __html: (r == null ? void 0 : r.shortDescription) ?? "" } }) }), description: i ? void 0 : e(B, { name: "Description", slot: a == null ? void 0 : a.Description, context: { ...D }, children: e("div", { dangerouslySetInnerHTML: { __html: (r == null ? void 0 : r.description) ?? "" } }) }), media: qo(r == null ? void 0 : r.gallery, _), specialPrice: $ != null && $.visible ? e(B, { name: "SpecialPrice", slot: a == null ? void 0 : a.SpecialPrice, context: { ...D }, children: e(wt, { ...$ == null ? void 0 : $.final, locale: vt(T) }) }) : void 0, price: $ != null && $.visible && $ != null && $.regular && ((N = $ == null ? void 0 : $.final) == null ? void 0 : N.amount) !== ((ct = $ == null ? void 0 : $.regular) == null ? void 0 : ct.amount) ? e(B, { name: "RegularPrice", slot: a == null ? void 0 : a.RegularPrice, context: { ...D }, children: e(wt, { ...$ == null ? void 0 : $.regular, locale: vt(T) }) }) : void 0, zoomType: P, closeButton: c, carouselConfig: { ..._ }, outOfStock: !(r != null && r.inStock), attributes: g ? void 0 : e(B, { name: "Attributes", slot: a == null ? void 0 : a.Attributes, context: { ...D }, children: Ot != null && Ot.length ? nt(ht, { children: [U, e("ul", { children: Ot })] }) : null }), galleryContent: (a == null ? void 0 : a.GalleryContent) && e(B, { name: "GalleryContent", slot: a.GalleryContent, context: { ...D } }), infoContent: (a == null ? void 0 : a.InfoContent) && e(B, { name: "InfoContent", slot: a.InfoContent, context: { ...D } }), productContent: (a == null ? void 0 : a.Content) && e(B, { name: "Content", slot: a.Content, context: { ...D } }) }) });
 };
-de.getInitialData = async function({ sku: s, disableDropdownPreselection: e = !1, optionsConfig: n }) {
-  var t, r;
-  const c = (r = (t = gt.getConfig().models) == null ? void 0 : t.ProductDetails) == null ? void 0 : r.initialData;
-  return c ? Qe(c) : It(s, { preselectFirstOption: !e, anchors: n == null ? void 0 : n.anchorOptions });
+lo.getInitialData = async function({ sku: s, disableDropdownPreselection: t = !1, optionsConfig: n }) {
+  var o, i;
+  const g = (i = (o = pt.getConfig().models) == null ? void 0 : o.ProductDetails) == null ? void 0 : i.initialData;
+  return g ? To(g) : xt(s, { preselectFirstOption: !t, anchors: n == null ? void 0 : n.anchorOptions });
 };
-de.displayName = "ProductDetails";
+lo.displayName = "ProductDetails";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const pe = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  var r, c, h, w, l, u, d, b, i, _, y;
-  const { globalLocale: I = "en-US" } = gt.getConfig(), [g, S] = O(s), [P, C] = O(I);
-  return B(() => {
-    const et = T.on("pdp/data", S, { scope: e }), L = T.on("locale", C);
+const io = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  var i, g;
+  const { globalLocale: v = "en-US" } = pt.getConfig(), [f, a] = C(s), [u, d] = C(() => It({ scope: t })), [_, l] = C(v);
+  j(() => {
+    a(s);
+  }, [s]), j(() => {
+    d(It({ scope: t }));
+    const A = V.on("pdp/data", a, { scope: t }), O = V.on("pdp/values", d, { scope: t }), N = V.on("locale", l);
     return () => {
-      et == null || et.off(), L == null || L.off();
+      A == null || A.off(), O == null || O.off(), N == null || N.off();
     };
-  }, [e]), !g || !g.prices ? null : o(ze, { ...t, specialPrice: (r = g.prices) != null && r.visible ? o(kt, { ...(c = g.prices) == null ? void 0 : c.final, locale: ft(P) }) : void 0, price: (h = g.prices) != null && h.visible && (w = g.prices) != null && w.regular && ((l = g.prices) == null ? void 0 : l.final.amount) !== ((u = g.prices) == null ? void 0 : u.regular.amount) ? o(kt, { ...(d = g.prices) == null ? void 0 : d.regular, locale: ft(P) }) : void 0, tiers: (b = g.prices) != null && b.visible && ((_ = (i = g.prices) == null ? void 0 : i.tiers) == null ? void 0 : _.length) > 0 ? o(Te, { tiers: g.prices.tiers, locale: ft(P), regularPrice: (y = g.prices.regular) == null ? void 0 : y.amount }) : void 0 });
+  }, [t]);
+  const b = !(u != null && u.sku) || !(f != null && f.sku) || u.sku.toLowerCase() === f.sku.toLowerCase(), w = b ? u == null ? void 0 : u.bundleOptionQuantities : void 0, P = b ? u == null ? void 0 : u.optionsUIDs : void 0, c = oo(f, w, P);
+  return !f || !c ? null : e(No, { ...o, specialPrice: c != null && c.visible ? e(wt, { ...c == null ? void 0 : c.final, locale: vt(_) }) : void 0, price: c != null && c.visible && c != null && c.regular && (c == null ? void 0 : c.final.amount) !== (c == null ? void 0 : c.regular.amount) ? e(wt, { ...c == null ? void 0 : c.regular, locale: vt(_) }) : void 0, tiers: c != null && c.visible && ((i = c == null ? void 0 : c.tiers) == null ? void 0 : i.length) > 0 ? e(So, { tiers: c.tiers, locale: vt(_), regularPrice: (g = c.regular) == null ? void 0 : g.amount }) : void 0 });
 };
-pe.getInitialData = H;
-pe.displayName = "ProductPrice";
+io.getInitialData = G;
+io.displayName = "ProductPrice";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ce = ({ initialData: s = { data: null, optionsUIDs: [] }, scope: e, hideSelectedValue: n = !1, transformer: t, slots: r, onValues: c, onErrors: h, children: w, ...l }) => {
+const ro = ({ initialData: s = { data: null, optionsUIDs: [] }, scope: t, hideSelectedValue: n = !1, transformer: o, slots: i, onValues: g, onErrors: v, children: f, ...a }) => {
   var u;
-  const [d, b] = O(s.data), [i, _] = O(s.optionsUIDs), [y, I] = O({}), [g, S] = O(), P = pt("PDP.Swatches.ChooseOption.label").label, C = nt(() => {
+  const [d, _] = C(s.data), [l, b] = C(s.optionsUIDs), [w, P] = C({}), [c, A] = C(), O = st("PDP.Swatches.ChooseOption.label").label, N = at(() => {
     if (d != null && d.options) {
-      if (!t) return d.options;
+      if (!o) return d.options;
       try {
-        return t(d.options) ?? d.options;
-      } catch (N) {
-        return console.error("ProductOptions: transformer threw an error, using original options", N), d.options;
+        return o(d.options) ?? d.options;
+      } catch (U) {
+        return console.error("ProductOptions: transformer threw an error, using original options", U), d.options;
       }
     }
-  }, [d == null ? void 0 : d.options, t]);
-  B(() => {
-    const N = T.on("pdp/data", b, { scope: e }), V = T.on("pdp/values", ({ optionsUIDs: q, bundleOptionQuantities: z }) => {
-      q && _(q), z && I(z);
-    }, { scope: e });
+  }, [d == null ? void 0 : d.options, o]);
+  j(() => {
+    const U = V.on("pdp/data", _, { scope: t }), q = V.on("pdp/values", ({ optionsUIDs: T, bundleOptionQuantities: R }) => {
+      T && b(T), R && P(R);
+    }, { scope: t });
     return () => {
-      N == null || N.off(), V == null || V.off();
+      U == null || U.off(), q == null || q.off();
     };
   }, []);
-  const et = dt(async (N) => {
-    var V;
+  const ct = it(async (U) => {
+    var q;
     if (!(d != null && d.sku)) return;
-    const { persistURLParams: q, anchors: z, acdl: ot } = gt.getConfig() ?? {}, F = Object.fromEntries(Object.entries(N).filter(([, A]) => A.label !== P)), G = le(F, C);
-    q && !(d != null && d.isBundle) && Dt({ optionsUIDs: G.join(",") });
-    const ct = ((V = ne({ scope: e })) == null ? void 0 : V.optionsUIDs) ?? [];
-    ct.join("|") !== (ut(d, ct, G) ?? []).join("|") && !(d != null && d.isBundle) && tt((A) => ({ ...A, optionsUIDs: ut(d, A.optionsUIDs, G) }), { scope: e }), c == null || c(G);
-    const D = await It(d.sku, { optionsUIDs: G ?? [], isBundle: d == null ? void 0 : d.isBundle, anchors: z });
-    T.emit("pdp/data", D, { scope: e });
-    const Y = (A) => {
-      !(d != null && d.isBundle) || !(D != null && D.options) || tt((a) => {
-        const ht = oe(a.bundleOptionQuantities, D.options, A);
-        return { ...a, optionsUIDs: ut(d, a.optionsUIDs, A), bundleOptionQuantities: ht };
-      }, { scope: e });
+    const { persistURLParams: T, anchors: R, acdl: lt } = pt.getConfig() ?? {}, Y = Object.fromEntries(Object.entries(U).filter(([, D]) => D.label !== O)), r = to(Y, N);
+    T && !(d != null && d.isBundle) && kt({ optionsUIDs: r.join(",") });
+    const Z = ((q = It({ scope: t })) == null ? void 0 : q.optionsUIDs) ?? [];
+    Z.join("|") !== (rt(d, Z, r) ?? []).join("|") && !(d != null && d.isBundle) && tt((D) => ({ ...D, optionsUIDs: rt(d, D.optionsUIDs, r) }), { scope: t }), g == null || g(r);
+    const y = await xt(d.sku, { optionsUIDs: r ?? [], isBundle: d == null ? void 0 : d.isBundle, anchors: R });
+    V.emit("pdp/data", y, { scope: t });
+    const M = (D) => {
+      !(d != null && d.isBundle) || !(y != null && y.options) || tt((F) => {
+        const bt = Bt(F.bundleOptionQuantities, y.options, D);
+        return { ...F, optionsUIDs: rt(d, F.optionsUIDs, D), bundleOptionQuantities: bt };
+      }, { scope: t });
     };
-    let st = (D == null ? void 0 : D.optionUIDs) ?? G, K = yt(D == null ? void 0 : D.options, st, D == null ? void 0 : D.isBundle);
-    if (z != null && z.length) {
-      const A = (D == null ? void 0 : D.optionUIDs) ?? [];
-      G.every((a) => A.includes(a)) || (S(D == null ? void 0 : D.options), st = A, d != null && d.isBundle || tt((a) => ({ ...a, optionsUIDs: ut(d, a.optionsUIDs, A) }), { scope: e }), K = yt(D == null ? void 0 : D.options, A, D == null ? void 0 : D.isBundle));
+    let ot = (y == null ? void 0 : y.optionUIDs) ?? r, H = _t(y == null ? void 0 : y.options, ot, y == null ? void 0 : y.isBundle);
+    if (R != null && R.length) {
+      const D = (y == null ? void 0 : y.optionUIDs) ?? [];
+      r.every((F) => D.includes(F)) || (A(y == null ? void 0 : y.options), ot = D, d != null && d.isBundle || tt((F) => ({ ...F, optionsUIDs: rt(d, F.optionsUIDs, D) }), { scope: t }), H = _t(y == null ? void 0 : y.options, D, y == null ? void 0 : y.isBundle));
     }
-    ct.join("|") !== st.join("|") && Y(st), Bt(() => K, { scope: e }), ot && D && (D == null ? void 0 : D.variantSku) !== d.sku && ae(D);
-  }, [P, d, c, e, C]), L = dt((N, V) => {
-    const q = C == null ? void 0 : C.flatMap((z) => z.items).find((z) => z.id === N);
-    q != null && q.canEditQuantity && tt((z) => {
-      const ot = { ...z.bundleOptionQuantities ?? {}, [N]: V };
-      return { ...z, bundleOptionQuantities: ot };
-    }, { scope: e });
-  }, [e, C]), rt = dt((N) => {
-    Object.keys(N).length !== 0 && (Bt(() => !1, { scope: e }), h == null || h(N));
-  }, [h, e]);
-  return !d || !C ? null : o(U, { name: "Swatches", slot: r == null ? void 0 : r.Swatches, context: { data: d, optionsUIDs: i }, children: o(Wt, { ...l, options: C, selectedUIDs: i, defaultOptions: i, selectionsToUpdate: g, hideSelectedValue: n, disablePreselections: !((u = gt.getConfig()) != null && u.preselectFirstOption), onValues: et, onErrors: rt, bundleOptionQuantities: y, onBundleOptionQuantityChange: L, imageSwatchNode: r != null && r.SwatchImage ? ({ imageSwatchContext: N, ...V }) => o(U, { name: "SwatchImage", slot: r == null ? void 0 : r.SwatchImage, slotTag: "span", contentTag: "span", context: { data: d, optionsUIDs: i, defaultImageProps: V, imageSwatchContext: N } }) : void 0 }) });
+    Z.join("|") !== ot.join("|") && M(ot), Vt(() => H, { scope: t }), lt && y && (y == null ? void 0 : y.variantSku) !== d.sku && Wt(y);
+  }, [O, d, g, t, N]), K = it((U, q) => {
+    const T = N == null ? void 0 : N.flatMap((R) => R.items).find((R) => R.id === U);
+    T != null && T.canEditQuantity && tt((R) => {
+      const lt = { ...R.bundleOptionQuantities ?? {}, [U]: q };
+      return { ...R, bundleOptionQuantities: lt };
+    }, { scope: t });
+  }, [t, N]), dt = it((U) => {
+    Object.keys(U).length !== 0 && (Vt(() => !1, { scope: t }), v == null || v(U));
+  }, [v, t]);
+  return !d || !N ? null : e(B, { name: "Swatches", slot: i == null ? void 0 : i.Swatches, context: { data: d, optionsUIDs: l }, children: e(Jt, { ...a, options: N, selectedUIDs: l, defaultOptions: l, selectionsToUpdate: c, hideSelectedValue: n, disablePreselections: !((u = pt.getConfig()) != null && u.preselectFirstOption), onValues: ct, onErrors: dt, bundleOptionQuantities: w, onBundleOptionQuantityChange: K, imageSwatchNode: i != null && i.SwatchImage ? ({ imageSwatchContext: U, ...q }) => e(B, { name: "SwatchImage", slot: i == null ? void 0 : i.SwatchImage, slotTag: "span", contentTag: "span", context: { data: d, optionsUIDs: l, defaultImageProps: q, imageSwatchContext: U } }) : void 0 }) });
 };
-ce.getInitialData = async function(s) {
-  var e;
-  const n = await H({ scope: s == null ? void 0 : s.scope }), t = ((e = ne({ scope: s == null ? void 0 : s.scope })) == null ? void 0 : e.optionsUIDs) ?? [];
-  return { data: n, optionsUIDs: t };
+ro.getInitialData = async function(s) {
+  var t;
+  const n = await G({ scope: s == null ? void 0 : s.scope }), o = ((t = It({ scope: s == null ? void 0 : s.scope })) == null ? void 0 : t.optionsUIDs) ?? [];
+  return { data: n, optionsUIDs: o };
 };
-ce.displayName = "ProductOptions";
+ro.displayName = "ProductOptions";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ue = ({ initialData: s = null, scope: e, onValue: n, children: t, ...r }) => {
-  const c = pt("PDP.Product.Incrementer.label").label, [h, w] = O(s), [l, u] = O(() => ee(1));
-  B(() => {
-    const b = T.on("pdp/data", w, { scope: e }), i = T.on("pdp/values", ({ quantity: _ }) => {
-      u(_);
-    }, { eager: !0, scope: e });
+const so = ({ initialData: s = null, scope: t, onValue: n, children: o, ...i }) => {
+  const g = st("PDP.Product.Incrementer.label").label, [v, f] = C(s), [a, u] = C(() => Xt(1));
+  j(() => {
+    const _ = V.on("pdp/data", f, { scope: t }), l = V.on("pdp/values", ({ quantity: b }) => {
+      u(b);
+    }, { eager: !0, scope: t });
     return () => {
-      b == null || b.off(), i == null || i.off();
+      _ == null || _.off(), l == null || l.off();
     };
-  }, [e]);
-  const d = (b) => {
-    const i = parseInt(b, 10);
-    tt((y) => ({ ...y, quantity: i }), { scope: e });
-    const { persistURLParams: _ } = gt.getConfig() ?? {};
-    _ && Dt({ quantity: i }), n == null || n(i);
+  }, [t]);
+  const d = (_) => {
+    const l = parseInt(_, 10);
+    tt((w) => ({ ...w, quantity: l }), { scope: t });
+    const { persistURLParams: b } = pt.getConfig() ?? {};
+    b && kt({ quantity: l }), n == null || n(l);
   };
-  return h ? o(Jt, { name: "quantity", defaultValue: String(l), value: String(l), min: 1, "aria-label": c, onValue: d, ...r, className: mt(["pdp-quantity", r.className]) }, "quantity") : null;
+  return v ? e(Ht, { name: "quantity", defaultValue: String(a), value: String(a), min: 1, "aria-label": g, onValue: d, ...i, className: ut(["pdp-quantity", i.className]) }, "quantity") : null;
 };
-ue.getInitialData = H;
-ue.displayName = "ProductQuantity";
+so.getInitialData = G;
+so.displayName = "ProductQuantity";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ge = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  const [r, c] = O(s);
-  return B(() => {
-    const h = T.on("pdp/data", c, { scope: e });
+const po = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  const [i, g] = C(s);
+  return j(() => {
+    const v = V.on("pdp/data", g, { scope: t });
     return () => {
-      h == null || h.off();
+      v == null || v.off();
     };
-  }, [e]), r ? o("div", { dangerouslySetInnerHTML: { __html: (r == null ? void 0 : r.shortDescription) ?? "" }, ...t, className: mt(["pdp-short-description", t.className]) }) : null;
+  }, [t]), i ? e("div", { dangerouslySetInnerHTML: { __html: (i == null ? void 0 : i.shortDescription) ?? "" }, ...o, className: ut(["pdp-short-description", o.className]) }) : null;
 };
-ge.getInitialData = H;
-ge.displayName = "ProductShortDescription";
+po.getInitialData = G;
+po.displayName = "ProductShortDescription";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const me = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  const [r, c] = O(s);
-  return B(() => {
-    const h = T.on("pdp/data", c, { scope: e });
+const uo = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  const [i, g] = C(s);
+  return j(() => {
+    const v = V.on("pdp/data", g, { scope: t });
     return () => {
-      h == null || h.off();
+      v == null || v.off();
     };
-  }, [e]), r ? o("div", { dangerouslySetInnerHTML: { __html: (r == null ? void 0 : r.description) ?? "" }, ...t, className: mt(["pdp-description", t.className]) }) : null;
+  }, [t]), i ? e("div", { dangerouslySetInnerHTML: { __html: (i == null ? void 0 : i.description) ?? "" }, ...o, className: ut(["pdp-description", o.className]) }) : null;
 };
-me.getInitialData = H;
-me.displayName = "ProductDescription";
+uo.getInitialData = G;
+uo.displayName = "ProductDescription";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const he = ({ initialData: s = null, scope: e, children: n, slots: t, formatValue: r, ...c }) => {
-  var h;
-  const w = pt("PDP.Product.Details.label").label, { globalLocale: l = "en-US" } = gt.getConfig(), [u, d] = O(l), [b, i] = O(s), _ = nt(() => ({ data: b }), [b]);
-  return B(() => {
-    const y = T.on("pdp/data", i, { scope: e }), I = T.on("locale", d);
+const co = ({ initialData: s = null, scope: t, children: n, slots: o, formatValue: i, ...g }) => {
+  var v;
+  const f = st("PDP.Product.Details.label").label, { globalLocale: a = "en-US" } = pt.getConfig(), [u, d] = C(a), [_, l] = C(s), b = at(() => ({ data: _ }), [_]);
+  return j(() => {
+    const w = V.on("pdp/data", l, { scope: t }), P = V.on("locale", d);
     return () => {
-      y == null || y.off(), I == null || I.off();
+      w == null || w.off(), P == null || P.off();
     };
-  }, [e]), b ? it("div", { ...c, className: mt(["pdp-attributes", c.className]), children: [o("h2", { className: "pdp-attributes__title", children: w }), t != null && t.Attributes ? o(U, { name: "Attributes", slot: t == null ? void 0 : t.Attributes, context: { ..._ } }) : o("ul", { children: (h = b == null ? void 0 : b.attributes) == null ? void 0 : h.map(({ id: y, label: I, value: g }, S) => {
-    if (y != null && y.startsWith("ac_") || !g) return null;
-    const P = Yt(g) ? Kt(g, u) : g.toString(), C = r ? r(P, y, I) : P;
-    return it("li", { children: [I, ": ", o("span", { dangerouslySetInnerHTML: { __html: C } })] }, `attribute-${S}`);
+  }, [t]), _ ? nt("div", { ...g, className: ut(["pdp-attributes", g.className]), children: [e("h2", { className: "pdp-attributes__title", children: f }), o != null && o.Attributes ? e(B, { name: "Attributes", slot: o == null ? void 0 : o.Attributes, context: { ...b } }) : e("ul", { children: (v = _ == null ? void 0 : _.attributes) == null ? void 0 : v.map(({ id: w, label: P, value: c }, A) => {
+    if (w != null && w.startsWith("ac_") || !c) return null;
+    const O = Ft(c) ? Gt(c, u) : c.toString(), N = i ? i(O, w, P) : O;
+    return nt("li", { children: [P, ": ", e("span", { dangerouslySetInnerHTML: { __html: N } })] }, `attribute-${A}`);
   }) })] }) : null;
 };
-he.getInitialData = H;
-he.displayName = "ProductAttributes";
+co.getInitialData = G;
+co.displayName = "ProductAttributes";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ve = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  const { data: r, values: c } = $t({ scope: e, initialData: s, initialValues: { enteredOptions: [] } }), h = (u, d) => {
-    const b = c.enteredOptions || [], i = b.findIndex((_) => _.uid === u) !== -1 ? b.map((_) => _.uid === u ? { ..._, value: d } : _) : [...b, { uid: u, value: d }];
-    tt((_) => ({ ..._, enteredOptions: i }));
-  }, w = (u) => {
-    Bt(() => u);
+const go = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  const { data: i, values: g } = jt({ scope: t, initialData: s, initialValues: { enteredOptions: [] } }), v = (u, d) => {
+    const _ = g.enteredOptions || [], l = _.findIndex((b) => b.uid === u) !== -1 ? _.map((b) => b.uid === u ? { ...b, value: d } : b) : [..._, { uid: u, value: d }];
+    tt((b) => ({ ...b, enteredOptions: l }));
+  }, f = (u) => {
+    Vt(() => u);
   };
-  if (!r) return null;
-  const l = Pt(r, "ac_giftcard");
-  return l.length === 0 ? null : o("div", { ...t, className: mt(["pdp-gift-card-options", t.className]), children: l.map((u, d) => {
-    var b, i, _;
-    return o(Zt, { options: ((b = u.value) == null ? void 0 : b.options) || [], className: t.className, optionValues: (c.enteredOptions || []).map((y) => ({ id: y.uid, value: y.value })), currency: (_ = (i = r.prices) == null ? void 0 : i.final) == null ? void 0 : _.currency, onOptionChange: h, onValidationChange: w }, `giftcard-${d}`);
+  if (!i) return null;
+  const a = Dt(i, "ac_giftcard");
+  return a.length === 0 ? null : e("div", { ...o, className: ut(["pdp-gift-card-options", o.className]), children: a.map((u, d) => {
+    var _, l, b;
+    return e(Kt, { options: ((_ = u.value) == null ? void 0 : _.options) || [], className: o.className, optionValues: (g.enteredOptions || []).map((w) => ({ id: w.uid, value: w.value })), currency: (b = (l = i.prices) == null ? void 0 : l.final) == null ? void 0 : b.currency, onOptionChange: v, onValidationChange: f }, `giftcard-${d}`);
   }) });
 };
-ve.getInitialData = H;
-ve.displayName = "ProductGiftCardOptions";
+go.getInitialData = G;
+go.displayName = "ProductGiftCardOptions";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const _e = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  const { data: r, values: c } = $t({ scope: e, initialData: s, initialValues: { optionsUIDs: [] } }), h = (l, u) => {
-    const d = c.optionsUIDs || [];
-    let b;
-    u ? d.includes(l) ? b = d : b = [...d, l] : b = d.filter((i) => i !== l), tt((i) => ({ ...i, optionsUIDs: b }));
-  }, w = Pt(r, "ac_downloadable");
-  return !r || w.length === 0 ? null : o("div", { ...t, className: mt(["pdp-downloadable-options", t.className]), children: w.map((l, u) => {
-    var d, b;
-    return o(Xt, { label: l.label, value: l.value, onLinkChange: h, currency: (b = (d = r.prices) == null ? void 0 : d.final) == null ? void 0 : b.currency, className: t.className }, `downloadable-${u}`);
+const mo = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  const { data: i, values: g } = jt({ scope: t, initialData: s, initialValues: { optionsUIDs: [] } }), v = (a, u) => {
+    const d = g.optionsUIDs || [];
+    let _;
+    u ? d.includes(a) ? _ = d : _ = [...d, a] : _ = d.filter((l) => l !== a), tt((l) => ({ ...l, optionsUIDs: _ }));
+  }, f = Dt(i, "ac_downloadable");
+  return !i || f.length === 0 ? null : e("div", { ...o, className: ut(["pdp-downloadable-options", o.className]), children: f.map((a, u) => {
+    var d, _;
+    return e(Yt, { label: a.label, value: a.value, onLinkChange: v, currency: (_ = (d = i.prices) == null ? void 0 : d.final) == null ? void 0 : _.currency, className: o.className }, `downloadable-${u}`);
   }) });
 };
-_e.getInitialData = H;
-_e.displayName = "ProductDownloadableOptions";
+mo.getInitialData = G;
+mo.displayName = "ProductDownloadableOptions";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const be = ({ initialData: s = null, scope: e, children: n, ...t }) => {
-  var r, c, h, w;
-  const { data: l, values: u } = $t({ scope: e, initialData: s, initialValues: { optionsUIDs: [] } }), d = Tt(l);
-  B(() => {
-    var _;
-    const y = d.current;
-    if (y && l && y.sku !== l.sku) {
-      const I = new Set((_ = Gt(y)) == null ? void 0 : _.shopperInput.map((g) => g.id));
-      tt((g) => {
-        var S;
-        return { ...g, enteredOptions: (S = g.enteredOptions) == null ? void 0 : S.filter((P) => !I.has(P.uid)) };
-      }, { scope: e });
+const ho = ({ initialData: s = null, scope: t, children: n, ...o }) => {
+  var i, g, v, f;
+  const { data: a, values: u } = jt({ scope: t, initialData: s, initialValues: { optionsUIDs: [] } }), d = ft(a);
+  j(() => {
+    var b;
+    const w = d.current;
+    if (w && a && w.sku !== a.sku) {
+      const P = new Set((b = Mt(w)) == null ? void 0 : b.shopperInput.map((c) => c.id));
+      tt((c) => {
+        var A;
+        return { ...c, enteredOptions: (A = c.enteredOptions) == null ? void 0 : A.filter((O) => !P.has(O.uid)) };
+      }, { scope: t });
     }
-    d.current = l;
-  }, [l, e]);
-  const b = (_, y) => {
-    tt((I) => {
-      const g = I.optionsUIDs || [], S = y ? g.includes(_) ? g : [...g, _] : g.filter((P) => P !== _);
-      return { ...I, optionsUIDs: S };
-    }, { scope: e });
+    d.current = a;
+  }, [a, t]);
+  const _ = (b, w) => {
+    tt((P) => {
+      const c = P.optionsUIDs || [], A = w ? c.includes(b) ? c : [...c, b] : c.filter((O) => O !== b);
+      return { ...P, optionsUIDs: A };
+    }, { scope: t });
   };
-  if (!l) return null;
-  const i = Gt(l);
-  return !((r = i == null ? void 0 : i.selectable) != null && r.length) && !((c = i == null ? void 0 : i.shopperInput) != null && c.length) ? null : o("div", { ...t, className: mt(["pdp-product-customizable-options", t.className]), children: o(te, { options: i.selectable, selectedUIDs: u.optionsUIDs || [], currency: (w = (h = l.prices) == null ? void 0 : h.final) == null ? void 0 : w.currency, onValueToggle: b, shopperInput: i.shopperInput, enteredOptions: u.enteredOptions, onEnteredValueChange: (_, y) => {
-    tt((I) => ({ ...I, enteredOptions: [...(I.enteredOptions || []).filter((g) => g.uid !== _), ...y === "" ? [] : [{ uid: _, value: y }]] }), { scope: e });
-  }, className: t.className }) });
+  if (!a) return null;
+  const l = Mt(a);
+  return !((i = l == null ? void 0 : l.selectable) != null && i.length) && !((g = l == null ? void 0 : l.shopperInput) != null && g.length) ? null : e("div", { ...o, className: ut(["pdp-product-customizable-options", o.className]), children: e(Zt, { options: l.selectable, selectedUIDs: u.optionsUIDs || [], currency: (f = (v = a.prices) == null ? void 0 : v.final) == null ? void 0 : f.currency, onValueToggle: _, shopperInput: l.shopperInput, enteredOptions: u.enteredOptions, onEnteredValueChange: (b, w) => {
+    tt((P) => ({ ...P, enteredOptions: [...(P.enteredOptions || []).filter((c) => c.uid !== b), ...w === "" ? [] : [{ uid: b, value: w }]] }), { scope: t });
+  }, className: o.className }) });
 };
-be.getInitialData = H;
-be.displayName = "ProductCustomizableOptions";
+ho.getInitialData = G;
+ho.displayName = "ProductCustomizableOptions";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const Ge = 3e3;
-function He(s, { enabled: e = !0, timeoutMs: n = Ge } = {}) {
-  const t = s.join("\0"), r = !e || s.length === 0, [c, h] = O(null), [w, l] = O(null);
-  return B(() => {
-    if (r) {
-      h(t), l(null);
+const Mo = 3e3;
+function $o(s, { enabled: t = !0, timeoutMs: n = Mo } = {}) {
+  const o = s.join("\0"), i = !t || s.length === 0, [g, v] = C(null), [f, a] = C(null);
+  return j(() => {
+    if (i) {
+      v(o), a(null);
       return;
     }
-    let u = !1, d = s.length, b = !1;
-    const i = () => {
-      u || (u = !0, b && l(t), h(t));
-    }, _ = window.setTimeout(() => {
-      b = !0, i();
-    }, n), y = (I) => {
-      u || (I && (b = !0), d -= 1, d <= 0 && (window.clearTimeout(_), i()));
+    let u = !1, d = s.length, _ = !1;
+    const l = () => {
+      u || (u = !0, _ && a(o), v(o));
+    }, b = window.setTimeout(() => {
+      _ = !0, l();
+    }, n), w = (P) => {
+      u || (P && (_ = !0), d -= 1, d <= 0 && (window.clearTimeout(b), l()));
     };
-    return s.forEach((I) => {
-      const g = new Image();
-      g.src = I, typeof g.decode == "function" ? g.decode().then(() => y(!1)).catch(() => y(!0)) : (g.onload = () => y(!1), g.onerror = () => y(!0));
+    return s.forEach((P) => {
+      const c = new Image();
+      c.src = P, typeof c.decode == "function" ? c.decode().then(() => w(!1)).catch(() => w(!0)) : (c.onload = () => w(!1), c.onerror = () => w(!0));
     }), () => {
-      u = !0, window.clearTimeout(_);
+      u = !0, window.clearTimeout(b);
     };
-  }, [t, e, n, r]), { ready: r || c === t, error: w === t };
+  }, [o, t, n, i]), { ready: i || g === o, error: f === o };
 }
-const Fe = 200, Ot = (s, e) => ((s == null ? void 0 : s.gallery) ?? []).filter((n) => e || n.type === "image").map((n) => n.type === "image" ? { type: "image", url: n.url, label: n.label } : { type: "video", url: n.url, label: n.title ?? "", preview: n.preview }), Je = (s, e) => Ot(s, e).flatMap((n) => {
-  var t;
-  const r = n.type === "image" ? n.url : vt(n.url, (t = n.preview) == null ? void 0 : t.url);
-  return r ? [r] : [];
-}), Ye = (s, e, n) => {
-  if (s === e) return !0;
-  if (!s || !e) return !1;
-  const t = Ot(s, n), r = Ot(e, n);
-  return t.length === r.length && t.every((c, h) => {
-    var w, l;
-    const u = r[h];
-    return u ? c.type === u.type && c.url === u.url && (c.type !== "video" || u.type !== "video" || vt(c.url, (w = c.preview) == null ? void 0 : w.url) === vt(u.url, (l = u.preview) == null ? void 0 : l.url)) : !1;
+const Eo = 200, Pt = (s, t) => ((s == null ? void 0 : s.gallery) ?? []).filter((n) => t || n.type === "image").map((n) => n.type === "image" ? { type: "image", url: n.url, label: n.label } : { type: "video", url: n.url, label: n.title ?? "", preview: n.preview }), Ho = (s, t) => Pt(s, t).flatMap((n) => {
+  var o;
+  const i = n.type === "image" ? n.url : gt(n.url, (o = n.preview) == null ? void 0 : o.url);
+  return i ? [i] : [];
+}), Fo = (s, t, n) => {
+  if (s === t) return !0;
+  if (!s || !t) return !1;
+  const o = Pt(s, n), i = Pt(t, n);
+  return o.length === i.length && o.every((g, v) => {
+    var f, a;
+    const u = i[v];
+    return u ? g.type === u.type && g.url === u.url && (g.type !== "video" || u.type !== "video" || gt(g.url, (f = g.preview) == null ? void 0 : f.url) === gt(u.url, (a = u.preview) == null ? void 0 : a.url)) : !1;
   });
-}, Ke = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, Ht = ({ data: s, videos: e, imageParams: n, thumbnailParams: t, zoom: r, slots: c, ImagesLabel: h, onZoom: w }) => {
-  const l = nt(() => ({ data: s }), [s]), u = nt(() => Ot(s, e), [s, e]), d = nt(() => u.length > 0 ? u.map((i, _) => {
-    const y = ({ ...g }) => {
-      var S;
-      const P = { title: i.label, src: i.url, alt: h == null ? void 0 : h.replace("{product}", i.label).replace("{key}", String(_ + 1)).replace("{total}", String(u.length)), width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, params: n ?? { width: 960 }, loading: _ === 0 ? "eager" : "lazy", ...g }, C = i.type === "video" ? vt(i.url, (S = i.preview) == null ? void 0 : S.url) : void 0;
-      return o(U, { name: "CarouselMainImage", slot: c == null ? void 0 : c.CarouselMainImage, context: { ...l, defaultImageProps: P, mediaType: i.type, previewUrl: C }, children: i.type === "video" ? ie(i.url) ? it("video", { className: "pdp-product-gallery__video", controls: !0, preload: "metadata", poster: C, width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, children: [o("source", { src: i.url, type: re(i.url) }), "Your browser does not support the video tag."] }) : o("iframe", { className: "pdp-product-gallery__video-iframe", src: se(i.url), title: i.label || "Product video", width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, loading: "lazy", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowFullScreen: !0 }) : o(xt, { ...P }) });
-    }, I = w ? { onClick: () => w(_), onKeyDown: (g) => {
-      (g.key === "Enter" || g.key === " ") && (g.preventDefault(), w(_));
+}, Go = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, $t = ({ data: s, videos: t, imageParams: n, thumbnailParams: o, zoom: i, slots: g, ImagesLabel: v, onZoom: f }) => {
+  const a = at(() => ({ data: s }), [s]), u = at(() => Pt(s, t), [s, t]), d = at(() => u.length > 0 ? u.map((l, b) => {
+    const w = ({ ...c }) => {
+      var A;
+      const O = { title: l.label, src: l.url, alt: v == null ? void 0 : v.replace("{product}", l.label).replace("{key}", String(b + 1)).replace("{total}", String(u.length)), width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, params: n ?? { width: 960 }, loading: b === 0 ? "eager" : "lazy", ...c }, N = l.type === "video" ? gt(l.url, (A = l.preview) == null ? void 0 : A.url) : void 0;
+      return e(B, { name: "CarouselMainImage", slot: g == null ? void 0 : g.CarouselMainImage, context: { ...a, defaultImageProps: O, mediaType: l.type, previewUrl: N }, children: l.type === "video" ? eo(l.url) ? nt("video", { className: "pdp-product-gallery__video", controls: !0, preload: "metadata", poster: N, width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, children: [e("source", { src: l.url, type: ao(l.url) }), "Your browser does not support the video tag."] }) : e("iframe", { className: "pdp-product-gallery__video-iframe", src: no(l.url), title: l.label || "Product video", width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, loading: "lazy", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowFullScreen: !0 }) : e(yt, { ...O }) });
+    }, P = f ? { onClick: () => f(b), onKeyDown: (c) => {
+      (c.key === "Enter" || c.key === " ") && (c.preventDefault(), f(b));
     }, role: "button", tabIndex: 0 } : {};
-    return r && i.type === "image" ? o($e, { closeButton: typeof r == "object" ? r.closeButton : !1, children: o(y, {}) }, i.url) : o(y, { ...I }, i.url);
-  }) : o("img", { src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", className: "pdp-product-gallery__images__placeholder", width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, "aria-hidden": !0 }, "pleaceholder"), [h, u, n, r, l, c == null ? void 0 : c.CarouselMainImage, w]), b = nt(() => u.length > 0 ? u.map((i, _) => {
-    var y;
-    const I = { title: i.label, src: i.url, alt: h == null ? void 0 : h.replace("{product}", i.label).replace("{key}", String(_ + 1)).replace("{total}", String(u.length)), width: (t == null ? void 0 : t.width) ?? 200, height: (t == null ? void 0 : t.height) ?? 248, params: t ?? { width: 200 }, loading: "lazy" }, g = i.type === "video" ? vt(i.url, (y = i.preview) == null ? void 0 : y.url) : void 0;
-    return o(U, { name: "CarouselThumbnail", slotTag: "span", contentTag: "span", slot: c == null ? void 0 : c.CarouselThumbnail, context: { ...l, defaultImageProps: I, mediaType: i.type, previewUrl: g }, children: i.type === "video" ? it("span", { className: "pdp-product-gallery__video-thumbnail", role: "img", "aria-label": `Play video: ${i.label || "Product video"}`, children: [g ? o("img", { src: g, alt: "", width: (t == null ? void 0 : t.width) ?? 200, height: (t == null ? void 0 : t.height) ?? 248, loading: "lazy", "aria-hidden": "true" }) : o("span", { className: "pdp-product-gallery__video-thumbnail-placeholder", style: { width: (t == null ? void 0 : t.width) ?? 200, height: (t == null ? void 0 : t.height) ?? 248 }, "aria-hidden": "true" }), o("span", { className: "pdp-product-gallery__video-icon", "aria-hidden": "true", children: "▶" })] }) : o(xt, { ...I }) }, i.url);
-  }) : o("img", { src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", className: "pdp-product-gallery__thumbnail__placeholder", width: (t == null ? void 0 : t.width) ?? 200, height: (t == null ? void 0 : t.height) ?? 248, "aria-hidden": !0 }, "pleaceholder"), [h, u, t, l, c == null ? void 0 : c.CarouselThumbnail]);
-  return { mediaItems: u, galleryItems: d, thumbnails: b };
-}, fe = ({ initialData: s = null, scope: e, controls: n = "dots", loop: t = !0, peak: r = !1, gap: c = null, arrows: h = !0, arrowsOnMainImage: w = !1, zoom: l = !1, videos: u = !1, imageParams: d, thumbnailParams: b, children: i, slots: _, ...y }) => {
-  const I = pt("PDP.Product.Image.label").label, [g, S] = O(s), [P, C] = O(null), [et, L] = O(!1), [rt, N] = O(null), V = Tt(s);
-  B(() => {
-    V.current = g;
-  }, [g]);
-  const q = Tt(u);
-  q.current = u, B(() => {
-    const K = T.on("pdp/data", (A) => {
-      if (!A) {
-        S(null), C(null), L(!1);
+    return i && l.type === "image" ? e(zo, { closeButton: typeof i == "object" ? i.closeButton : !1, children: e(w, {}) }, l.url) : e(w, { ...P }, l.url);
+  }) : e("img", { src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", className: "pdp-product-gallery__images__placeholder", width: (n == null ? void 0 : n.width) ?? 960, height: (n == null ? void 0 : n.height) ?? 1191, "aria-hidden": !0 }, "pleaceholder"), [v, u, n, i, a, g == null ? void 0 : g.CarouselMainImage, f]), _ = at(() => u.length > 0 ? u.map((l, b) => {
+    var w;
+    const P = { title: l.label, src: l.url, alt: v == null ? void 0 : v.replace("{product}", l.label).replace("{key}", String(b + 1)).replace("{total}", String(u.length)), width: (o == null ? void 0 : o.width) ?? 200, height: (o == null ? void 0 : o.height) ?? 248, params: o ?? { width: 200 }, loading: "lazy" }, c = l.type === "video" ? gt(l.url, (w = l.preview) == null ? void 0 : w.url) : void 0;
+    return e(B, { name: "CarouselThumbnail", slotTag: "span", contentTag: "span", slot: g == null ? void 0 : g.CarouselThumbnail, context: { ...a, defaultImageProps: P, mediaType: l.type, previewUrl: c }, children: l.type === "video" ? nt("span", { className: "pdp-product-gallery__video-thumbnail", role: "img", "aria-label": `Play video: ${l.label || "Product video"}`, children: [c ? e("img", { src: c, alt: "", width: (o == null ? void 0 : o.width) ?? 200, height: (o == null ? void 0 : o.height) ?? 248, loading: "lazy", "aria-hidden": "true" }) : e("span", { className: "pdp-product-gallery__video-thumbnail-placeholder", style: { width: (o == null ? void 0 : o.width) ?? 200, height: (o == null ? void 0 : o.height) ?? 248 }, "aria-hidden": "true" }), e("span", { className: "pdp-product-gallery__video-icon", "aria-hidden": "true", children: "▶" })] }) : e(yt, { ...P }) }, l.url);
+  }) : e("img", { src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", className: "pdp-product-gallery__thumbnail__placeholder", width: (o == null ? void 0 : o.width) ?? 200, height: (o == null ? void 0 : o.height) ?? 248, "aria-hidden": !0 }, "pleaceholder"), [v, u, o, a, g == null ? void 0 : g.CarouselThumbnail]);
+  return { mediaItems: u, galleryItems: d, thumbnails: _ };
+}, vo = ({ initialData: s = null, scope: t, controls: n = "dots", loop: o = !0, peak: i = !1, gap: g = null, arrows: v = !0, arrowsOnMainImage: f = !1, zoom: a = !1, videos: u = !1, imageParams: d, thumbnailParams: _, children: l, slots: b, ...w }) => {
+  const P = st("PDP.Product.Image.label").label, [c, A] = C(s), [O, N] = C(null), [ct, K] = C(!1), [dt, U] = C(null), q = ft(s);
+  j(() => {
+    q.current = c;
+  }, [c]);
+  const T = ft(u);
+  T.current = u, j(() => {
+    const H = V.on("pdp/data", (D) => {
+      if (!D) {
+        A(null), N(null), K(!1);
         return;
       }
-      if (Ye(V.current, A, q.current)) {
-        S(A), C(null), L(!1);
+      if (Fo(q.current, D, T.current)) {
+        A(D), N(null), K(!1);
         return;
       }
-      C(A), L(!1);
-    }, { scope: e });
+      N(D), K(!1);
+    }, { scope: t });
     return () => {
-      K == null || K.off();
+      H == null || H.off();
     };
-  }, [e]);
-  const z = nt(() => Je(P, u), [P, u]), { ready: ot } = He(z, { enabled: !!P });
-  B(() => {
-    if (!P || !ot) return;
-    const K = () => {
-      S(P), C(null), L(!1);
+  }, [t]);
+  const R = at(() => Ho(O, u), [O, u]), { ready: lt } = $o(R, { enabled: !!O });
+  j(() => {
+    if (!O || !lt) return;
+    const H = () => {
+      A(O), N(null), K(!1);
     };
-    if (Ke()) {
-      K();
+    if (Go()) {
+      H();
       return;
     }
-    const A = window.requestAnimationFrame(() => L(!0)), a = window.setTimeout(K, Fe + 50);
+    const D = window.requestAnimationFrame(() => K(!0)), F = window.setTimeout(H, Eo + 50);
     return () => {
-      window.cancelAnimationFrame(A), window.clearTimeout(a);
+      window.cancelAnimationFrame(D), window.clearTimeout(F);
     };
-  }, [ot, P]);
-  const { mediaItems: F, galleryItems: G, thumbnails: ct } = Ht({ data: g, videos: u, imageParams: d, thumbnailParams: b, zoom: l, slots: _, ImagesLabel: I, onZoom: N }), D = Ht({ data: P, videos: u, imageParams: d, thumbnailParams: b, zoom: l, slots: _, ImagesLabel: I });
-  if (!g) return null;
-  const Y = ["pdp-product-gallery__stack", y.className].filter(Boolean).join(" "), st = ["pdp-product-gallery__layer", "pdp-product-gallery__layer--pending", et ? "pdp-product-gallery__layer--entering" : ""].filter(Boolean).join(" ");
-  return it("div", { ...y, className: Y, children: [o("div", { className: "pdp-product-gallery__layer", children: o(zt, { arrows: !!F.length && h, arrowsOnMainImage: w, controls: F.length ? n : void 0, loop: t && !!F.length, peak: !!F.length && r, gap: c, defaultIndex: rt || 0, thumbnails: ct, children: G }) }), P ? o("div", { className: st, "aria-hidden": "true", children: o(zt, { arrows: !!D.mediaItems.length && h, arrowsOnMainImage: w, controls: D.mediaItems.length ? n : void 0, loop: t && !!D.mediaItems.length, peak: !!D.mediaItems.length && r, gap: c, defaultIndex: 0, thumbnails: D.thumbnails, children: D.galleryItems }) }) : null, rt === null ? null : o(Be, { onClose: () => N(null), centered: !0, children: o(zt, { arrows: !!F.length, width: "100%", height: "100%", defaultIndex: rt, loop: t && !!F.length, controls: "dots", isZoomed: !0, children: G }) })] });
+  }, [lt, O]);
+  const { mediaItems: Y, galleryItems: r, thumbnails: Z } = $t({ data: c, videos: u, imageParams: d, thumbnailParams: _, zoom: a, slots: b, ImagesLabel: P, onZoom: U }), y = $t({ data: O, videos: u, imageParams: d, thumbnailParams: _, zoom: a, slots: b, ImagesLabel: P });
+  if (!c) return null;
+  const M = ["pdp-product-gallery__stack", w.className].filter(Boolean).join(" "), ot = ["pdp-product-gallery__layer", "pdp-product-gallery__layer--pending", ct ? "pdp-product-gallery__layer--entering" : ""].filter(Boolean).join(" ");
+  return nt("div", { ...w, className: M, children: [e("div", { className: "pdp-product-gallery__layer", children: e(Ut, { arrows: !!Y.length && v, arrowsOnMainImage: f, controls: Y.length ? n : void 0, loop: o && !!Y.length, peak: !!Y.length && i, gap: g, defaultIndex: dt || 0, thumbnails: Z, children: r }) }), O ? e("div", { className: ot, "aria-hidden": "true", children: e(Ut, { arrows: !!y.mediaItems.length && v, arrowsOnMainImage: f, controls: y.mediaItems.length ? n : void 0, loop: o && !!y.mediaItems.length, peak: !!y.mediaItems.length && i, gap: g, defaultIndex: 0, thumbnails: y.thumbnails, children: y.galleryItems }) }) : null, dt === null ? null : e(Uo, { onClose: () => U(null), centered: !0, children: e(Ut, { arrows: !!Y.length, width: "100%", height: "100%", defaultIndex: dt, loop: o && !!Y.length, controls: "dots", isZoomed: !0, children: r }) })] });
 };
-fe.getInitialData = H;
-fe.displayName = "ProductGallery";
+vo.getInitialData = G;
+vo.displayName = "ProductGallery";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ye = ({ initialData: s = null, scope: e, hideSku: n = !1, showVariantSku: t = !1, showVariantName: r = !1, children: c, ...h }) => {
-  const [w, l] = O(s);
-  return B(() => {
-    const u = T.on("pdp/data", l, { scope: e });
+const _o = ({ initialData: s = null, scope: t, hideSku: n = !1, showVariantSku: o = !1, showVariantName: i = !1, children: g, ...v }) => {
+  const [f, a] = C(s);
+  return j(() => {
+    const u = V.on("pdp/data", a, { scope: t });
     return () => {
       u == null || u.off();
     };
-  }, [e]), w ? o(je, { ...h, title: o(bt, { children: w.name }), sku: o(bt, { children: w.sku }), hideSku: n, variantName: r && w.variantName ? o(bt, { children: w.variantName }) : void 0, variantSku: t && w.variantSku ? o(bt, { children: w.variantSku }) : void 0 }) : null;
+  }, [t]), f ? e(Bo, { ...v, title: e(ht, { children: f.name }), sku: e(ht, { children: f.sku }), hideSku: n, variantName: i && f.variantName ? e(ht, { children: f.variantName }) : void 0, variantSku: o && f.variantSku ? e(ht, { children: f.variantSku }) : void 0 }) : null;
 };
-ye.getInitialData = H;
-ye.displayName = "ProductHeader";
+_o.getInitialData = G;
+_o.displayName = "ProductHeader";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-function Ft(s) {
-  const e = Array.isArray(s) && s.length === 1 ? s[0] : s;
-  if (typeof e == "number") return Number.isFinite(e) ? e : void 0;
-  if (typeof e == "string" && e.trim() !== "") {
-    const n = Number(e);
+function Et(s) {
+  const t = Array.isArray(s) && s.length === 1 ? s[0] : s;
+  if (typeof t == "number") return Number.isFinite(t) ? t : void 0;
+  if (typeof t == "string" && t.trim() !== "") {
+    const n = Number(t);
     return Number.isFinite(n) ? n : void 0;
   }
 }
-function We(s) {
-  const [e] = Pt(s, qe), [n] = Pt(s, Me), t = Ft(e == null ? void 0 : e.value), r = Ft(n == null ? void 0 : n.value);
-  return t === void 0 || r === void 0 || t < 0 || t > 100 || !Number.isSafeInteger(r) || r < 1 ? null : { rating: t / 20, reviewCount: r };
+function Jo(s) {
+  const [t] = Dt(s, Qo), [n] = Dt(s, Lo), o = Et(t == null ? void 0 : t.value), i = Et(n == null ? void 0 : n.value);
+  return o === void 0 || i === void 0 || o < 0 || o > 100 || !Number.isSafeInteger(i) || i < 1 ? null : { rating: o / 20, reviewCount: i };
 }
-const we = ({ initialData: s = null, scope: e, showCount: n = !0, ...t }) => {
-  const [r, c] = O(s);
-  B(() => {
-    const w = T.on("pdp/data", c, { scope: e });
+const bo = ({ initialData: s = null, scope: t, showCount: n = !0, ...o }) => {
+  const [i, g] = C(s);
+  j(() => {
+    const f = V.on("pdp/data", g, { scope: t });
     return () => {
-      w == null || w.off();
+      f == null || f.off();
     };
-  }, [e]);
-  const h = nt(() => We(r), [r]);
-  return h ? o(Ne, { ...t, rating: h.rating, reviewCount: h.reviewCount, showCount: n }) : null;
+  }, [t]);
+  const v = at(() => Jo(i), [i]);
+  return v ? e(Co, { ...o, rating: v.rating, reviewCount: v.reviewCount, showCount: n }) : null;
 };
-we.getInitialData = H;
-we.displayName = "ProductRating";
+bo.getInitialData = G;
+bo.displayName = "ProductRating";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-(function(s, e) {
+(function(s, t) {
   try {
     if (typeof document < "u") {
-      const n = e.styleId;
+      const n = t.styleId;
       if (document.querySelector(`style[data-dropin="${n}"]`)) return;
-      const t = document.createElement("style");
-      for (const c in e.attributes) t.setAttribute(c, e.attributes[c]);
-      t.setAttribute("data-dropin", n), t.appendChild(document.createTextNode(s));
-      const r = document.querySelector('style[data-dropin="sdk"]');
-      if (r) r.after(t);
+      const o = document.createElement("style");
+      for (const g in t.attributes) o.setAttribute(g, t.attributes[g]);
+      o.setAttribute("data-dropin", n), o.appendChild(document.createTextNode(s));
+      const i = document.querySelector('style[data-dropin="sdk"]');
+      if (i) i.after(o);
       else {
-        const c = document.querySelector('link[rel="stylesheet"], style');
-        c ? c.before(t) : document.head.append(t);
+        const g = document.querySelector('link[rel="stylesheet"], style');
+        g ? g.before(o) : document.head.append(o);
       }
     }
   } catch (n) {
@@ -590,18 +604,18 @@ All Rights Reserved. */
 .pdp-attributes__title{margin:0;font:inherit;font-weight:inherit}
 .pdp-product-gallery__stack{position:relative}.pdp-product-gallery__layer{transition:opacity .18s ease-out}.pdp-product-gallery__layer--pending{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;pointer-events:none}.pdp-product-gallery__layer--pending.pdp-product-gallery__layer--entering{opacity:1}@media (prefers-reduced-motion: reduce){.pdp-product-gallery__layer{transition:none}}`, { styleId: "PDP" });
 export {
-  he as ProductAttributes,
-  be as ProductCustomizableOptions,
-  me as ProductDescription,
-  de as ProductDetails,
-  _e as ProductDownloadableOptions,
-  fe as ProductGallery,
-  ve as ProductGiftCardOptions,
-  ye as ProductHeader,
-  ce as ProductOptions,
-  pe as ProductPrice,
-  ue as ProductQuantity,
-  we as ProductRating,
-  ge as ProductShortDescription
+  co as ProductAttributes,
+  ho as ProductCustomizableOptions,
+  uo as ProductDescription,
+  lo as ProductDetails,
+  mo as ProductDownloadableOptions,
+  vo as ProductGallery,
+  go as ProductGiftCardOptions,
+  _o as ProductHeader,
+  ro as ProductOptions,
+  io as ProductPrice,
+  so as ProductQuantity,
+  bo as ProductRating,
+  po as ProductShortDescription
 };
 //# sourceMappingURL=containers.js.map
