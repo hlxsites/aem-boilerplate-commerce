@@ -54,7 +54,7 @@
     "@dropins/storefront-quick-order": "1.2.0-alpha-20261125095217-2fbb813",
     "@dropins/storefront-quote-management": "1.4.0-alpha-20261124142334-6b3f3aa",
     "@dropins/storefront-recommendations": "4.2.0-alpha-20261125101525",
-    "@dropins/storefront-requisition-list": "2.1.0-alpha-20261124100145-d564136",
+    "@dropins/storefront-requisition-list": "2.1.0-alpha-20261202114453-c0546a1",
     "@dropins/storefront-wishlist": "3.6.0-alpha-20261126100027-b186dc5",
     "@dropins/tools": "3.1.0-alpha-20261118092512"
   },
