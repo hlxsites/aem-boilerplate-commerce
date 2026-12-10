@@ -63,6 +63,8 @@ export const CS_FETCH_GRAPHQL = new FetchGraphQL();
 // Environment checks
 export const IS_DA = new URL(window.location.href).searchParams.has('dapreview');
 export const IS_EW = new URL(window.location.href).searchParams.get('quick-edit') === 'on';
+export const IS_EMA = /^preview-(?:aemcoder|excat)(?:-[a-z0-9]+)*\.adobe\.io$/.test(window.location.hostname);
+export const IS_AUTHORING = IS_DA || IS_EW || IS_EMA;
 
 // PATHS
 export const SUPPORT_PATH = '/support';
@@ -722,7 +724,7 @@ export function getProductLink(urlKey, sku) {
  * @returns {string|null} The SKU from metadata, url, or block config
  */
 export function getProductSku() {
-  if (IS_DA || IS_EW) {
+  if (IS_AUTHORING) {
     return getMetadata('sku') || getDefaultSkuFromBlock();
   }
   return getMetadata('sku') || getSkuFromUrl();

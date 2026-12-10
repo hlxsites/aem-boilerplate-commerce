@@ -8,8 +8,7 @@ import {
   fetchPlaceholders,
   getOptionsUIDsFromUrl,
   getProductSku,
-  IS_DA,
-  IS_EW,
+  IS_AUTHORING,
   loadErrorPage,
   preloadFile,
 } from '../commerce.js';
@@ -40,7 +39,7 @@ await initializeDropin(async () => {
   const sku = getProductSku();
   const optionsUIDs = getOptionsUIDsFromUrl();
 
-  if (!sku && !IS_DA && !IS_EW) {
+  if (!sku && !IS_AUTHORING) {
     return loadErrorPage();
   }
 
