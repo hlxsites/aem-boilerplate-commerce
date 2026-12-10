@@ -470,10 +470,10 @@ export async function fetchPlaceholders(path, sheet) {
           return data;
         }
         console.warn(`Failed to fetch placeholders from ${url}: HTTP ${response.status} ${response.statusText}`);
-        return {};
+        return undefined;
       }).catch((error) => {
         console.error(`Error fetching placeholders from ${url}:`, error);
-        return {};
+        return undefined;
       }).finally(() => {
         // Remove from pending
         delete window.placeholders._pending[resourceCacheKey];
@@ -499,25 +499,26 @@ export async function fetchPlaceholders(path, sheet) {
     Promise.all(promises)
       // process json from sources and combine them
       .then((jsons) => {
-        if (sheet) {
-          const selectedSheet = jsons[0][sheet];
+        if (sheet && jsons[0] !== undefined) {
+          const selectedSheet = jsons[0]?.[sheet];
           if (!Array.isArray(selectedSheet?.data)) {
             console.warn(`Missing or invalid placeholder sheet: ${sheet} in ${path}`);
-            jsons[0] = { data: [] };
+            jsons[0] = undefined;
+          } else if (selectedSheet.total > selectedSheet.data.length) {
+            console.warn(`Incomplete placeholder sheet: ${sheet} in ${path}`);
+            jsons[0] = undefined;
           } else {
-            if (selectedSheet.total > selectedSheet.data.length) {
-              throw new Error(`Incomplete placeholder sheet: ${sheet}`);
-            }
             jsons[0] = selectedSheet;
           }
         }
 
-        if (fallback && !Array.isArray(jsons[1]?.data)) {
+        if (jsons[1] !== undefined && !Array.isArray(jsons[1]?.data)) {
           console.warn(`Placeholder override must use the single-sheet Key/Value format: ${fallback}`);
+          jsons[1] = undefined;
         }
 
         // Early return if no data
-        const hasData = jsons.some((json) => json.data?.length > 0);
+        const hasData = jsons.some((json) => json?.data?.length > 0);
         if (!hasData) {
           console.warn(`No placeholder data found for path: ${path}${fallback ? ` and fallback: ${fallback}` : ''}`);
           resolve({});
@@ -529,7 +530,7 @@ export async function fetchPlaceholders(path, sheet) {
 
         // Process all JSONs in one pass
         jsons.forEach((json) => {
-          if (json.data?.length) {
+          if (json?.data?.length) {
             json.data.forEach(({ Key, Value }) => {
               if (Key && Value !== undefined) {
                 data[Key] = Value;
