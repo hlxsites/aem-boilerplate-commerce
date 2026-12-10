@@ -111,6 +111,10 @@ export type OrderItemModel = {
         label: string;
         value: any;
     }>;
+    enteredOptions?: Array<{
+        label: string;
+        value: any;
+    }>;
     thumbnail?: {
         label: string;
         url: string;

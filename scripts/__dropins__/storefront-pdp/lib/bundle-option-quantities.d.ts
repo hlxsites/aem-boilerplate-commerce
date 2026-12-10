@@ -13,7 +13,7 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  */
-import type { Option } from '../data/models/index.js';
+import type { Option, ProductModel } from '../data/models/index.js';
 export type BundleOptionQuantities = Record<string, number>;
 export declare function readCanEditQuantity(value: Record<string, unknown>): boolean;
 export declare function readDefaultOptionQuantity(value: Record<string, unknown>): number;
@@ -34,3 +34,8 @@ export declare function mergeBundleEnteredOptions(enteredOptions: Array<{
     uid: string;
     value: string;
 }>;
+/**
+ * Recalculates dynamic bundle prices from shopper-selected per-option quantities.
+ * Leaves fixed-price bundles, range prices, and custom-transformed prices unchanged.
+ */
+export declare function resolveBundlePrices(data: ProductModel | null | undefined, bundleOptionQuantities?: BundleOptionQuantities, selectedOptionUIDs?: string[]): ProductModel['prices'];
