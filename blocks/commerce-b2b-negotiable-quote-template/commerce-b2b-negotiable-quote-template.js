@@ -34,7 +34,7 @@ import {
 } from '@dropins/storefront-quote-management/containers.js';
 
 // API
-import { addQuoteTemplateShippingAddress } from '@dropins/storefront-quote-management/api.js';
+import { QUOTE_PERMISSIONS, addQuoteTemplateShippingAddress } from '@dropins/storefront-quote-management/api.js';
 
 // Initialize
 import '../../scripts/initializers/company.js';
@@ -85,7 +85,7 @@ const checkPermissions = async () => {
 
   // Auth sets this permission to false when "Allow Quote" is disabled for the company
   const permissions = events.lastPayload('auth/permissions');
-  if (permissions?.['Magento_NegotiableQuoteTemplate::all'] === false) {
+  if (permissions?.[QUOTE_PERMISSIONS.TEMPLATE_ALL] === false) {
     return {
       hasPermission: false,
       message: 'Quote templates are not enabled for your company. Please contact your administrator for access.',
