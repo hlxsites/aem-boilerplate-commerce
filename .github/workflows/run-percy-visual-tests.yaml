@@ -7,6 +7,16 @@ on:
     branches:
       - integration
 
+concurrency:
+  # Unique protected-branch groups also prevent pending runs from being replaced.
+  group: >-
+    ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{
+      contains(fromJSON('["refs/heads/integration", "refs/heads/b2b-integration", "refs/heads/main", "refs/heads/b2b"]'), github.ref)
+      && github.run_id || 'latest'
+    }}
+  cancel-in-progress: >-
+    ${{ !contains(fromJSON('["refs/heads/integration", "refs/heads/b2b-integration", "refs/heads/main", "refs/heads/b2b"]'), github.ref) }}
+
 jobs:
   cypress-percy-visual-tests-run:
     # If you want this job to run on your fork, remove the below "if" line.
