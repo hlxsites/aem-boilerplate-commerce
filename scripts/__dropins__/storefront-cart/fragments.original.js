@@ -162,6 +162,14 @@ const e=`
         value
         currency
       }
+      catalog_discount {
+        percent_off
+        amount_off
+      }
+      row_catalog_discount {
+        percent_off
+        amount_off
+      }
     }
 
     product {
@@ -283,12 +291,16 @@ const e=`
       gift_wrapping {
         ...GIFT_WRAPPING_FRAGMENT
       }
+      customizable_options {
+        ...CUSTOMIZABLE_OPTIONS_FRAGMENT
+      }
       bundle_options {
         uid
         label
         values {
           uid
           label
+          quantity
         }
       }
     }
@@ -313,7 +325,7 @@ const e=`
   ${r}
   ${i}
   ${n}
-`,u=`
+`,c=`
   fragment CART_FRAGMENT on Cart {
     id
     has_available_free_gifts
@@ -424,5 +436,5 @@ const e=`
 
   ${l}
   ${t}
-`;export{t as APPLIED_GIFT_CARDS_FRAGMENT,n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,u as CART_FRAGMENT,l as CART_ITEM_FRAGMENT,a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,i as GIFT_MESSAGE_FRAGMENT,r as GIFT_WRAPPING_FRAGMENT};
+`;export{t as APPLIED_GIFT_CARDS_FRAGMENT,n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,c as CART_FRAGMENT,l as CART_ITEM_FRAGMENT,a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,i as GIFT_MESSAGE_FRAGMENT,r as GIFT_WRAPPING_FRAGMENT};
 //# sourceMappingURL=fragments.js.map

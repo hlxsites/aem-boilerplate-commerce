@@ -151,6 +151,7 @@ export interface Item {
         [key: string]: any;
     };
     bundleOptionsUIDs?: string[];
+    bundleOptionQuantities?: Record<string, number>;
     selectedOptions?: {
         [key: string]: any;
     };

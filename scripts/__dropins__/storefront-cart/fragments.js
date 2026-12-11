@@ -140,6 +140,14 @@ const e = `
       value
       currency
     }
+    catalog_discount {
+      percent_off
+      amount_off
+    }
+    row_catalog_discount {
+      percent_off
+      amount_off
+    }
   }
   product {
     name
@@ -259,12 +267,16 @@ const e = `
     gift_wrapping {
       ...GIFT_WRAPPING_FRAGMENT
     }
+    customizable_options {
+      ...CUSTOMIZABLE_OPTIONS_FRAGMENT
+    }
     bundle_options {
       uid
       label
       values {
         uid
         label
+        quantity
       }
     }
   }
@@ -287,7 +299,7 @@ ${_}
 ${a}
 ${r}
 ${i}
-${n}`, u = `fragment CART_FRAGMENT on Cart {
+${n}`, c = `fragment CART_FRAGMENT on Cart {
   id
   has_available_free_gifts
   total_quantity
@@ -395,7 +407,7 @@ ${t}`;
 export {
 t as APPLIED_GIFT_CARDS_FRAGMENT,
 n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,
-u as CART_FRAGMENT,
+c as CART_FRAGMENT,
 l as CART_ITEM_FRAGMENT,
 a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,
 i as GIFT_MESSAGE_FRAGMENT,
