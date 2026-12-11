@@ -33,8 +33,30 @@ import {
   products,
 } from "../../fixtures/index";
 import * as fields from "../../fields";
+import { createCartDiagnostics } from "../../support/cartDiagnostics";
 
 describe("Verify auth user can place order", { tags: "@skipSaasProd" }, () => {
+  let cartDiagnostics;
+
+  beforeEach(() => {
+    cartDiagnostics = createCartDiagnostics({
+      delayMs: Number(Cypress.env("cartCustomerDelayMs") || 0),
+    });
+    cy.intercept("POST", Cypress.env("graphqlEndPoint"), (req) => cartDiagnostics.intercept(req));
+  });
+
+  afterEach(function () {
+    cy.writeFile(
+      `${Cypress.config("screenshotsFolder")}/cart-traces/auth-checkout-attempt-${this.currentTest.currentRetry() + 1}.json`,
+      {
+        state: this.currentTest.state,
+        waitForCustomer: Cypress.env("cartWaitForCustomer") !== false,
+        events: cartDiagnostics.events,
+      },
+      { log: false },
+    );
+  });
+
   it("Verify auth user can place order", { tags: "@snapPercy" }, () => {
     // TODO: replace with single "test" product shared between all tests (not this vs products.configurable.urlPathWithOptions).
     cy.visit(products.configurable.urlPathWithOptions);
@@ -111,13 +133,24 @@ describe("Verify auth user can place order", { tags: "@skipSaasProd" }, () => {
       '/products/cypress-configurable-product-latest/cypress456'
     )('.cart-mini-cart');
     assertProductImage(Cypress.env('productImageNameConfigurable'))('.cart-mini-cart');
-    cy.visit("/products/youth-tee/adb150");
+    cy.visit("/products/youth-tee/adb150", {
+      onBeforeLoad: () => cartDiagnostics.beginProductNavigation(),
+    });
+    if (Cypress.env("cartWaitForCustomer") !== false) {
+      cy.wrap(null).should(() => {
+        expect(cartDiagnostics.customerCartReady, "customer cart loaded after product navigation").to.equal(true);
+      });
+    }
     // Button can be visible before the product form finishes hydrating;
     // clicking while still disabled registers in the UI but never reaches
     // the cart model (see the same pattern guarded against above).
     cy.get(".product-details__buttons__add-to-cart button")
       .should("be.visible")
       .and("not.be.disabled")
+      .then(($button) => {
+        $button[0].addEventListener("click", () => cartDiagnostics.recordAddToCartClick(), { once: true });
+        return $button;
+      })
       .click();
     cy.get(".minicart-wrapper").click();
     // Wait for ADB150 specifically — the dropin may initially render the
@@ -291,5 +324,68 @@ describe("Verify auth user can place order", { tags: "@skipSaasProd" }, () => {
     cy.percyTakeSnapshot('My Account');
 
 
+  });
+});
+
+describe("Cart request diagnostics", { tags: "@cartDiagnostics" }, () => {
+  [false, true].forEach((waitForCustomer) => {
+    it(`${waitForCustomer ? "waits for the customer cart" : "captures an unauthorized stale-cart add"} with a delayed response`, () => {
+      const diagnostics = createCartDiagnostics({ delayMs: 1000 });
+      const endpoint = "/__cart-diagnostics/graphql";
+      cy.intercept("GET", "/__cart-diagnostics", {
+        headers: { "content-type": "text/html" },
+        body: `<!doctype html><html><body>
+          <button>Add to Cart</button><output></output>
+          <script>
+            let cartId = "guest-cart";
+            const request = (query, variables) => fetch("${endpoint}", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ query, variables }),
+            }).then((response) => response.json());
+            window.loadCustomerCart = () => request("query { cart: customerCart { id } }")
+              .then((response) => { cartId = response.data.cart.id; });
+            document.querySelector("button").onclick = () => {
+              request('mutation AddProduct($cartId: String!) { addProductsToCart(cartId: $cartId, cartItems: [{ sku: "ADB150", quantity: 1 }]) { cart { id } } }', { cartId })
+                .then((response) => {
+                  document.querySelector("output").textContent = response.errors ? "rejected" : "added";
+                });
+            };
+          </script>
+        </body></html>`,
+      });
+      cy.intercept("POST", endpoint, (req) => {
+        diagnostics.intercept(req);
+        let body = { data: { addProductsToCart: { cart: { id: "customer-cart" } } } };
+        if (req.body.query.includes("customerCart")) {
+          body = { data: { cart: { id: "customer-cart" } } };
+        } else if (req.body.variables.cartId !== "customer-cart") {
+          body = { errors: [{
+            message: "The current user cannot perform operations on this cart",
+            extensions: { category: "graphql-authorization" },
+          }] };
+        }
+        req.reply({ body });
+      });
+      cy.visit("/__cart-diagnostics");
+      cy.window().then((win) => {
+        diagnostics.beginProductNavigation();
+        win.document.querySelector("button").addEventListener("click", () => diagnostics.recordAddToCartClick());
+        win.loadCustomerCart();
+        if (!waitForCustomer) win.document.querySelector("button").click();
+      });
+      if (waitForCustomer) {
+        cy.wrap(null).should(() => expect(diagnostics.customerCartReady).to.equal(true));
+        cy.get("button").click();
+      }
+      cy.get("output").should("have.text", waitForCustomer ? "added" : "rejected");
+      cy.then(() => {
+        const click = diagnostics.events.find((event) => event.event === "add-to-cart-click");
+        expect(click.customerCartReady).to.equal(waitForCustomer);
+        const mutation = diagnostics.events.find((event) => event.event === "response"
+          && event.operations.includes("addProductsToCart"));
+        expect(mutation.graphqlErrors).to.deep.equal(waitForCustomer ? [] : ["authorization"]);
+      });
+    });
   });
 });
