@@ -85,6 +85,7 @@ This block currently does not support configuration through block metadata. All 
    - Verifies user authentication (redirects to login if not authenticated)
    - Checks if company functionality is enabled via `companyEnabled()`
    - Verifies user has a company via `getCompany()`
+   - Verifies quote templates are enabled for the company (`Magento_NegotiableQuoteTemplate::all` from `auth/permissions` is not `false`)
    - Shows warning banner with appropriate message if company checks fail (instead of redirecting)
    - Prevents content rendering if permissions are not met
 2. **List View**: Displays all quote templates with pagination controls, filtering, and page size selection

@@ -83,6 +83,15 @@ const checkPermissions = async () => {
     };
   }
 
+  // Auth sets this permission to false when "Allow Quote" is disabled for the company
+  const permissions = events.lastPayload('auth/permissions');
+  if (permissions?.['Magento_NegotiableQuoteTemplate::all'] === false) {
+    return {
+      hasPermission: false,
+      message: 'Quote templates are not enabled for your company. Please contact your administrator for access.',
+    };
+  }
+
   return { hasPermission: true, message: '' };
 };
 
