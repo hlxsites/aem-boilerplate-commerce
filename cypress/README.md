@@ -37,6 +37,44 @@ but PDP product loading still uses that backend.
 Standalone review fixtures remove the source page's SKU metadata so they cannot
 auto-build a PDP or override the authored review SKU.
 
+## Authenticated checkout cart diagnostics
+
+The authenticated checkout spec waits for a successful `customerCart` response
+from the product-page navigation before clicking Add to Cart. It writes one JSON
+trace per attempt to `screenshots/cart-traces/`, included in the existing failure
+screenshot artifact. Traces contain operation names, request/response/click timing,
+HTTP status, and error categories only; no headers, variables, cart IDs, customer
+data, or raw error messages are retained.
+
+Run a controlled comparison from `cypress/`, with the local server using SaaS
+sandbox content and the usual test credentials configured:
+
+```bash
+# Original ordering, deliberately holding customerCart responses for five seconds.
+npm run cypress:saas:run -- --spec src/tests/b2c/verifyAuthUserCheckout.spec.js --env cartCustomerDelayMs=5000,cartWaitForCustomer=false
+# Readiness guard enabled (the default), with the same delay.
+npm run cypress:saas:run -- --spec src/tests/b2c/verifyAuthUserCheckout.spec.js --env cartCustomerDelayMs=5000
+```
+
+`cartWaitForCustomer=false` is a diagnostic-only bypass. `cartCustomerDelayMs`
+defaults to zero and accepts up to 20000 milliseconds. The delay applies only to
+the first customer-cart load requested by the youth-tee navigation, not account
+creation, the initial guest-cart flow, or subsequent checkout loads.
+
+Compare the traces before rerunning, since the same attempt filenames are reused.
+An early `add-to-cart-click` (`customerCartReady: false`) followed by an
+`addProductsToCart` authorization error indicates a stale-cart add; a rejected
+`createGuestCart` is another possible initialization-race symptom. Compare this
+with a guarded run where `customerCart` resolves before the click and the add
+succeeds. A passing guarded run alone does not establish the original cause.
+The helper's focused regression checks run without a backend:
+
+```bash
+node --test scripts/cart-diagnostics.test.js
+# Browser regression: mocked cart responses, no commerce credentials needed.
+npm run cypress:saas:run -- --spec src/tests/b2c/verifyAuthUserCheckout.spec.js --env grepTags=@cartDiagnostics,grepFilterSpecs=true
+```
+
 ## Invoice integration coverage
 
 Invoice coverage uses the existing Cypress runner in
