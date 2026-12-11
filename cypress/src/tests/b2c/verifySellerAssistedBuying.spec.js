@@ -333,13 +333,24 @@ describe("Seller Assisted Buying", () => {
         cy.url().should("include", "/customer/account");
 
         cy.log("Step 17.5: Admin adding product for customer");
+        cy.intercept("POST", "**/graphql*", (req) => {
+          if (req.body?.query?.includes("customerCart")) {
+            req.alias = "assistedCustomerCart";
+          }
+        });
         cy.visit("/products/youth-tee/adb150");
-        cy.reload();
-        cy.wait(2000);
+        // Without the customer cart ID, the drop-in attempts to create a guest cart.
+        cy.wait("@assistedCustomerCart").then(({ response }) => {
+          expect(response.statusCode).to.equal(200);
+          expect(response.body.errors || []).to.be.empty;
+          const cartId = response.body.data?.cart?.id;
+          expect(cartId, "Customer cart ID").to.be.a("string").and.not.be.empty;
+          cy.getCookie("DROPIN__CART__CART-ID").should("have.property", "value", cartId);
+        });
         cy.get(".product-details__buttons__add-to-cart button")
           .should("be.visible")
+          .and("not.be.disabled")
           .click();
-        cy.wait(2000);
 
         cy.log("Step 18: Completing purchase as admin");
         completeCheckoutAndPlaceOrder("Admin session order");
