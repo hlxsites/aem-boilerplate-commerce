@@ -49,11 +49,6 @@ header nav[aria-expanded='true'] {
     max-width: 1264px;
     padding: 0 32px;
   }
-
-  header nav[aria-expanded='true'] {
-    min-height: 0;
-    overflow: visible;
-  }
 }
 
 header nav p {
@@ -218,10 +213,6 @@ header nav .nav-sections ul>li:empty {
     white-space: nowrap;
   }
 
-  header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
-  }
-
   header .nav-drop {
     align-self: center;
   }
@@ -247,7 +238,7 @@ header nav .nav-sections ul>li:empty {
     position: relative;
   }
 
-  header nav .nav-sections .nav-drop[aria-expanded='true'] ul {
+  header nav .nav-sections .nav-drop > button[aria-expanded='true'] + .submenu-wrapper ul {
     flex-flow: column wrap;
     max-height: calc(var(--desktop-panel-max-height) - 2 * var(--spacing-xbig));
     min-height: calc(var(--desktop-panel-min-height) - 2 * var(--spacing-xbig));
@@ -257,7 +248,7 @@ header nav .nav-sections ul>li:empty {
     flex: 0 1 auto;
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li[aria-expanded='true'] .submenu-wrapper {
+  header nav .nav-sections .default-content-wrapper>ul>li>button[aria-expanded='true'] + .submenu-wrapper {
     background-color: var(--color-neutral-50);
     box-sizing: border-box;
     left: 0;
@@ -279,7 +270,7 @@ header nav .nav-sections ul>li:empty {
     font: var(--type-body-1-emphasized-font);
   }
 
-  header nav .nav-sections .default-content-wrapper>ul>li[aria-expanded='true'] ul {
+  header nav .nav-sections .default-content-wrapper>ul>li>button[aria-expanded='true'] + .submenu-wrapper ul {
     display: flex;
     margin: 0 auto;
     overflow-x: auto;
@@ -304,7 +295,7 @@ header nav .nav-sections ul>li:empty {
   }
 
   header nav .nav-sections .default-content-wrapper>ul>li:hover,
-  header nav .nav-sections .nav-drop[aria-expanded='true'] {
+  header nav .nav-sections .nav-drop:has(> button[aria-expanded='true']) {
     background-color: var(--color-neutral-200);
   }
 }
@@ -352,6 +343,14 @@ header nav .nav-sections .authCombineNavElement button {
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
+}
+
+/* nav dropdowns: native buttons (upstream) styled as the Commerce nav labels */
+header nav .nav-sections .nav-drop > button,
+header nav .nav-sections .nav-drop .back-link {
+  all: unset;
+  display: block;
+  cursor: pointer;
 }
 
 header nav .nav-tools button.nav-cart-button {
@@ -451,6 +450,29 @@ header .nav-search-panel .search-bar-result .product-discovery-product-list__foo
 header nav .nav-sections .authCombineNavElement button:focus-visible {
   outline: 2px solid var(--color-brand-700);
   outline-offset: 2px;
+}
+
+/* the back link replaces an h5, keep its box */
+header nav .nav-sections .nav-drop .back-link {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.8em 0 0.25em;
+}
+
+header nav .nav-sections .nav-drop .back-link:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* keep the native focus ring around the whole nav item, as when the li was focusable */
+header nav .nav-sections .nav-drop:has(> button:focus-visible) {
+  outline: auto 1px;
+}
+
+@supports (outline-color: -webkit-focus-ring-color) {
+  header nav .nav-sections .nav-drop:has(> button:focus-visible) {
+    outline-color: -webkit-focus-ring-color;
+  }
 }
 
 /* Mini Cart  */
@@ -739,7 +761,7 @@ header .nav-search-input .search_autocomplete .popover-container {
     display: none;
   }
 
-  header nav .nav-sections ul>li.nav-drop.active .submenu-wrapper {
+  header nav .nav-sections ul>li.nav-drop > button[aria-expanded='true'] + .submenu-wrapper {
     background: var(--background-color);
     display: block;
     height: 100%;
@@ -750,7 +772,7 @@ header .nav-search-input .search_autocomplete .popover-container {
     z-index: 3;
   }
 
-  header nav .nav-sections ul>li.nav-drop.active ul {
+  header nav .nav-sections ul>li.nav-drop > button[aria-expanded='true'] + .submenu-wrapper ul {
     display: block;
     padding-bottom: var(--spacing-large);
   }

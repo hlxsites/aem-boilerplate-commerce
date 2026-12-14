@@ -43,8 +43,8 @@ The block reads the following metadata tags:
 
 ### Page Context Detection
 
-- **Desktop Mode**: Navigation with hover-triggered dropdowns, overlay background for open sections
-- **Mobile Mode**: Hamburger menu with click-triggered navigation, full-screen overlay when menu is open
+- **Desktop Mode**: Navigation with hover-triggered dropdowns (full-width mega menu), overlay background for open sections
+- **Mobile Mode**: Hamburger menu opening a 320px drawer with drill-down submenus and a back link, overlay behind the drawer
 - **Checkout Pages**: Mini cart button is hidden on `/checkout` path
 
 ### Navigation Structure
@@ -54,13 +54,22 @@ The header creates three main sections from the nav fragment:
 2. **Navigation Sections**: Main menu with dropdown support and submenu structure
 3. **Tools Section**: Wishlist, mini cart, search, and authentication controls
 
+#### Dropdown Markup
+
+The dropdown decoration follows the upstream [AEM Boilerplate](https://github.com/adobe/aem-boilerplate) header, extended for Commerce:
+
+- Each top-level item with a nested list gets the `nav-drop` class, and its label is wrapped in a native `<button type="button" aria-expanded>` (upstream).
+- The nested list is wrapped in a `.submenu-wrapper` placed right after the button (Commerce). It contains a `.submenu-header` with a `.back-link` button (mobile only), an `h6.submenu-title`, and the list.
+- The open state lives only on the button: `button[aria-expanded='true'] + .submenu-wrapper` drives visibility in CSS for both desktop and mobile.
+- On desktop, `#nav` has no `aria-expanded` attribute (upstream); on mobile it reflects whether the drawer is open.
+
 ### User Interaction Flows
 
 #### Navigation
-1. **Desktop**: Users hover over navigation items to reveal dropdowns with overlay background
-2. **Mobile**: Users tap hamburger menu to open full navigation, tap categories to reveal submenus
-3. **Keyboard Navigation**: Full keyboard support with Tab, Enter, Space, and Escape keys
-4. **Focus Management**: Automatic focus handling and focus trap when dropdowns are open
+1. **Desktop**: Hovering an item opens its dropdown and shows the overlay. Hovering a non-dropdown item, leaving the nav, or opening search closes it. A pointer click on an open dropdown keeps it open
+2. **Mobile**: Tapping the hamburger opens the drawer with all submenus collapsed. Tapping a category opens its drill-down panel; the back link (or tapping a non-interactive area of the panel) returns to the category list
+3. **Keyboard Navigation**: Dropdown buttons are reachable with Tab. Enter/Space toggle the dropdown and its overlay on desktop. Escape closes the open dropdown (desktop) or the drawer (mobile)
+4. **Focus Management**: Escape returns focus to the dropdown button (desktop) or the hamburger (mobile). The back link returns focus to its category button. Moving focus outside the nav closes any open dropdown
 
 #### Wishlist
 1. Users click wishlist button to navigate to wishlist page
@@ -112,7 +121,7 @@ The header creates three main sections from the nav fragment:
 
 #### Responsive Behavior
 - Media query breakpoint at 900px switches between desktop and mobile modes
-- Window resize resets navigation state and removes active classes
+- Window resize closes the mobile drawer, collapses all dropdowns, and hides the overlay
 - Overlay visibility managed based on navigation state and viewport size
 
 ### Error Handling
