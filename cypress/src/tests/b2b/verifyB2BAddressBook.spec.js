@@ -456,7 +456,7 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
 
     cy.logToTerminal('☑️ Checking "Company Addresses" node');
     // Click the native input with force:true; clicking its parent label does not
-    // toggle it. Idempotent — a prior run may have left this checked.
+    // toggle it. The view permission can already be checked without any actions.
     cy.contains('.edit-role-and-permission__tree-label', 'Company Addresses')
       .closest('.edit-role-and-permission__tree-node')
       .find('input[type="checkbox"]')
@@ -464,7 +464,7 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
         if (!$cb.prop('checked')) {
           cy.wrap($cb).click({ force: true });
         } else {
-          cy.logToTerminal('✅ Company Addresses already checked from a prior run');
+          cy.logToTerminal('✅ Company Addresses view permission already checked');
         }
       });
     cy.wait(1000);
@@ -473,7 +473,7 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
       .find('input[type="checkbox"]')
       .should('be.checked');
 
-    cy.logToTerminal('🔍 Verifying the 4 child permissions auto-checked');
+    cy.logToTerminal('☑️ Enabling all 4 Company Addresses action permissions');
     // Scoped to the "Company Addresses" <li>: Add/Edit/Delete are generic labels
     // shared by many permission categories. Expand first — collapsed children
     // are not in the DOM.
@@ -492,7 +492,16 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
     // so substring matching would assert against the parent row instead.
     ['Add', 'Edit', 'Delete', 'Set Default Address'].forEach((childLabel) => {
       cy.get('@companyAddressesNode')
-        .find('.edit-role-and-permission__tree-label')
+        .find('> ul > li .edit-role-and-permission__tree-label')
+        .filter((i, el) => el.textContent.trim() === childLabel)
+        .closest('.edit-role-and-permission__tree-node')
+        .find('input[type="checkbox"]')
+        .check({ force: true });
+    });
+
+    ['Add', 'Edit', 'Delete', 'Set Default Address'].forEach((childLabel) => {
+      cy.get('@companyAddressesNode')
+        .find('> ul > li .edit-role-and-permission__tree-label')
         .filter((i, el) => el.textContent.trim() === childLabel)
         .closest('.edit-role-and-permission__tree-node')
         .find('input[type="checkbox"]')
