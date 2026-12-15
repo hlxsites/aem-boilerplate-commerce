@@ -42,4 +42,3 @@ export interface CartItemInput {
         value: string;
     }[];
 }
-//# sourceMappingURL=cartItem.d.ts.map

@@ -36,4 +36,3 @@
  *  - 'code' "payment-services/unknown-error" otherwise
  */
 export declare function submitCreditCard(): Promise<void>;
-//# sourceMappingURL=submitCreditCard.d.ts.map
