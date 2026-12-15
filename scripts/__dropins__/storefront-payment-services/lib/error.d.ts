@@ -19,7 +19,7 @@
  *
  * @example
  *   // To add new error codes from different modules
- *   declare module "@/lib/error" {
+ *   declare module "./error.js" {
  *     interface PaymentServicesErrorCode {
  *       "payment-services/some-new-error-code": void
  *     }
@@ -59,4 +59,3 @@ export declare class MissingPdpDataError extends PaymentServicesError {
     constructor();
 }
 export declare function asError(unknownError: unknown): Error;
-//# sourceMappingURL=error.d.ts.map

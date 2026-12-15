@@ -1,7 +1,22 @@
-import { PaymentServicesError } from './error';
-import { RefObject } from 'preact/compat';
-import { CardType } from '@adobe-commerce/payment-services-sdk/payment';
-
+/********************************************************************
+ * ADOBE CONFIDENTIAL
+ * __________________
+ *
+ *  Copyright 2026 Adobe
+ *  All Rights Reserved.
+ *
+ * NOTICE:  All information contained herein is, and remains
+ * the property of Adobe and its suppliers, if any. The intellectual
+ * and technical concepts contained herein are proprietary to Adobe
+ * and its suppliers and are protected by all applicable intellectual
+ * property laws, including trade secret and copyright laws.
+ * Dissemination of this information or reproduction of this material
+ * is strictly forbidden unless prior written permission is obtained
+ * from Adobe.
+ *******************************************************************/
+import { PaymentServicesError } from "./error.js";
+import { RefObject } from "preact/compat";
+import { CardType } from "@adobe-commerce/payment-services-sdk/payment";
 /** Global ref to the currently rendered credit card form. */
 export declare const activeCreditCardForm: RefObject<CreditCardFormHandle>;
 /** Publicly exposed imperative handle to credit card form. */
@@ -16,7 +31,7 @@ export interface CreditCardFormHandle {
      */
     submit: () => Promise<void>;
 }
-declare module "@/lib/error" {
+declare module "./error.js" {
     interface PaymentServicesErrorCode {
         "payment-services/credit-card-form-invalid": void;
         "payment-services/credit-card-form-not-rendered": void;
@@ -47,4 +62,3 @@ export declare enum CardBrand {
 export declare namespace CardBrand {
     const fromPaymentServicesSdkCardType: ({ code }: CardType) => CardBrand | undefined;
 }
-//# sourceMappingURL=creditCard.d.ts.map

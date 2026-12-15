@@ -439,21 +439,8 @@ export const renderPaymentMethods = async (
           },
           [PaymentMethodCode.APPLE_PAY]: {
             render: (ctx) => {
-              const checkoutData = events.lastPayload('checkout/updated')
-                || events.lastPayload('checkout/initialized')
-                || null;
-
-              if (checkoutData === null) {
-                console.error('Cannot render apple pay button without checkout data.');
-                unmountPlaceOrderSlot();
-                ctx.replaceHTML(document.createElement('div'));
-                return;
-              }
-
               mountPlaceOrderSlot((el) => PaymentServices.render(ApplePay, {
                 location: PaymentLocation.CHECKOUT,
-                getCartId: () => ctx.cartId,
-                isVirtualCart: checkoutData.isVirtual,
                 onButtonClick: (showPaymentSheet) => {
                   if (validateCheckoutForms()) {
                     showPaymentSheet();
