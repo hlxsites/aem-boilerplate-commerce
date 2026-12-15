@@ -1,5 +1,56 @@
 # @dropins/storefront-wishlist
 
+## 3.6.0-alpha-20261126100027-b186dc5
+
+### Minor Changes
+
+- 118e7c4: Load containers through the consolidated `containers.js` bundle
+  instead of each container's individual entry point. This replaces one request
+  per container with a single request, which reduces request pressure on EDS.
+  The per-container entry points remain available for backwards compatibility.
+
+### Patch Changes
+
+- 53bca93: Fix wishlist items not showing the product image when the product has
+  a `gallery`. Gallery images are shown, and videos are shown through their
+  preview image.
+
+## 3.5.1
+
+### Patch Changes
+
+- 21e24a7: Fix WCAG 2.5.3 (Label in Name) on `WishlistToggle`. The accessible
+  name now starts with the button's visible label when there is one, so screen
+  reader and voice control users hear what they see. Icon-only buttons are
+  unaffected. Adds the `Wishlist.Wishlist.ariaLabelWithVisibleLabel` key.
+- 9cc796b: Migrate the development toolchain and independent Cypress test
+  project to pnpm, and pin `@adobe-commerce/elsie` to
+  `3.0.0-alpha-20261014104406`.
+
+  Update shared ESLint, Jest, TypeScript, Prettier, and Storybook configuration
+  for elsie v3, adopt its explicit test helpers, and align Preact and Signals
+  dependencies. Replace npm and Yarn lockfiles, scripts, and setup instructions
+  with pnpm equivalents, including release-age protection and explicit
+  dependency build permissions. The public Wishlist API is unchanged.
+
+## 3.5.1-beta.0
+
+### Patch Changes
+
+- 21e24a7: Fix WCAG 2.5.3 (Label in Name) on `WishlistToggle`. The accessible
+  name now starts with the button's visible label when there is one, so screen
+  reader and voice control users hear what they see. Icon-only buttons are
+  unaffected. Adds the `Wishlist.Wishlist.ariaLabelWithVisibleLabel` key.
+- 9cc796b: Migrate the development toolchain and independent Cypress test
+  project to pnpm, and pin `@adobe-commerce/elsie` to
+  `3.0.0-alpha-20261014104406`.
+
+  Update shared ESLint, Jest, TypeScript, Prettier, and Storybook configuration
+  for elsie v3, adopt its explicit test helpers, and align Preact and Signals
+  dependencies. Replace npm and Yarn lockfiles, scripts, and setup instructions
+  with pnpm equivalents, including release-age protection and explicit
+  dependency build permissions. The public Wishlist API is unchanged.
+
 ## 3.5.0
 
 ### Minor Changes

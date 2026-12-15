@@ -1,5 +1,26 @@
 # @dropins/storefront-personalization
 
+## 3.3.0-alpha-20261125101542-2fd96ed
+
+### Minor Changes
+
+- c6ad071: Load containers through the consolidated `containers.js` bundle
+  instead of each container's individual entry point. This replaces one request
+  per container with a single request, which reduces request pressure on EDS.
+  The per-container entry points remain available for backwards compatibility.
+
+## 3.2.3
+
+### Patch Changes
+
+- 48aef98: Migrate to PNPM, Elsie v3, and storefront workflows v7.
+
+## 3.2.3-beta.0
+
+### Patch Changes
+
+- 48aef98: Migrate to PNPM, Elsie v3, and storefront workflows v7.
+
 ## 3.2.2
 
 ### Patch Changes

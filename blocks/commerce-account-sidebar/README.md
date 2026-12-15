@@ -35,6 +35,7 @@ No events are emitted by this block. -->
 - **Orders Page**: When on the orders page (`CUSTOMER_ORDERS_PATH`), the orders menu item is highlighted as active
 - **Other Account Pages**: When on other account pages, menu items are highlighted based on URL matching
 - **Fragment Loading**: Loads sidebar configuration from `/customer/sidebar-fragment` on initialization
+- **Reviews Enablement**: When a Reviews link is authored, checks Account's store configuration and hides that entry unless product reviews are enabled. Other entries are preserved.
 
 ### User Interaction Flows
 
@@ -45,6 +46,7 @@ No events are emitted by this block. -->
 
 ### Error Handling
 
+- **Review Configuration Errors**: Logs the error and hides only the Reviews entry; the rest of the sidebar still renders.
 - **Fragment Loading Errors**: If fragment loading fails, the block will not render any menu items
 - **Missing Configuration**: If sidebar fragment is missing or malformed, no menu items are created
 - **Icon Rendering Errors**: If icon rendering fails, the icon container is still created but may be empty

@@ -150,8 +150,8 @@ const setupAemAssetsImageParams = () => {
   if (isAemAssetsEnabled()) {
     // Convert decimal values to integers for AEM Assets compatibility
     initializers.setImageParamKeys({
-      width: (value) => ['width', Math.floor(value)],
-      height: (value) => ['height', Math.floor(value)],
+      width: (value) => ['width', value === undefined ? undefined : Math.floor(value)],
+      height: (value) => ['height', value === undefined ? undefined : Math.floor(value)],
       quality: 'quality',
       auto: 'auto',
       crop: 'crop',
@@ -198,8 +198,8 @@ export default async function initializeDropins() {
     // Set up AEM Assets image parameter conversion
     setupAemAssetsImageParams();
 
-    // Fetch global placeholders
-    await fetchPlaceholders('placeholders/global.json');
+    // Fetch global placeholders and cache the consolidated document before loading drop-ins.
+    await fetchPlaceholders('placeholders.json', 'global');
 
     // Initialize Global Drop-ins
     await import('./auth.js');

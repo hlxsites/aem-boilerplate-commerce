@@ -21,6 +21,10 @@ Recommendation requests remain available without consent and can use the current
 
 The block updates its existing ProductList after acceptance rather than awaiting the event during decoration. Late-added blocks read the latest decision captured in Commerce memory. No consent preference is persisted and no complete CMP/revocation framework is supplied. Requesting recommendations is separate from analytics event collection: the analytics SDK and collector are not loaded until consent is granted, and only if analytics is configured.
 
+### Product Ratings
+
+The block loads Ratings & Reviews configuration asynchronously, independently of any Product Reviews block. Recommendation requests and cards do not wait for that configuration. Ratings remain hidden until reviews are enabled, then the mounted ProductList receives `showRatings: true` without repeating the recommendation request. Disabled or failed configuration leaves cards available without ratings; initialization failures are logged.
+
 ### Local Storage
 
 - `{storeViewCode|catalogViewId}:productViewHistory` - Stores user's product view history for recommendation context

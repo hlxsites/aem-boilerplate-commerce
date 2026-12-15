@@ -8,8 +8,7 @@ import {
   fetchPlaceholders,
   getOptionsUIDsFromUrl,
   getProductSku,
-  IS_DA,
-  IS_EW,
+  IS_AUTHORING,
   loadErrorPage,
   preloadFile,
 } from '../commerce.js';
@@ -26,14 +25,7 @@ function preloadPDPAssets() {
   // Preload PDP Dropins assets
   preloadFile('/scripts/__dropins__/storefront-pdp/api.js', 'script');
   preloadFile('/scripts/__dropins__/storefront-pdp/render.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductHeader.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductPrice.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductShortDescription.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductOptions.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductQuantity.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductDescription.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductAttributes.js', 'script');
-  preloadFile('/scripts/__dropins__/storefront-pdp/containers/ProductGallery.js', 'script');
+  preloadFile('/scripts/__dropins__/storefront-pdp/containers.js', 'script');
 }
 
 await initializeDropin(async () => {
@@ -47,13 +39,13 @@ await initializeDropin(async () => {
   const sku = getProductSku();
   const optionsUIDs = getOptionsUIDsFromUrl();
 
-  if (!sku && !IS_DA && !IS_EW) {
+  if (!sku && !IS_AUTHORING) {
     return loadErrorPage();
   }
 
   const [product, labels] = await Promise.all([
     fetchProductData(sku, { optionsUIDs, skipTransform: true }).then(preloadImageMiddleware),
-    fetchPlaceholders('placeholders/pdp.json'),
+    fetchPlaceholders('placeholders.json', 'pdp'),
   ]);
 
   const langDefinitions = {

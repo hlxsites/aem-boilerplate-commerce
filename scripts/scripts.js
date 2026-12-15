@@ -12,6 +12,7 @@ import {
 } from './aem.js';
 import {
   buildPDPBlock,
+  buildProductRatingsAndReviews,
   getProductSku,
   loadCommerceEager,
   loadCommerceLazy,
@@ -142,6 +143,7 @@ function buildAutoBlocks(main) {
     const pdpBlock = document.querySelector('.product-details');
     if (metaSku && !pdpBlock) {
       buildPDPBlock(main);
+      buildProductRatingsAndReviews(main);
     }
   } catch (error) {
     console.error('Auto Blocking failed', error);
@@ -261,6 +263,9 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  // TODO: Temporary setup guidance: remove this import, scripts/commerce-config-warning.js,
+  // and styles/commerce-config-warning.css once the core endpoint is configured.
+  import('./commerce-config-warning.js');
   // load anything that can be postponed to the latest here
 }
 

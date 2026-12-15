@@ -1,5 +1,77 @@
 # @dropins/storefront-account
 
+## 4.3.0-alpha-20261125095209-86e5178
+
+### Minor Changes
+
+- 06d9773: Load containers through the consolidated `containers.js` bundle
+  instead of each container's individual entry point. This replaces one request
+  per container with a single request, which reduces request pressure on EDS.
+  The per-container entry points remain available for backwards compatibility.
+- baddd6d: Add authenticated customer review history and an accessible
+  ProductReviews container with presentational list and complete
+  ProductReviewDetails components, a data hook, SDK controls/stars, and an
+  optional detail slot. Customer history and details work without the
+  Ratings/Reviews drop-in. Temporarily use the supported deprecated product
+  reference for product context and host-owned product routing. Use the
+  StarRating-capable SDK alpha.
+
+  Expose normalized product review merchant enablement through the existing
+  getStoreConfig API so hosts can gate account reviews without a separate
+  GraphQL query or a Ratings/Reviews dependency.
+
+  Align review list and detail typography, headers, dividers, and cards with the
+  other Account views. Add a minified Recent reviews summary with configurable
+  page size and host-owned View all reviews routing for the Account landing
+  page. Label the review's calculated average and the customer's individual
+  criterion ratings inline with their stars, with localized personal-rating
+  labels.
+
+  Always request merchant-approved customer reviews with the server-side status
+  filter, preserving approved-only pagination for full and minified views.
+  Require backend support for the filter rather than falling back to unfiltered
+  history.
+
+  Prepare review dates during model transformation with the shared formatter's
+  default locale, preserving the raw timestamp and UTC calendar-day validation.
+  Keep unavailable-date text in UI translations rather than using translations
+  to configure the date locale. Derive default display dates after resolving
+  custom timestamp overrides, while preserving explicit display-date overrides,
+  including null.
+
+  Expose customer review fields through the shared GraphQL fragment barrel for
+  customization, and keep review model exports in the model barrel.
+
+## 4.2.1
+
+### Patch Changes
+
+- 3e02bc3: Fix the saved-address selection radio buttons not being announced
+  with the section they belong to (e.g. "Shipping address" vs "Billing
+  address"). Added `role="radiogroup"` and `aria-labelledby` to the container,
+  reusing the existing hidden label.
+- b046a64: Migrate development and Cypress tooling to pnpm 11.28.1 and upgrade
+  Elsie to v3 with updated shared configs and test APIs. Upgrade shared
+  storefront workflows to v7 for pnpm-only CI and formatting checks. Configure a
+  native pre-commit hook to format and re-stage staged files without additional
+  hook dependencies. Use Elsie's shared Storybook APIs and Cypress ESLint preset
+  from the latest v3 alpha.
+
+## 4.2.1-beta.0
+
+### Patch Changes
+
+- 3e02bc3: Fix the saved-address selection radio buttons not being announced
+  with the section they belong to (e.g. "Shipping address" vs "Billing
+  address"). Added `role="radiogroup"` and `aria-labelledby` to the container,
+  reusing the existing hidden label.
+- b046a64: Migrate development and Cypress tooling to pnpm 11.28.1 and upgrade
+  Elsie to v3 with updated shared configs and test APIs. Upgrade shared
+  storefront workflows to v7 for pnpm-only CI and formatting checks. Configure a
+  native pre-commit hook to format and re-stage staged files without additional
+  hook dependencies. Use Elsie's shared Storybook APIs and Cypress ESLint preset
+  from the latest v3 alpha.
+
 ## 4.2.0
 
 ## 4.2.0-beta.1

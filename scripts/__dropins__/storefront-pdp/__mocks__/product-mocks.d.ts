@@ -13,7 +13,8 @@ export declare const MOCK_DATA_BUNDLE: {
     url: string;
     urlKey: string;
     externalId: string;
-    images: {
+    gallery: {
+        __typename: string;
         url: string;
         label: string;
         roles: string[];
@@ -131,7 +132,8 @@ export declare const MOCK_DATA_BUNDLE_TRANSFORMED: {
     metaKeyword: string;
     metaTitle: string;
     description: string;
-    images: {
+    gallery: {
+        type: string;
         url: string;
         label: string;
         width: number;
@@ -150,7 +152,7 @@ export declare const MOCK_DATA_BUNDLE_TRANSFORMED: {
     };
     options: {
         id: string;
-        type: "text" | "image" | "color" | "dropdown";
+        type: "image" | "text" | "color" | "dropdown";
         typename: "ProductViewOptionValueProduct" | "ProductViewOptionValueSwatch" | "ProductViewOptionValueConfiguration";
         label: string;
         required: boolean;
@@ -329,4 +331,3 @@ export declare const MOCK_AC_CUSTOMIZABLE_OPTIONS_TRANSFORMED: {
         range?: undefined;
     })[];
 };
-//# sourceMappingURL=product-mocks.d.ts.map
