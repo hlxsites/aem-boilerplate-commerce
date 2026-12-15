@@ -1,6 +1,6 @@
 # @dropins/storefront-requisition-list
 
-## 2.1.0-alpha-20261124100145-d564136
+## 2.1.0-alpha-20261202114453-c0546a1
 
 ### Minor Changes
 
@@ -12,10 +12,32 @@
   enrichment, progress, cancellation and structured warnings. Reuse it for
   paginated list loading and refreshes, and preserve absent configurable prices
   instead of manufacturing zero prices.
+- 86e108a: Add full-list print preparation, isolated print layout, bounded image
+  readiness and cancellation cleanup. Render selected configurable, bundle and
+  customizable options beneath the SKU in the shared screen table and print
+  layout.
+
+  Align printed prices, discounts and subtotals with the existing list-view
+  pricing rules through a shared renderer. Authoritative configured-line pricing
+  remains pending USF-4546; the interim implementation retains existing screen
+  limitations.
+
+  Offer explicit delayed recovery for print operations whose completion events
+  never arrive, without automatically removing content from an open print
+  dialog.
+
 - 0baa70c: Add full-list CSV export to the owner-view requisition list header,
   with abortable pagination, preserved parent SKUs and duplicate lines,
   localized loading/error feedback, and UTF-8 downloads compatible with Order by
   SKU.
+
+### Patch Changes
+
+- c0546a1: Use bundle selection currency for prices and subtotals in both the
+  list view and print layout. Bundles without an exact supplemental catalog
+  price no longer default to USD when their selection amounts are denominated in
+  another currency. This does not infer a configured price from a catalog price
+  range.
 
 ## 2.0.1
 
