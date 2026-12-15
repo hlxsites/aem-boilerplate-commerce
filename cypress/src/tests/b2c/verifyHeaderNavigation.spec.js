@@ -47,18 +47,22 @@ describe('Header Navigation', () => {
       cy.wrap($button).should('have.attr', 'aria-expanded', 'false');
     });
 
-    dropButton().click();
+    cy.get('.nav-drop').first().click('right');
     dropButton().should('have.attr', 'aria-expanded', 'true');
     submenu().should('be.visible');
+    dropButton().should('not.be.visible');
+    cy.get('.nav-drop > button').eq(1).should('not.be.visible');
 
-    submenu().find('.back-link').should('be.visible').click();
+    submenu().find('.back-link').should('be.focused').click();
     dropButton()
       .should('have.attr', 'aria-expanded', 'false')
       .and('be.focused');
     submenu().should('not.be.visible');
     cy.get('#nav').should('have.attr', 'aria-expanded', 'true');
 
-    cy.get('body').type('{esc}');
+    cy.get('.nav-drop > button').eq(1).should('be.visible').focus().type(' ');
+    cy.get('.nav-drop > button[aria-expanded="true"]').should('have.length', 1);
+    cy.focused().should('have.class', 'back-link').type('{esc}');
     cy.get('#nav').should('have.attr', 'aria-expanded', 'false');
     cy.get('header .overlay').should('not.have.class', 'show');
     cy.get('.nav-wrapper').should('not.have.class', 'active');

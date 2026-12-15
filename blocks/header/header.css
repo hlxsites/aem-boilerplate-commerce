@@ -661,6 +661,12 @@ header .nav-search-input .search_autocomplete .popover-container {
     position: relative;
   }
 
+  header nav .nav-sections ul>li.nav-drop > button {
+    box-sizing: border-box;
+    padding: var(--spacing-small) 0;
+    width: 100%;
+  }
+
   header .nav-wrapper.active,
   header .nav-wrapper:has(nav[aria-expanded='true']) {
     width: 320px;
@@ -743,11 +749,13 @@ header .nav-search-input .search_autocomplete .popover-container {
   }
 
   header nav .nav-sections ul>li.nav-drop {
-    cursor: pointer;
+    padding: 0;
   }
 
   header nav .nav-sections ul>li.nav-drop::before {
     content: '\276F';
+    margin-top: var(--spacing-small);
+    pointer-events: none;
     position: absolute;
     right: var(--spacing-xxsmall);
   }
@@ -815,6 +823,14 @@ header .nav-search-input .search_autocomplete .popover-container {
 
   header nav .nav-sections ul li:empty {
     display: none;
+  }
+
+  /* Exclude the rows covered by the drill-down from keyboard navigation. */
+  header nav .nav-sections:has(.nav-drop > button[aria-expanded='true'])
+    .default-content-wrapper > ul > li:not(:has(> button[aria-expanded='true'])),
+  header nav .nav-sections ul>li.nav-drop > button[aria-expanded='true'],
+  header nav .nav-sections ul>li.nav-drop:has(> button[aria-expanded='true'])::before {
+    visibility: hidden;
   }
 }
 

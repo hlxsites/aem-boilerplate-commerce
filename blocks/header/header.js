@@ -204,6 +204,7 @@ export default async function decorate(block) {
       });
       navSection.prepend(button);
       const submenu = setupSubmenu(button, subList);
+      const backLink = submenu.querySelector('.back-link');
 
       button.addEventListener('click', (e) => {
         const expanded = button.getAttribute('aria-expanded') === 'true';
@@ -217,17 +218,20 @@ export default async function decorate(block) {
           overlay.classList.toggle('show', open);
           return;
         }
-        button.setAttribute('aria-expanded', !expanded);
+        if (expanded) return;
+        toggleAllNavSections(navSections);
+        button.setAttribute('aria-expanded', 'true');
+        backLink.focus();
       });
 
       // Commerce (mobile): leaving the drill-down via the back link, or by tapping a
       // non-interactive area of the open panel, collapses it.
       submenu.addEventListener('click', (e) => {
         if (isDesktop.matches) return;
-        const backLink = e.target.closest('.back-link');
-        if (!backLink && e.target.closest('a, button')) return;
+        const isBackLink = backLink.contains(e.target);
+        if (!isBackLink && e.target.closest('a, button')) return;
         button.setAttribute('aria-expanded', 'false');
-        if (backLink) button.focus();
+        if (isBackLink) button.focus();
       });
     });
   }

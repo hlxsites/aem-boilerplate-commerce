@@ -67,9 +67,9 @@ The dropdown decoration follows the upstream [AEM Boilerplate](https://github.co
 
 #### Navigation
 1. **Desktop**: Hovering an item opens its dropdown and shows the overlay. Hovering a non-dropdown item, leaving the nav, or opening search closes it. A pointer click on an open dropdown keeps it open
-2. **Mobile**: Tapping the hamburger opens the drawer with all submenus collapsed. Tapping a category opens its drill-down panel; the back link (or tapping a non-interactive area of the panel) returns to the category list
+2. **Mobile**: Tapping the hamburger opens the drawer with all submenus collapsed. Tapping anywhere on a category row, including its arrow, opens that category's drill-down panel. Only one panel can open at a time. The back link (or tapping a non-interactive area of the panel) returns to the category list
 3. **Keyboard Navigation**: Dropdown buttons are reachable with Tab. Enter/Space toggle the dropdown and its overlay on desktop. Escape closes the open dropdown (desktop) or the drawer (mobile)
-4. **Focus Management**: Escape returns focus to the dropdown button (desktop) or the hamburger (mobile). The back link returns focus to its category button. Moving focus outside the nav closes any open dropdown
+4. **Focus Management**: Escape returns focus to the dropdown button (desktop) or the hamburger (mobile). Opening a mobile panel focuses the back link and takes the covered category rows out of the tab order. The back link returns focus to its category button. Moving focus outside the nav closes any open dropdown
 
 #### Wishlist
 1. Users click wishlist button to navigate to wishlist page
