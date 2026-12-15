@@ -20,13 +20,20 @@
  *
  * @param {string} companyLabel - Stable label used to distinguish test contexts
  * @param {string|number} companyId - Company identifier expected on the context request
+ * @param {number} expiresAt - Synthetic JWT expiry, in Unix seconds
  * @returns {{companyId: string, catalogViewId: string, accessToken: string}}
  */
-export function createCatalogViewContextFixture(companyLabel, companyId) {
+export function createCatalogViewContextFixture(
+  companyLabel,
+  companyId,
+  expiresAt = Math.floor(Date.now() / 1000) + 3600,
+) {
+  const claims = btoa(JSON.stringify({ exp: expiresAt, sub: `${companyLabel}-${companyId}` }))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return {
     companyId: btoa(String(companyId)),
     catalogViewId: `test-company-${companyLabel}-view-${companyId}`,
-    accessToken: `test-company-${companyLabel}-access-token`,
+    accessToken: `eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.${claims}.synthetic`,
   };
 }
 
@@ -47,6 +54,10 @@ export function createCatalogViewContextResponseFixture(context) {
       },
     },
   };
+}
+
+export function createCatalogViewFailureFixture() {
+  return { errors: [{ message: 'Synthetic catalog-context lookup failure' }] };
 }
 
 function createProductFixture(path) {
@@ -90,6 +101,18 @@ function createProductFixture(path) {
  * @returns {Object} GraphQL response fixture
  */
 export function createCatalogServiceResponseFixture(query, productPath) {
+  if (query.includes('productSearch')) {
+    return {
+      data: {
+        productSearch: {
+          total_count: 0,
+          items: [],
+          facets: [],
+          page_info: { current_page: 1, page_size: 20, total_pages: 0 },
+        },
+      },
+    };
+  }
   if (query.includes('recommendationsByUnitIds')) {
     return {
       data: {

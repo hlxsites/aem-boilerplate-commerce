@@ -57,6 +57,11 @@ import {
   assignRoleToUser,
   assignCustomerToCompany,
   cleanupTestCompany,
+  deleteCompanyByEmail,
+  deleteCustomerByEmail,
+  createSharedCatalog,
+  assignCompanyToSharedCatalog,
+  deleteSharedCatalog,
 } from '../../support/b2bCompanyAPICalls';
 import installCatalogViewRaceProbe from '../../support/catalogViewRaceProbe.js';
 import { createCatalogViewContextFixture } from '../../fixtures/catalogViewContext.js';
@@ -78,6 +83,7 @@ async function createAdminRole(companyId) {
 }
 
 describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco'] }, () => {
+  const renewalFixtures = [];
   before(() => {
     cy.logToTerminal('🔄 Company Switcher test suite started (OPTIMIZED)');
   });
@@ -93,6 +99,19 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
   afterEach(() => {
     cy.logToTerminal('🗑️ Cleaning up test data');
     cy.then(async () => {
+      while (renewalFixtures.length) {
+        const fixture = renewalFixtures[renewalFixtures.length - 1];
+        if (fixture.sharedCatalogId) {
+          expect(await deleteSharedCatalog(fixture.sharedCatalogId), 'owned Shared Catalog removed')
+            .to.equal(true);
+        } else if (fixture.customerEmail) {
+          await deleteCustomerByEmail(fixture.customerEmail);
+        } else {
+          await deleteCompanyByEmail(fixture.companyEmail);
+          await deleteCustomerByEmail(fixture.adminEmail);
+        }
+        renewalFixtures.pop();
+      }
       try {
         await cleanupTestCompany();
         cy.logToTerminal('✅ Test data cleanup completed');
@@ -106,6 +125,339 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
     cy.visit('/');
     const catalogViewRaceProbe = installCatalogViewRaceProbe();
     catalogViewRaceProbe.expectGuestCatalogRequest(Cypress.env('poUrls').product);
+  });
+
+  it('Live ACO renews real catalog JWTs from local Commerce in the local storefront', () => {
+    let company;
+    let projection;
+    let firstContext;
+    let firstCatalog;
+    let coreEndpoint;
+    let catalogEndpoint;
+    let logoutSucceeded = false;
+    const contexts = [];
+    const catalogRequests = [];
+    const decode = (token, segment = 1) => JSON.parse(atob(
+      token.split('.')[segment].replace(/-/g, '+').replace(/_/g, '/'),
+    ));
+    cy.visit('/customer/login');
+    cy.window().should((win) => {
+      const settings = JSON.parse(win.sessionStorage.getItem('config') || '{}').public?.default;
+      expect(settings?.['commerce-core-endpoint'], 'real storefront configuration initialized')
+        .to.be.a('string');
+    }).then((win) => {
+      const settings = JSON.parse(win.sessionStorage.getItem('config')).public.default;
+      coreEndpoint = settings['commerce-core-endpoint'];
+      catalogEndpoint = settings['commerce-endpoint'];
+      cy.intercept(`${coreEndpoint}*`, (req) => {
+        req.continue((res) => {
+          const context = res.body?.data?.company?.catalogViewContext;
+          if (context?.accessToken) {
+            contexts.push({ ...context, exp: decode(context.accessToken).exp });
+          }
+          if (res.body?.data?.revokeCustomerToken) {
+            logoutSucceeded = res.body.data.revokeCustomerToken.result === true;
+          }
+        });
+      });
+      cy.intercept(`${catalogEndpoint}*`, (req) => {
+        const query = req.body?.query || new URL(req.url).searchParams.get('query') || '';
+        if (query.includes('productSearch')) {
+          req.continue((res) => {
+            catalogRequests.push({
+              headers: Object.fromEntries(Object.entries(req.headers).map(([key, value]) => [key.toLowerCase(), value])),
+              status: res.statusCode,
+              body: res.body,
+              time: Date.now(),
+            });
+          });
+        }
+      });
+    });
+    cy.then({ timeout: 90000 }, async () => {
+      const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const shortName = `Renewal live ${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+      const fixture = {
+        companyEmail: `live-company-${suffix}@example.com`,
+        adminEmail: `live-buyer-${suffix}@example.com`,
+      };
+      renewalFixtures.push(fixture);
+      company = await createCompany({
+        ...baseCompanyData,
+        companyName: shortName,
+        companyEmail: fixture.companyEmail,
+        adminEmail: fixture.adminEmail,
+        regionId: 12,
+        status: 1,
+      });
+      const catalog = await createSharedCatalog({
+        name: shortName,
+        type: 0,
+        store_id: 0,
+      });
+      renewalFixtures.push({ sharedCatalogId: catalog.id });
+      await assignCompanyToSharedCatalog(catalog.id, company.id);
+      return catalog.id;
+    }).then((catalogId) => {
+      const helper = Cypress.env('mainLiveHelper');
+      expect(helper, 'native owned-projection helper').to.be.a('string');
+      cy.exec(`php "${helper}" export ${Number(catalogId)}`, { timeout: 90000, log: false })
+        .then(({ stdout }) => { projection = JSON.parse(stdout.trim()); });
+    });
+    cy.get('main .auth-sign-in-form', { timeout: 30000 }).should('be.visible').within(() => {
+      cy.then(() => {
+        cy.get('input[name="email"]').clear().type(company.company_admin.email, { delay: 50, log: false });
+        cy.wait(500, { log: false });
+        cy.get('input[name="password"]').clear().type(company.company_admin.password, { delay: 50, log: false });
+        cy.wait(500, { log: false });
+      });
+      cy.wait(350, { log: false });
+      cy.get('button[type="submit"]').click();
+    });
+    cy.url({ timeout: 30000 }).should('not.include', '/customer/login');
+    cy.getCookie('auth_dropin_user_token', { timeout: 30000, log: false }).should('exist');
+    cy.window().should(() => {
+      expect(contexts.some((context) => context.catalogViewId === projection.viewId),
+        'real local Commerce context for the projected stage view').to.equal(true);
+    }).then(() => {
+      firstContext = contexts.find((context) => context.catalogViewId === projection.viewId);
+      expect(decode(firstContext.accessToken, 0).alg).to.equal('RS256');
+      expect(firstContext.exp - Math.floor(Date.now() / 1000), 'real short JWT lifetime')
+        .to.be.within(1, 21);
+    });
+    cy.get('.nav-search-button', { timeout: 30000 }).click();
+    cy.get('#search-bar-form input[name="search"]').type('renewal-live-first', { delay: 30 });
+    cy.wrap(null).should(() => {
+      const request = catalogRequests.find((entry) => entry.headers['ac-view-id'] === projection.viewId);
+      expect(Boolean(request), 'browser request reaches the real protected ACO view').to.equal(true);
+      expect(request.status).to.equal(200);
+      expect(request.body.errors || []).to.have.length(0);
+      expect(request.body.data.productSearch).to.be.an('object');
+      firstCatalog = request;
+    });
+    cy.wrap(null, { timeout: 45000 }).should(() => {
+      expect(contexts.some((context) => context.catalogViewId === projection.viewId
+        && context.exp > firstContext.exp && context.accessToken !== firstContext.accessToken),
+      'existing drop-in timer renews the real signed token').to.equal(true);
+    });
+    cy.then(() => {
+      cy.wait(Math.max(0, firstContext.exp * 1000 - Date.now() + 1000), { log: false });
+    });
+    cy.get('#search-bar-form input[name="search"]').clear().type('renewal-live-after-expiry', { delay: 30 });
+    cy.wrap(null).should(() => {
+      const request = catalogRequests.find((entry) => entry.time > firstContext.exp * 1000
+        && entry.headers['ac-view-id'] === projection.viewId);
+      expect(Boolean(request), 'browser dispatch after the original JWT expiry').to.equal(true);
+      expect(request.headers['ac-catalog-view-access-token'] !== firstContext.accessToken).to.equal(true);
+      expect(request.status).to.equal(200);
+      expect(request.body.errors || []).to.have.length(0);
+      expect(request.body.data.productSearch).to.be.an('object');
+    });
+    cy.then(() => {
+      cy.request({
+        method: 'POST',
+        url: catalogEndpoint,
+        headers: {
+          'Content-Type': 'application/json',
+          'AC-View-ID': projection.viewId,
+          'AC-Price-Book-ID': firstCatalog.headers['ac-price-book-id'],
+          'AC-Catalog-View-Access-Token': firstContext.accessToken,
+        },
+        body: { query: 'query { productSearch(phrase: "", page_size: 1) { total_count } }' },
+        failOnStatusCode: false,
+        log: false,
+      }).then(({ body }) => {
+        expect((body.errors || []).some((error) => /expired|access.token|access.key|unauthor/i.test(error.message)),
+          'real ACO rejects the original expired JWT').to.equal(true);
+      });
+    });
+    cy.get('.nav-search-button').click();
+    cy.get('.nav-dropdown-button').click();
+    cy.get('.authenticated-user-menu > li > button').click();
+    cy.wrap(null).should(() => { expect(logoutSucceeded, 'real main-Commerce session revoked').to.equal(true); });
+    cy.getCookie('auth_dropin_user_token', { log: false }).should('not.exist');
+    cy.window().should((win) => {
+      expect(win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT'))
+        .to.equal(null);
+    });
+  });
+
+  it('Company catalog renewal protects expiry, failures, switches and resumed tabs', () => {
+    const companies = [];
+    let probe;
+    let selectedCompany;
+    let context;
+    let buyer;
+    let buyerPassword;
+    let coreEndpoint;
+    let coreHeaders;
+    cy.visit('/');
+    cy.window().should((win) => {
+      const settings = JSON.parse(win.sessionStorage.getItem('config') || '{}').public?.default;
+      expect(settings?.['commerce-core-endpoint'], 'configured native Core endpoint').to.be.a('string');
+    }).then((win) => {
+      const settings = JSON.parse(win.sessionStorage.getItem('config')).public.default;
+      coreEndpoint = settings['commerce-core-endpoint'];
+      coreHeaders = settings.headers?.all || {};
+    });
+    cy.then({ timeout: 60000 }, async () => {
+      const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      for (const label of ['A', 'B']) {
+        const fixture = {
+          companyEmail: `renewal-company-${label}-${suffix}@example.com`,
+          adminEmail: `renewal-admin-${label}-${suffix}@example.com`,
+        };
+        renewalFixtures.push(fixture);
+        companies.push(await createCompany({
+          ...baseCompanyData,
+          companyName: `Renewal ${label} ${suffix.slice(-6)}`,
+          companyEmail: fixture.companyEmail,
+          adminEmail: fixture.adminEmail,
+          adminLastName: label,
+          regionId: 12,
+          status: 1,
+        }));
+      }
+      buyerPassword = companies[0].company_admin.password;
+      const customerEmail = `renewal-buyer-${suffix}@example.com`;
+      renewalFixtures.push({ customerEmail });
+      buyer = await createStandaloneCustomer({
+        firstname: 'Renewal',
+        lastname: 'Buyer',
+        email: customerEmail,
+        password: buyerPassword,
+      });
+      await assignCustomerToCompany(buyer.id, companies[0].id);
+      await assignCustomerToCompany(buyer.id, companies[1].id);
+    });
+    cy.then(() => {
+      cy.request({
+        method: 'POST',
+        url: coreEndpoint,
+        headers: coreHeaders,
+        log: false,
+        body: {
+          query: `mutation RenewalBuyerSession($email: String!, $password: String!) {
+            generateCustomerToken(email: $email, password: $password) { token }
+          }`,
+          variables: {
+            email: buyer.email,
+            password: buyerPassword,
+          },
+        },
+      }).then(({ status, body }) => {
+        expect(status, 'real buyer authentication').to.equal(200);
+        const token = body?.data?.generateCustomerToken?.token;
+        expect(typeof token === 'string' && token.length > 0).to.equal(true);
+        cy.request({
+          method: 'POST',
+          url: coreEndpoint,
+          headers: { ...coreHeaders, Authorization: `Bearer ${token}` },
+          log: false,
+          body: {
+            query: `query RenewalBuyerCompanies {
+              customer { companies(input: { pageSize: 100 }) { items { id status } } }
+              company { id name status }
+              customerGroup { uid }
+            }`,
+          },
+        }).then(({ body: membership }) => {
+          const memberships = membership.data?.customer?.companies?.items ?? [];
+          const nativeDefaultCompanyId = membership.data?.company?.id ?? null;
+
+          expect(
+            memberships.length > 0 || Boolean(nativeDefaultCompanyId),
+            'native company query should return memberships or a default company',
+          ).to.equal(true);
+        });
+        cy.setCookie('auth_dropin_user_token', token, {
+          domain: new URL(Cypress.config('baseUrl')).hostname,
+          sameSite: 'lax',
+          log: false,
+        });
+      });
+    });
+    cy.visit('/');
+    cy.window().should((win) => {
+      const companyId = win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT');
+      expect(companies.some((company) => btoa(String(company.id)) === companyId))
+        .to.equal(true);
+    });
+    cy.window().then((win) => {
+      const companyId = win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT');
+      selectedCompany = companies.find((company) => btoa(String(company.id)) === companyId);
+      context = createCatalogViewContextFixture(
+        'initial',
+        selectedCompany.id,
+        Math.floor(Date.now() / 1000) + 15,
+      );
+      probe = installCatalogViewRaceProbe();
+      probe.expectProtectedCatalogRequest(context, Cypress.env('poUrls').product);
+    });
+    cy.then(() => {
+      context = {
+        ...context,
+        accessToken: createCatalogViewContextFixture(
+          'renewed',
+          selectedCompany.id,
+          Math.floor(Date.now() / 1000) + 120,
+        ).accessToken,
+      };
+      probe.expectTokenRenewal(context, Cypress.env('poUrls').product);
+    });
+    cy.then(() => {
+      const payload = context.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const expiresAt = JSON.parse(atob(payload)).exp;
+      context = {
+        ...context,
+        accessToken: createCatalogViewContextFixture(
+          'resumed',
+          selectedCompany.id,
+          expiresAt + 60,
+        ).accessToken,
+      };
+      probe.expectTokenRenewal(context, Cypress.env('poUrls').product, expiresAt * 1000 + 1);
+    });
+    cy.then(() => {
+      const payload = context.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const expiresAt = JSON.parse(atob(payload)).exp;
+      context = {
+        ...context,
+        accessToken: createCatalogViewContextFixture(
+          'visible-again',
+          selectedCompany.id,
+          expiresAt + 60,
+        ).accessToken,
+      };
+      probe.expectTokenRenewal(
+        context,
+        Cypress.env('poUrls').product,
+        expiresAt * 1000 + 1,
+        'visibilitychange',
+      );
+    });
+    cy.then(() => {
+      const payload = context.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const expiresAt = JSON.parse(atob(payload)).exp;
+      const recovered = {
+        ...context,
+        accessToken: createCatalogViewContextFixture(
+          'recovered',
+          selectedCompany.id,
+          expiresAt + 30,
+        ).accessToken,
+      };
+      probe.expectFailureRecovery(context, recovered, Cypress.env('poUrls').product, expiresAt);
+      context = recovered;
+    });
+    cy.then(() => {
+      const payload = context.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const expiresAt = JSON.parse(atob(payload)).exp;
+      const otherCompany = companies.find((company) => company.id !== selectedCompany.id);
+      const nextContext = createCatalogViewContextFixture('switched', otherCompany.id, expiresAt + 120);
+      probe.expectLateResponseIgnored(context, nextContext, Cypress.env('poUrls').product, expiresAt);
+    });
+    cy.then(() => probe.expectLogout(Cypress.env('poUrls').product));
   });
 
   /**
