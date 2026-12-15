@@ -63,6 +63,8 @@ export const CS_FETCH_GRAPHQL = new FetchGraphQL();
 // Environment checks
 export const IS_DA = new URL(window.location.href).searchParams.has('dapreview');
 export const IS_EW = new URL(window.location.href).searchParams.get('quick-edit') === 'on';
+export const IS_EMA = /^preview-(?:aemcoder|excat)(?:-[a-z0-9]+)*\.adobe\.io$/.test(window.location.hostname);
+export const IS_AUTHORING = IS_DA || IS_EW || IS_EMA;
 
 // PATHS
 export const SUPPORT_PATH = '/support';
@@ -394,10 +396,13 @@ export function applyTemplates(doc) {
  * This function retrieves placeholder data from a path-specific file and optional fallback file,
  * then merges them together. It implements request deduplication to prevent multiple simultaneous
  * requests for the same resources and caches results for optimal performance.
+ * Named sheets share a cached document; individual files remain supported without a sheet name.
+ * The placeholders metadata override must use the single-sheet Key/Value format.
  *
  * @param {string} [path] - Optional path to a specific placeholders file to include in the merge.
  *                         If provided, this file's data will be merged with fallback data.
  *                         If not provided, returns all currently cached placeholders.
+ * @param {string} [sheet] - Named sheet in a consolidated file; omit for individual files.
  * @returns {Promise<Object>} A promise that resolves the merged placeholders object.
  * @example
  * // Get all currently cached placeholders (no fetching)
@@ -406,10 +411,13 @@ export function applyTemplates(doc) {
  * // Fetch placeholders with specific path
  * const placeholders = await fetchPlaceholders('placeholders/auth.json');
  *
+ * // Fetch a named sheet from the consolidated file
+ * const cartLabels = await fetchPlaceholders('placeholders.json', 'cart');
+ *
  * // Get all placeholders including newly fetched ones
  * const updatedPlaceholders = await fetchPlaceholders();
  */
-export async function fetchPlaceholders(path) {
+export async function fetchPlaceholders(path, sheet) {
   const rootPath = getRootPath();
   const fallback = getMetadata('placeholders');
   window.placeholders = window.placeholders || {};
@@ -426,7 +434,7 @@ export async function fetchPlaceholders(path) {
   }
 
   // Create cache key for this specific combination
-  const cacheKey = [path, fallback].filter(Boolean).join('|');
+  const cacheKey = [path, sheet, fallback].filter(Boolean).join('|');
 
   // Prevent empty cache keys
   if (!cacheKey) {
@@ -443,7 +451,7 @@ export async function fetchPlaceholders(path) {
     const promises = [];
 
     // Helper function to get or create fetch promise for a single resource
-    const getOrCreateFetch = (url, resourceCacheKey) => {
+    const getOrCreateFetch = (url, resourceCacheKey, query = 'sheet=data') => {
       // Check if already cached
       if (window.placeholders[resourceCacheKey]) {
         return Promise.resolve(window.placeholders[resourceCacheKey]);
@@ -457,7 +465,7 @@ export async function fetchPlaceholders(path) {
       // Create new fetch promise
       // Use force-cache to serve any available cache entry without revalidation,
       // reducing CDN traffic for static localization assets past their max-age.
-      const resourceFetchPromise = fetch(`${url}?sheet=data`, { cache: 'force-cache' }).then(async (response) => {
+      const resourceFetchPromise = fetch(`${url}?${query}`, { cache: 'force-cache' }).then(async (response) => {
         if (response.ok) {
           const data = await response.json();
           // Cache the response
@@ -465,10 +473,10 @@ export async function fetchPlaceholders(path) {
           return data;
         }
         console.warn(`Failed to fetch placeholders from ${url}: HTTP ${response.status} ${response.statusText}`);
-        return {};
+        return undefined;
       }).catch((error) => {
         console.error(`Error fetching placeholders from ${url}:`, error);
-        return {};
+        return undefined;
       }).finally(() => {
         // Remove from pending
         delete window.placeholders._pending[resourceCacheKey];
@@ -482,7 +490,8 @@ export async function fetchPlaceholders(path) {
     // path
     if (path) {
       const pathUrl = rootPath.replace(/\/$/, `/${path}`);
-      promises.push(getOrCreateFetch(pathUrl, path));
+      const query = sheet ? 'limit=9999' : 'sheet=data';
+      promises.push(getOrCreateFetch(pathUrl, sheet ? `${path}?${query}` : path, query));
     }
 
     // fallback - only if it exists from overrides
@@ -493,8 +502,26 @@ export async function fetchPlaceholders(path) {
     Promise.all(promises)
       // process json from sources and combine them
       .then((jsons) => {
+        if (sheet && jsons[0] !== undefined) {
+          const selectedSheet = jsons[0]?.[sheet];
+          if (!Array.isArray(selectedSheet?.data)) {
+            console.warn(`Missing or invalid placeholder sheet: ${sheet} in ${path}`);
+            jsons[0] = undefined;
+          } else if (selectedSheet.total > selectedSheet.data.length) {
+            console.warn(`Incomplete placeholder sheet: ${sheet} in ${path}`);
+            jsons[0] = undefined;
+          } else {
+            jsons[0] = selectedSheet;
+          }
+        }
+
+        if (jsons[1] !== undefined && !Array.isArray(jsons[1]?.data)) {
+          console.warn(`Placeholder override must use the single-sheet Key/Value format: ${fallback}`);
+          jsons[1] = undefined;
+        }
+
         // Early return if no data
-        const hasData = jsons.some((json) => json.data?.length > 0);
+        const hasData = jsons.some((json) => json?.data?.length > 0);
         if (!hasData) {
           console.warn(`No placeholder data found for path: ${path}${fallback ? ` and fallback: ${fallback}` : ''}`);
           resolve({});
@@ -506,7 +533,7 @@ export async function fetchPlaceholders(path) {
 
         // Process all JSONs in one pass
         jsons.forEach((json) => {
-          if (json.data?.length) {
+          if (json?.data?.length) {
             json.data.forEach(({ Key, Value }) => {
               if (Key && Value !== undefined) {
                 data[Key] = Value;
@@ -697,7 +724,7 @@ export function getProductLink(urlKey, sku) {
  * @returns {string|null} The SKU from metadata, url, or block config
  */
 export function getProductSku() {
-  if (IS_DA || IS_EW) {
+  if (IS_AUTHORING) {
     return getMetadata('sku') || getDefaultSkuFromBlock();
   }
   return getMetadata('sku') || getSkuFromUrl();
