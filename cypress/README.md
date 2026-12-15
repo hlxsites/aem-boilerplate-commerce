@@ -50,6 +50,13 @@ npm run cypress:b2b:saas:open
 
 By default, the Cypress E2E and Percy visual-test jobs, their result-aggregation gates, and the test shard-coverage check run only in `hlxsites/aem-boilerplate-commerce`. These jobs are skipped in clones, forks, and repositories generated from the template. Local test commands remain available in derived repositories.
 
+Superseded B2C and B2B E2E runs are cancelled per workflow and PR number or Git ref.
+Pushes to `integration`, `b2b-integration`, `main`, and `b2b` use unique concurrency
+groups, preserving both running and pending runs. Percy keeps its existing
+post-merge trigger for `integration`; those runs are preserved as well.
+Aggregation gates retain their stable check names and fail when their shards
+do not succeed, but are skipped when the workflow is cancelled.
+
 ## SaaS vs PaaS Configs
 
 All commands use a base config, defined in `cypress.base.config.js` and extend in the corresponding config,  `cypress.paas.config.js`, `cypress.saas.config.js`, `cypress.b2b.saas.config`, `cypress.b2b.paas.config` This allows us to use variables for things which differ in the environments, such as gift card codes, product option uids, etc.

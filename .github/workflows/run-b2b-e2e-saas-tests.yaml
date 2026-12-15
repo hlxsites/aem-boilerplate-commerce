@@ -2,6 +2,17 @@ name: Cypress E2E B2B SaaS Tests
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
+
+concurrency:
+  # Unique protected-branch groups also prevent pending runs from being replaced.
+  group: >-
+    ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{
+      contains(fromJSON('["refs/heads/integration", "refs/heads/b2b-integration", "refs/heads/main", "refs/heads/b2b"]'), github.ref)
+      && github.run_id || 'latest'
+    }}
+  cancel-in-progress: >-
+    ${{ !contains(fromJSON('["refs/heads/integration", "refs/heads/b2b-integration", "refs/heads/main", "refs/heads/b2b"]'), github.ref) }}
+
 jobs:
   cypress-b2b-saas-groups:
     # If you want this job to run on your fork, remove the below "if" line.
@@ -29,7 +40,7 @@ jobs:
   # their names embed the spec list, so every shard change needs a manual
   # branch-protection edit. Require this job instead.
   cypress-b2b-saas-run:
-    if: always() && github.repository == 'hlxsites/aem-boilerplate-commerce' && github.event.pull_request.head.repo.full_name == 'hlxsites/aem-boilerplate-commerce'
+    if: ${{ !cancelled() && github.repository == 'hlxsites/aem-boilerplate-commerce' && github.event.pull_request.head.repo.full_name == 'hlxsites/aem-boilerplate-commerce' }}
     needs: cypress-b2b-saas-groups
     runs-on: ubuntu-latest
     steps:
