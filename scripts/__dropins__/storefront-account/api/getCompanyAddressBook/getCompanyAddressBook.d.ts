@@ -14,5 +14,6 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-import { CompanyAddressBookModel } from '../../data/models/company-address-book';
-export declare const getCompanyAddressBook: () => Promise<CompanyAddressBookModel>;
+import { CompanyAddressBookModel } from '../../data/models';
+import { GetCompanyAddressBookOptions } from '../../types';
+export declare const getCompanyAddressBook: (options?: GetCompanyAddressBookOptions) => Promise<CompanyAddressBookModel>;

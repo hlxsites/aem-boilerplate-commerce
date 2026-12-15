@@ -227,7 +227,7 @@ export default async function decorate(block) {
 
     (async () => {
       try {
-        const companyAddressBook = await getCompanyAddressBook();
+        const companyAddressBook = await getCompanyAddressBook({ fetchAll: true });
         const addressBookEnabled = Boolean(companyAddressBook?.addressBookEnabled);
         const items = companyAddressBook?.addresses?.items ?? [];
         const hasShippingAddress = items.some((item) => item.addressType === 'SHIPPING');

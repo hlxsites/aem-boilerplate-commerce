@@ -53,7 +53,7 @@ export const readSelectableAddresses = async (b2bEnabled) => {
       return customerAddresses;
     }
 
-    const items = (await getCompanyAddressBook())?.addresses?.items;
+    const items = (await getCompanyAddressBook({ fetchAll: true }))?.addresses?.items;
 
     // The address book returns billing entries too, and the container drops them
     // for a shipping selection. Matching that here keeps this list to what is

@@ -1,6 +1,6 @@
 # @dropins/storefront-account
 
-## 4.3.0-alpha-20261125095209-86e5178
+## 4.3.0-preview-20261214184936-035b4ba
 
 ### Minor Changes
 
@@ -41,6 +41,13 @@
 
   Expose customer review fields through the shared GraphQL fragment barrel for
   customization, and keep review model exports in the model barrel.
+
+### Patch Changes
+
+- d0c963a: Add pagination and `fetchAll` support to `getCompanyAddressBook` and
+  paginate B2B company addresses in the `Addresses` container so companies with
+  more than 20 addresses can view and select all addresses across Account,
+  Checkout, and Negotiable Quotes.
 
 ## 4.2.1
 
