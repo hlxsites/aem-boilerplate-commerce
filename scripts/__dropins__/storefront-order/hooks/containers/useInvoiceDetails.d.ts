@@ -1,8 +1,7 @@
 /********************************************************************
  * ADOBE CONFIDENTIAL
- * __________________
  *
- *  Copyright 2025 Adobe
+ *  Copyright 2026 Adobe
  *  All Rights Reserved.
  *
  * NOTICE:  All information contained herein is, and remains
@@ -14,7 +13,12 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-import { Wishlist } from '../../models/wishlist';
-export declare const wishlist: Wishlist;
-export declare const wishlistWithConfigurableProduct: Wishlist;
-export declare const wishlistWithConfiguredProduct: Wishlist;
+import { OrderDataModel, OrderInvoiceModel } from '../../data/models/index.js';
+import { UseInvoiceDetailsProps } from '../../types/index.js';
+export declare const useInvoiceDetails: ({ orderData, invoiceRef, }: UseInvoiceDetailsProps) => {
+    order: OrderDataModel | null | undefined;
+    invoice: OrderInvoiceModel | undefined;
+    loading: boolean;
+    notFound: boolean;
+    error: Error | null;
+};

@@ -1,6 +1,5 @@
 /********************************************************************
  * ADOBE CONFIDENTIAL
- * __________________
  *
  *  Copyright 2026 Adobe
  *  All Rights Reserved.
@@ -14,8 +13,4 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-import type { StoredPaymentMethodDisplay } from '../../models/stored-payment-method';
-/** Sample payment methods for Storybook (mirrors cart `sampleDataCart` + `events.emit`). */
-export declare const sampleDataCustomerPaymentMethods: StoredPaymentMethodDisplay[];
-/** Subset matching `filterPaymentMethodCodes: ['paypal']` stories. */
-export declare const sampleDataCustomerPaymentMethodsPaypalOnly: StoredPaymentMethodDisplay[];
+export * from './InvoiceDetailsContent';
