@@ -1863,7 +1863,10 @@ describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tag
     cy.contains('View Cart').click();
     cy.url().should('include', '/cart');
 
-    cy.contains('Request a Quote', { timeout: 30000 }).should('be.visible').click();
+    cy.get('.cart__request-quote-button', { timeout: 30000 })
+      .should('be.visible')
+      .and('not.be.disabled')
+      .click();
     cy.wait(2000);
 
     cy.get('body').then(($body) => {
@@ -1949,7 +1952,7 @@ describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tag
       .contains('label', pageTwoLastName, { timeout: 20000 })
       .invoke('attr', 'for')
       .then((inputId) => {
-        cy.get(`#${inputId}`).should('be.checked');
+        cy.get(`input[id="${inputId}"]`).should('be.checked');
       });
 
     cy.then(() => {
