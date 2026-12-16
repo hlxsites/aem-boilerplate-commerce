@@ -24,6 +24,10 @@ const overlay = document.createElement('div');
 overlay.classList.add('overlay');
 document.querySelector('header').insertAdjacentElement('afterbegin', overlay);
 
+/**
+ * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
+ * @param {KeyboardEvent} e keydown event
+ */
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
     const nav = document.getElementById('nav');
@@ -31,10 +35,12 @@ function closeOnEscape(e) {
     if (!navSections) return;
     const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
     if (navSectionExpanded && isDesktop.matches) {
+      // eslint-disable-next-line no-use-before-define
       toggleAllNavSections(navSections);
       overlay.classList.remove('show');
       navSectionExpanded.focus();
     } else if (!isDesktop.matches) {
+      // eslint-disable-next-line no-use-before-define
       toggleMenu(nav, navSections);
       overlay.classList.remove('show');
       nav.querySelector('button').focus();
@@ -44,6 +50,10 @@ function closeOnEscape(e) {
   }
 }
 
+/**
+ * Closes the open nav dropdown (desktop) when focus leaves the nav
+ * @param {FocusEvent} e focusout event
+ */
 function closeOnFocusLost(e) {
   const nav = e.currentTarget;
   if (!nav.contains(e.relatedTarget)) {
@@ -51,40 +61,28 @@ function closeOnFocusLost(e) {
     if (!navSections) return;
     const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
     if (navSectionExpanded && isDesktop.matches) {
+      // eslint-disable-next-line no-use-before-define
       toggleAllNavSections(navSections, false);
       overlay.classList.remove('show');
     } else if (!isDesktop.matches) {
+      // Commerce: keep the mobile drawer open (its overlay and wrapper state are
+      // managed by the hamburger), only collapse any open submenu.
+      // eslint-disable-next-line no-use-before-define
       toggleMenu(nav, navSections, true);
     }
   }
 }
 
-function openOnKeydown(e) {
-  const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
-  if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
-    const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
-    toggleAllNavSections(focused.closest('.nav-sections'));
-    focused.setAttribute('aria-expanded', dropExpanded ? 'false' : 'true');
-  }
-}
-
-function focusNavSection() {
-  document.activeElement.addEventListener('keydown', openOnKeydown);
-}
-
 /**
  * Toggles all nav sections
  * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
+ * @param {Boolean|string} expanded Whether the element should be expanded or collapsed
  */
 function toggleAllNavSections(sections, expanded = false) {
   if (!sections) return;
-  sections
-    .querySelectorAll('.nav-sections .default-content-wrapper > ul > li')
-    .forEach((section) => {
-      section.setAttribute('aria-expanded', expanded);
-    });
+  sections.querySelectorAll('.nav-drop > button').forEach((button) => {
+    button.setAttribute('aria-expanded', expanded);
+  });
 }
 
 /**
@@ -96,31 +94,16 @@ function toggleAllNavSections(sections, expanded = false) {
 function toggleMenu(nav, navSections, forceExpanded = null) {
   const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
   const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = expanded || isDesktop.matches ? '' : 'hidden';
-  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
+  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
+  // the desktop nav is always expanded, so aria-expanded only applies to the mobile menu
+  if (isDesktop.matches) nav.removeAttribute('aria-expanded');
+  else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  // Commerce: mobile submenus are drill-down panels, so they always start collapsed
+  toggleAllNavSections(navSections, 'false');
   button.setAttribute(
     'aria-label',
     expanded ? (labels.Global?.OpenNavigation ?? 'Open navigation') : (labels.Global?.CloseNavigation ?? 'Close navigation'),
   );
-  // enable nav dropdown keyboard accessibility
-  if (navSections) {
-    const navDrops = navSections.querySelectorAll('.nav-drop');
-    if (isDesktop.matches) {
-      navDrops.forEach((drop) => {
-        if (!drop.hasAttribute('tabindex')) {
-          drop.setAttribute('tabindex', 0);
-          drop.addEventListener('focus', focusNavSection);
-        }
-      });
-    } else {
-      navDrops.forEach((drop) => {
-        drop.classList.remove('active');
-        drop.removeAttribute('tabindex');
-        drop.removeEventListener('focus', focusNavSection);
-      });
-    }
-  }
 
   // enable menu collapse on escape keypress
   if (!expanded || isDesktop.matches) {
@@ -134,36 +117,29 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   }
 }
 
-const subMenuHeader = document.createElement('div');
-subMenuHeader.classList.add('submenu-header');
-subMenuHeader.innerHTML = `<h5 class="back-link">${labels.Global?.AllCategories ?? 'All Categories'}</h5><hr />`;
-
 /**
- * Sets up the submenu
- * @param {navSection} navSection The nav section element
+ * Commerce: wraps the dropdown list in a panel with a mobile "back" header and a title,
+ * placed right after the dropdown button so `button[aria-expanded] + .submenu-wrapper`
+ * drives its visibility.
+ * @param {Element} button The dropdown button
+ * @param {Element} subList The dropdown list
+ * @returns {Element} The submenu wrapper
  */
-function setupSubmenu(navSection) {
-  if (navSection.querySelector('ul')) {
-    let label;
-    if (navSection.childNodes.length) {
-      [label] = navSection.childNodes;
-    }
+function setupSubmenu(button, subList) {
+  const wrapper = document.createElement('div');
+  wrapper.classList.add('submenu-wrapper');
+  wrapper.innerHTML = `<div class="submenu-header">
+      <button type="button" class="back-link">${labels.Global?.AllCategories ?? 'All Categories'}</button><hr />
+    </div>`;
 
-    const submenu = navSection.querySelector('ul');
-    const wrapper = document.createElement('div');
-    const header = subMenuHeader.cloneNode(true);
-    const title = document.createElement('h6');
-    title.classList.add('submenu-title');
-    title.textContent = label.textContent;
+  // The title has always rendered empty in Commerce (it read a whitespace node);
+  // it is kept empty to preserve the current mobile submenu layout.
+  const title = document.createElement('h6');
+  title.classList.add('submenu-title');
 
-    wrapper.classList.add('submenu-wrapper');
-    wrapper.appendChild(header);
-    wrapper.appendChild(title);
-    wrapper.appendChild(submenu.cloneNode(true));
-
-    navSection.appendChild(wrapper);
-    navSection.removeChild(submenu);
-  }
+  wrapper.append(title, subList);
+  button.after(wrapper);
+  return wrapper;
 }
 
 /**
@@ -203,34 +179,61 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
-    navSections
-      .querySelectorAll(':scope .default-content-wrapper > ul > li')
-      .forEach((navSection) => {
-        if (navSection.querySelector('ul')) {
-          navSection.classList.add('nav-drop');
-          navSection.setAttribute('role', 'button');
-          navSection.setAttribute('aria-haspopup', 'true');
-          navSection.setAttribute('aria-expanded', 'false');
+    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
+      navSection.addEventListener('mouseenter', () => {
+        if (!isDesktop.matches) return;
+        toggleAllNavSections(navSections);
+        const button = navSection.querySelector(':scope > button');
+        if (!button) {
+          overlay.classList.remove('show');
+          return;
         }
-        setupSubmenu(navSection);
-        navSection.addEventListener('click', (event) => {
-          if (event.target.tagName === 'A') return;
-          if (!isDesktop.matches) {
-            navSection.classList.toggle('active');
-          }
-        });
-        navSection.addEventListener('mouseenter', () => {
-          toggleAllNavSections(navSections);
-          if (isDesktop.matches) {
-            if (!navSection.classList.contains('nav-drop')) {
-              overlay.classList.remove('show');
-              return;
-            }
-            navSection.setAttribute('aria-expanded', 'true');
-            overlay.classList.add('show');
-          }
-        });
+        button.setAttribute('aria-expanded', 'true');
+        overlay.classList.add('show');
       });
+
+      const subList = navSection.querySelector(':scope > ul');
+      if (!subList) return;
+      navSection.classList.add('nav-drop');
+      // wrap the dropdown label in a button so it is announced as expandable
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-expanded', false);
+      [...navSection.childNodes].forEach((node) => {
+        if (node !== subList) button.append(node);
+      });
+      navSection.prepend(button);
+      const submenu = setupSubmenu(button, subList);
+      const backLink = submenu.querySelector('.back-link');
+
+      button.addEventListener('click', (e) => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        if (isDesktop.matches) {
+          // Commerce: a pointer click on a hover-opened dropdown keeps it open;
+          // keyboard activation (Enter/Space, detail === 0) toggles it.
+          const open = e.detail > 0 || !expanded;
+          button.focus();
+          toggleAllNavSections(navSections);
+          button.setAttribute('aria-expanded', open);
+          overlay.classList.toggle('show', open);
+          return;
+        }
+        if (expanded) return;
+        toggleAllNavSections(navSections);
+        button.setAttribute('aria-expanded', 'true');
+        backLink.focus();
+      });
+
+      // Commerce (mobile): leaving the drill-down via the back link, or by tapping a
+      // non-interactive area of the open panel, collapses it.
+      submenu.addEventListener('click', (e) => {
+        if (isDesktop.matches) return;
+        const isBackLink = backLink.contains(e.target);
+        if (!isBackLink && e.target.closest('a, button')) return;
+        button.setAttribute('aria-expanded', 'false');
+        if (isBackLink) button.focus();
+      });
+    });
   }
 
   const navTools = nav.querySelector('.nav-tools');
