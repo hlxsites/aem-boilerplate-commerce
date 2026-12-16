@@ -1916,13 +1916,16 @@ describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tag
     cy.waitForLoadingSkeletonToDisappear();
 
     cy.logToTerminal('📮 Navigating to page 2 in the quote shipping selector and saving QuoteShip21');
-    cy.get('.negotiable-quote__shipping-information-addresses', { timeout: 30000 })
+    cy.get('.negotiable-quote__shipping-information-addresses:visible', { timeout: 30000 })
+      .first()
       .should('be.visible');
-    cy.get('.negotiable-quote__shipping-information-addresses .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
+    cy.get('.negotiable-quote__shipping-information-addresses:visible .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
+      .first()
       .should('be.visible')
       .click();
 
-    cy.get('.negotiable-quote__shipping-information-addresses')
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
       .contains(pageTwoLastName, { timeout: 20000 })
       .should('be.visible');
 
@@ -1933,7 +1936,8 @@ describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tag
       }
     });
 
-    cy.get('.negotiable-quote__shipping-information-addresses')
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
       .contains('label', pageTwoLastName)
       .click();
     cy.wait('@savePageTwoQuoteShipping', { timeout: 30000 });
@@ -1952,24 +1956,28 @@ describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tag
 
     cy.reload();
     cy.waitForLoadingSkeletonToDisappear();
-    cy.get('.negotiable-quote__shipping-information-addresses', { timeout: 30000 })
+    cy.get('.negotiable-quote__shipping-information-addresses:visible', { timeout: 30000 })
+      .first()
       .should('be.visible');
     cy.wait(2000);
 
-    // On reload, Addresses opens on page 1 with the saved page-2 address still
-    // selected: no page-1 radio should be checked, and navigating to page 2
-    // must show QuoteShip21 checked without overwriting the quote.
-    cy.get('.negotiable-quote__shipping-information-addresses input[type="radio"]:checked')
-      .should('not.exist');
+    // Quote summary retains the saved page-2 shipping address and Addresses
+    // automatically lands on page 2 with QuoteShip21 checked.
+    cy.get('main')
+      .should('contain.text', pageTwoLastName)
+      .and('contain.text', pageTwoStreet);
 
-    cy.get('.negotiable-quote__shipping-information-addresses .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
-      .click();
-    cy.get('.negotiable-quote__shipping-information-addresses')
+    cy.get('.negotiable-quote__shipping-information-addresses:visible .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
+      .first()
+      .should('have.attr', 'aria-current', 'page');
+
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
       .contains('label', pageTwoLastName, { timeout: 20000 })
       .should('contain.text', pageTwoStreet)
       .invoke('attr', 'for')
       .then((inputId) => {
-        cy.get(`input[id="${inputId}"]`).should('be.checked');
+        cy.get(`input[id="${inputId}"]`).first().should('be.checked');
       });
 
     cy.then(() => {
