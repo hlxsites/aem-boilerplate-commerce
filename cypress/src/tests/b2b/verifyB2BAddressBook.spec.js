@@ -455,23 +455,16 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
     cy.get('.edit-role-and-permission__tree-container').should('be.visible');
 
     cy.logToTerminal('☑️ Checking "Company Addresses" node');
-    // Click the native input with force:true; clicking its parent label does not
-    // toggle it. Idempotent — a prior run may have left this checked.
-    cy.contains('.edit-role-and-permission__tree-label', 'Company Addresses')
+    const companyAddressesCheckbox = () => cy.contains('.edit-role-and-permission__tree-label', 'Company Addresses')
       .closest('.edit-role-and-permission__tree-node')
-      .find('input[type="checkbox"]')
-      .then(($cb) => {
-        if (!$cb.prop('checked')) {
-          cy.wrap($cb).click({ force: true });
-        } else {
-          cy.logToTerminal('✅ Company Addresses already checked from a prior run');
-        }
-      });
-    cy.wait(1000);
-    cy.contains('.edit-role-and-permission__tree-label', 'Company Addresses')
-      .closest('.edit-role-and-permission__tree-node')
-      .find('input[type="checkbox"]')
-      .should('be.checked');
+      .find('input[type="checkbox"]');
+
+    // A checked parent can have unchecked children. Exercise a fresh off/on
+    // transition, re-querying after each change because the tree re-renders.
+    companyAddressesCheckbox().uncheck({ force: true });
+    companyAddressesCheckbox().should('not.be.checked');
+    companyAddressesCheckbox().check({ force: true });
+    companyAddressesCheckbox().should('be.checked');
 
     cy.logToTerminal('🔍 Verifying the 4 child permissions auto-checked');
     // Scoped to the "Company Addresses" <li>: Add/Edit/Delete are generic labels
