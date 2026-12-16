@@ -40,7 +40,7 @@
     "@adobe/magento-storefront-event-collector": "1.18.0",
     "@adobe/magento-storefront-events-sdk": "1.18.0",
     "@dropins/storefront-account": "4.3.0-alpha-20261125095209-86e5178",
-    "@dropins/storefront-auth": "4.2.0-alpha-20261125095210-54cf4f4",
+    "@dropins/storefront-auth": "4.2.0-alpha-20261126102441-eb2614f",
     "@dropins/storefront-cart": "3.5.0-alpha-20261125095214-22d4d44",
     "@dropins/storefront-checkout": "3.6.0-alpha-20261125095226-29ff83c",
     "@dropins/storefront-order": "5.0.0-alpha-20261125095223-ce2a481",
