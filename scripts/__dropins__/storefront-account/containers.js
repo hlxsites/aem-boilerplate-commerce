@@ -1,34 +1,34 @@
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-import { Slot as Te, classes as U, debounce as vt } from "@dropins/tools/lib.js";
-import { useText as J, Text as Ma } from "@dropins/tools/i18n.js";
-import * as R from "@dropins/tools/preact-bundle.js";
-import { memo as Na, useMemo as _e, jsx as n, Fragment as me, forwardRef as wt, useImperativeHandle as bt, jsxs as S, useRef as Re, useState as _, useCallback as M, useEffect as W, useId as ua } from "@dropins/tools/preact-bundle.js";
-import { Checkbox as Ea, Pagination as ea, Card as xe, Header as Ze, LiveRegion as et, Field as He, TextArea as yt, InputDate as _t, Picker as Va, Input as at, Skeleton as We, SkeletonRow as le, Icon as aa, Button as fe, Tag as Ye, Modal as tt, ProgressSpinner as rt, IllustratedMessage as Qe, InLineAlert as ze, InputPassword as ia, Table as At, ToggleButton as Ct, Image as Fa, Price as Bt, ContentGrid as Lt, StarRating as ya } from "@dropins/tools/components.js";
-import { events as _a } from "@dropins/tools/event-bus.js";
-import { c as nt, b as xt, getCompanyAddressBook as St, getAttributesForm as oa, getCustomerAddress as Pt, deleteCompanyAddress as kt, removeCustomerAddress as It, a as it, getCustomerCompanyContext as Nt, g as ha, getCustomerRolePermissions as Et, updateCustomerAddress as Aa, getCountries as Vt, setDefaultCompanyAddress as fa, updateCompanyAddress as Dt, createCompanyAddress as Tt, createCustomerAddress as Mt, getStoreConfig as st, updateCustomerPassword as Ft, getOrderHistoryList as Ot, O as $t, getCustomerPaymentTokens as Rt, deletePaymentToken as Ht, d as Zt, getCustomerReviews as zt, getCustomer as ot, updateCustomer as Ca, updateCustomerEmail as Ut, t as qt, getAdminAssistanceActions as jt } from "./api.js";
-import { Fragment as Oa } from "@dropins/tools/preact.js";
+import { Slot as Ie, classes as q, debounce as yt } from "@dropins/tools/lib.js";
+import { useText as K, Text as Oa } from "@dropins/tools/i18n.js";
+import * as H from "@dropins/tools/preact-bundle.js";
+import { memo as Va, useMemo as ye, jsx as n, Fragment as ue, forwardRef as _t, useImperativeHandle as At, jsxs as S, useRef as Ve, useState as y, useCallback as D, useEffect as J, useId as ma } from "@dropins/tools/preact-bundle.js";
+import { Checkbox as Ta, Pagination as ra, Card as xe, Header as Ue, LiveRegion as tt, InLineAlert as Oe, Field as ze, TextArea as Ct, InputDate as Bt, Picker as Da, Input as rt, Skeleton as Ke, SkeletonRow as oe, Icon as na, Button as fe, Tag as Qe, Modal as nt, ProgressSpinner as it, IllustratedMessage as ta, InputPassword as oa, Table as Lt, ToggleButton as xt, Image as $a, Price as St, ContentGrid as Pt, StarRating as Aa } from "@dropins/tools/components.js";
+import { events as Ca } from "@dropins/tools/event-bus.js";
+import { c as st, b as kt, getCompanyAddressBook as Nt, getAttributesForm as la, i as Et, getCustomerAddress as It, deleteCompanyAddress as Vt, removeCustomerAddress as Tt, a as ot, getCustomerCompanyContext as Dt, g as va, getCustomerRolePermissions as Mt, updateCustomerAddress as Ba, getCountries as Ft, setDefaultCompanyAddress as wa, updateCompanyAddress as Ot, createCompanyAddress as $t, createCustomerAddress as Rt, getStoreConfig as dt, updateCustomerPassword as Ht, getOrderHistoryList as Zt, O as zt, getCustomerPaymentTokens as Ut, deletePaymentToken as qt, d as jt, getCustomerReviews as Gt, getCustomer as lt, updateCustomer as La, updateCustomerEmail as Wt, t as Jt, getAdminAssistanceActions as Yt } from "./api.js";
+import { Fragment as Ra } from "@dropins/tools/preact.js";
 import "@dropins/tools/fetch-graphql.js";
 import "./fragments.js";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const Gt = (e) => e.reduce((t, a) => ({ ...t, [a.name]: a.value }), {}), Wt = (e) => /^\d+$/.test(e), Jt = (e) => /^[a-zA-Z0-9\s]+$/.test(e), Yt = (e) => /^[a-zA-Z0-9]+$/.test(e), Kt = (e) => /^[a-zA-Z]+$/.test(e), Xt = (e) => /^[a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]+(\.[a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]+)*@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(e), Qt = (e) => /^\d{4}-\d{2}-\d{2}$/.test(e) && !isNaN(Date.parse(e)), er = (e, t, a) => {
+const Kt = (e) => e.reduce((t, a) => ({ ...t, [a.name]: a.value }), {}), Xt = (e) => /^\d+$/.test(e), Qt = (e) => /^[a-zA-Z0-9\s]+$/.test(e), er = (e) => /^[a-zA-Z0-9]+$/.test(e), ar = (e) => /^[a-zA-Z]+$/.test(e), tr = (e) => /^[a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]+(\.[a-z0-9,!\#\$%&'\*\+\/=\?\^_`\{\|\}~-]+)*@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(e), rr = (e) => /^\d{4}-\d{2}-\d{2}$/.test(e) && !isNaN(Date.parse(e)), nr = (e, t, a) => {
   const r = new Date(e).getTime() / 1e3;
   return !(isNaN(r) || r < 0 || t !== void 0 && r < t || a !== void 0 && r > a);
-}, $a = (e) => !e || isNaN(Number(e)) ? "" : new Date(parseInt(e, 10) * 1e3).toISOString().split("T")[0], ar = (e) => /^(https?|ftp):\/\/(([A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))(\.[A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))*)(:(\d+))?(\/[A-Z0-9~](([A-Z0-9_~-]|\.)*[A-Z0-9~]|))*\/?(.*)?$/i.test(e), tr = (e, t, a) => {
+}, Ha = (e) => !e || isNaN(Number(e)) ? "" : new Date(parseInt(e, 10) * 1e3).toISOString().split("T")[0], ir = (e) => /^(https?|ftp):\/\/(([A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))(\.[A-Z0-9]([A-Z0-9_-]*[A-Z0-9]|))*)(:(\d+))?(\/[A-Z0-9~](([A-Z0-9_~-]|\.)*[A-Z0-9~]|))*\/?(.*)?$/i.test(e), sr = (e, t, a) => {
   const r = e.length;
   return r >= t && r <= a;
-}, va = (e, t, a, r) => {
+}, ba = (e, t, a, r) => {
   var i, s;
-  const { requiredFieldError: l, lengthTextError: o, numericError: u, alphaNumWithSpacesError: m, alphaNumericError: c, alphaError: p, emailError: B, dateError: y, urlError: g, dateLengthError: w } = a, v = t == null ? void 0 : t.customUpperCode, f = { [v]: "" };
+  const { requiredFieldError: l, lengthTextError: o, numericError: u, alphaNumWithSpacesError: m, alphaNumericError: c, alphaError: p, emailError: B, dateError: _, urlError: g, dateLengthError: w } = a, v = t == null ? void 0 : t.customUpperCode, f = { [v]: "" };
   if (r[v] && delete r[v], t != null && t.required && (!e || e === "false")) return { [v]: l };
   if (!(t != null && t.required) && !e || !((i = t == null ? void 0 : t.validateRules) != null && i.length)) return f;
-  const A = Gt(t == null ? void 0 : t.validateRules), C = A.MIN_TEXT_LENGTH ?? 1, b = A.MAX_TEXT_LENGTH ?? 255, V = A.DATE_RANGE_MIN, d = A.DATE_RANGE_MAX;
-  if (!tr(e, +C, +b) && !(V || d)) return { [v]: o.replace("{min}", C).replace("{max}", b) };
-  if (!er(e, +V, +d) && (V || d)) return { [v]: w.replace("{min}", $a(V)).replace("{max}", $a(d)) };
-  const L = { numeric: { validate: Wt, error: u }, "alphanum-with-spaces": { validate: Jt, error: m }, alphanumeric: { validate: Yt, error: c }, alpha: { validate: Kt, error: p }, email: { validate: Xt, error: B }, date: { validate: Qt, error: y }, url: { validate: ar, error: g } }[A.INPUT_VALIDATION];
+  const A = Kt(t == null ? void 0 : t.validateRules), C = A.MIN_TEXT_LENGTH ?? 1, b = A.MAX_TEXT_LENGTH ?? 255, I = A.DATE_RANGE_MIN, d = A.DATE_RANGE_MAX;
+  if (!sr(e, +C, +b) && !(I || d)) return { [v]: o.replace("{min}", C).replace("{max}", b) };
+  if (!nr(e, +I, +d) && (I || d)) return { [v]: w.replace("{min}", Ha(I)).replace("{max}", Ha(d)) };
+  const L = { numeric: { validate: Xt, error: u }, "alphanum-with-spaces": { validate: Qt, error: m }, alphanumeric: { validate: er, error: c }, alpha: { validate: ar, error: p }, email: { validate: tr, error: B }, date: { validate: rr, error: _ }, url: { validate: ir, error: g } }[A.INPUT_VALIDATION];
   return L && !L.validate(e) && !((s = r[v]) != null && s.length) ? { [v]: L.error } : f;
-}, dt = (e) => {
+}, ct = (e) => {
   switch (e) {
     case "on":
     case "true":
@@ -43,7 +43,7 @@ const Gt = (e) => e.reduce((t, a) => ({ ...t, [a.name]: a.value }), {}), Wt = (e
     default:
       return !1;
   }
-}, rr = ["true", "false", "yes", "on", "off"], nr = { firstName: "", lastName: "", nickname: "", city: "", company: "", countryCode: "", addressType: "", addressTypeShipping: "", addressTypeBilling: "", isDefault: "", region: "", regionCode: "", regionId: "", id: "", telephone: "", vatId: "", postcode: "", defaultShipping: "", defaultBilling: "", street: "", saveAddressBook: "", prefix: "", middleName: "", fax: "", suffix: "", uid: "" }, ir = (e) => {
+}, or = ["true", "false", "yes", "on", "off"], dr = { firstName: "", lastName: "", nickname: "", city: "", company: "", countryCode: "", addressType: "", addressTypeShipping: "", addressTypeBilling: "", isDefault: "", region: "", regionCode: "", regionId: "", id: "", telephone: "", vatId: "", postcode: "", defaultShipping: "", defaultBilling: "", street: "", saveAddressBook: "", prefix: "", middleName: "", fax: "", suffix: "", uid: "" }, lr = (e) => {
   const t = {}, a = {};
   for (const r in e) if (Object.prototype.hasOwnProperty.call(e, r)) {
     const i = e[r], s = r.match(/^(.*)Multiline_(\d+)$/);
@@ -57,180 +57,180 @@ const Gt = (e) => e.reduce((t, a) => ({ ...t, [a.name]: a.value }), {}), Wt = (e
     i.sort((s, l) => s.index - l.index), t[r] = i.map((s) => s.value);
   }
   return t;
-}, sr = (e) => {
+}, cr = (e) => {
   const t = {}, a = [];
   for (const r in e) {
-    const i = rr.includes(e[r]) ? dt(e[r]) : e[r];
-    Object.prototype.hasOwnProperty.call(e, r) && (Object.prototype.hasOwnProperty.call(nr, r) ? t[r] = i : a.push({ code: it(r), value: i }));
+    const i = or.includes(e[r]) ? ct(e[r]) : e[r];
+    Object.prototype.hasOwnProperty.call(e, r) && (Object.prototype.hasOwnProperty.call(dr, r) ? t[r] = i : a.push({ code: ot(r), value: i }));
   }
   return { ...t, customAttributes: a };
-}, da = (e, t = !1) => {
-  const a = nt(e, "camelCase", { firstname: "firstName", lastname: "lastName", middlename: "middleName" }), r = sr(ir(a));
+}, ca = (e, t = !1) => {
+  const a = st(e, "camelCase", { firstname: "firstName", lastname: "lastName", middlename: "middleName" }), r = cr(lr(a));
   if (!t) return r;
   const [i, s] = r.region ? r.region.split(",") : [];
   return { ...r, region: { regionCode: i, ...s && { regionId: +s } } };
-}, sa = (e) => {
+}, da = (e) => {
   if (!e.current) return {};
   const t = e.current.elements;
   return Array.from(t).reduce((a, r) => (r.name && (a[r.name] = r.type === "checkbox" ? r.checked : r.value), a), {});
-}, Ra = (e, t) => Object.keys(e).length ? Object.keys(e).every((a) => a in t && t[a] !== "") : !1, pa = (e) => typeof e == "function", or = (e) => e.reduce((t, { customUpperCode: a, required: r, defaultValue: i }) => (r && a && (t.initialData[a] = i || "", t.errorList[a] = ""), t), { initialData: {}, errorList: {} }), Ha = (e) => Object.keys(e).length > 0, dr = ({ fieldsConfig: e, onSubmit: t, onChange: a, setInputChange: r, formName: i }) => {
-  const s = J({ requiredFieldError: "Account.FormText.requiredFieldError", lengthTextError: "Account.FormText.lengthTextError", numericError: "Account.FormText.numericError", alphaNumWithSpacesError: "Account.FormText.alphaNumWithSpacesError", alphaNumericError: "Account.FormText.alphaNumericError", alphaError: "Account.FormText.alphaError", emailError: "Account.FormText.emailError", dateError: "Account.FormText.dateError", dateLengthError: "Account.FormText.dateLengthError", urlError: "Account.FormText.urlError" }), l = Re(null), [o, u] = _({}), [m, c] = _({}), [p, B] = _({}), [y, g] = _(!0), [w, v] = _(!1), [f, A] = _(!1), [C, b] = _(!0), [V, d] = _(!1), L = M((I = !1) => {
+}, Za = (e, t) => Object.keys(e).length ? Object.keys(e).every((a) => a in t && t[a] !== "") : !1, ga = (e) => typeof e == "function", ur = (e) => e.reduce((t, { customUpperCode: a, required: r, defaultValue: i }) => (r && a && (t.initialData[a] = i || "", t.errorList[a] = ""), t), { initialData: {}, errorList: {} }), za = (e) => Object.keys(e).length > 0, pr = ({ fieldsConfig: e, onSubmit: t, onChange: a, setInputChange: r, formName: i }) => {
+  const s = K({ requiredFieldError: "Account.FormText.requiredFieldError", lengthTextError: "Account.FormText.lengthTextError", numericError: "Account.FormText.numericError", alphaNumWithSpacesError: "Account.FormText.alphaNumWithSpacesError", alphaNumericError: "Account.FormText.alphaNumericError", alphaError: "Account.FormText.alphaError", emailError: "Account.FormText.emailError", dateError: "Account.FormText.dateError", dateLengthError: "Account.FormText.dateLengthError", urlError: "Account.FormText.urlError" }), l = Ve(null), [o, u] = y({}), [m, c] = y({}), [p, B] = y({}), [_, g] = y(!0), [w, v] = y(!1), [f, A] = y(!1), [C, b] = y(!0), [I, d] = y(!1), L = D((N = !1) => {
     let P = !0;
     const h = { ...m };
-    let N = null;
+    let E = null;
     for (const [$, F] of Object.entries(o)) {
-      const z = e == null ? void 0 : e.find((Y) => Y.customUpperCode.includes($)), oe = va(F.toString(), z, s, h);
-      oe[$] && (Object.assign(h, oe), P = !1), N || (N = Object.keys(h).find((Y) => h[Y]) || null);
+      const U = e == null ? void 0 : e.find((X) => X.customUpperCode.includes($)), se = ba(F.toString(), U, s, h);
+      se[$] && (Object.assign(h, se), P = !1), E || (E = Object.keys(h).find((X) => h[X]) || null);
     }
-    if (I || c(h), N && l.current && !I) {
-      const $ = l.current.elements.namedItem(N);
+    if (N || c(h), E && l.current && !N) {
+      const $ = l.current.elements.namedItem(E);
       $ == null || $.focus();
     }
     return P;
-  }, [m, e, o, s]), x = M((I, P, h, N, $) => {
-    const F = { ...sa(l), ...$ || {}, [P]: I, ...P.includes("countryCode") ? { region: "" } : {} }, z = { data: da(F, !0), isDataValid: Ra(h, F) };
-    d(z.isDataValid), L(!0), ["selectedShippingAddress", "selectedBillingAddress"].includes(i) && sessionStorage.setItem(`${i}_addressData`, JSON.stringify(z)), a == null || a(z, {}, N);
+  }, [m, e, o, s]), x = D((N, P, h, E, $) => {
+    const F = { ...da(l), ...$ || {}, [P]: N, ...P.includes("countryCode") ? { region: "" } : {} }, U = { data: ca(F, !0), isDataValid: Za(h, F) };
+    d(U.isDataValid), L(!0), ["selectedShippingAddress", "selectedBillingAddress"].includes(i) && sessionStorage.setItem(`${i}_addressData`, JSON.stringify(U)), a == null || a(U, {}, E);
   }, [L, i, a]);
-  W(() => {
+  J(() => {
     if (e != null && e.length) {
-      const { initialData: I, errorList: P } = or(e);
-      u((h) => ({ ...I, ...h })), c(P), B(P);
+      const { initialData: N, errorList: P } = ur(e);
+      u((h) => ({ ...N, ...h })), c(P), B(P);
     }
-  }, [JSON.stringify(e)]), W(() => {
+  }, [JSON.stringify(e)]), J(() => {
     if (f) return;
-    const I = sa(l), P = sessionStorage.getItem(`${i}_addressData`);
-    if (Ha(o) && Ha(p)) {
+    const N = da(l), P = sessionStorage.getItem(`${i}_addressData`);
+    if (za(o) && za(p)) {
       let h = {};
-      const N = Ra(p, o);
-      P ? h = JSON.parse(P).data : h = da(I, !0) ?? {}, a == null || a({ data: h, isDataValid: N }, {}, null), d(N), A(!0);
+      const E = Za(p, o);
+      P ? h = JSON.parse(P).data : h = ca(N, !0) ?? {}, a == null || a({ data: h, isDataValid: E }, {}, null), d(E), A(!0);
     }
-  }, [o, p]), W(() => {
-    var I;
+  }, [o, p]), J(() => {
+    var N;
     if (!C) return;
-    const P = sa(l), h = !!(P != null && P.countryCode), N = !!((I = P == null ? void 0 : P.region) != null && I.length);
-    P && h && !N && pa(a) && x(P == null ? void 0 : P.region, "region", p, null);
-  }, [C, y, e, l, a, x, p, w]);
-  const T = M((I, P) => {
-    const { name: h, value: N, type: $, checked: F } = I == null ? void 0 : I.target, z = $ === "checkbox" ? F : N, oe = $ === "checkbox" && h === "addressTypeShipping" && F ? { addressTypeBilling: !1 } : $ === "checkbox" && h === "addressTypeBilling" && F ? { addressTypeShipping: !1 } : {};
-    u((H) => {
-      const K = { ...H, ...oe, [h]: z };
-      return h === "countryCode" && (K.region = "", g(!0), v(!1)), K;
-    }), r == null || r({ ...oe, [h]: z }), A(!0);
-    const Y = e == null ? void 0 : e.find((H) => H.customUpperCode.includes(h)), D = P ? { ...P } : { ...m };
-    if (Y) {
-      const H = va(z.toString(), Y, s, D);
-      H && Object.assign(D, H), c(D);
+    const P = da(l), h = !!(P != null && P.countryCode), E = !!((N = P == null ? void 0 : P.region) != null && N.length);
+    P && h && !E && ga(a) && x(P == null ? void 0 : P.region, "region", p, null);
+  }, [C, _, e, l, a, x, p, w]);
+  const T = D((N, P) => {
+    const { name: h, value: E, type: $, checked: F } = N == null ? void 0 : N.target, U = $ === "checkbox" ? F : E, se = $ === "checkbox" && h === "addressTypeShipping" && F ? { addressTypeBilling: !1 } : $ === "checkbox" && h === "addressTypeBilling" && F ? { addressTypeShipping: !1 } : {};
+    u((Z) => {
+      const Q = { ...Z, ...se, [h]: U };
+      return h === "countryCode" && (Q.region = "", g(!0), v(!1)), Q;
+    }), r == null || r({ ...se, [h]: U }), A(!0);
+    const X = e == null ? void 0 : e.find((Z) => Z.customUpperCode.includes(h)), V = P ? { ...P } : { ...m };
+    if (X) {
+      const Z = ba(U.toString(), X, s, V);
+      Z && Object.assign(V, Z), c(V);
     }
-    x(z, h, p, I, oe);
-  }, [r, e, m, s, x, p, y]), O = M((I) => {
-    const { name: P } = I == null ? void 0 : I.target, h = e == null ? void 0 : e.find((N) => N.customUpperCode === P);
+    x(U, h, p, N, se);
+  }, [r, e, m, s, x, p, _]), O = D((N) => {
+    const { name: P } = N == null ? void 0 : N.target, h = e == null ? void 0 : e.find((E) => E.customUpperCode === P);
     P === "region" && h != null && h.options.length && b(!1), b(P === "countryCode");
-  }, []), k = M((I, P) => {
-    const { name: h, value: N, type: $, checked: F } = I == null ? void 0 : I.target, z = $ === "checkbox" ? F : N, oe = e == null ? void 0 : e.find((Y) => Y.customUpperCode === h);
-    if (oe) {
-      const Y = P ? { ...P } : { ...m }, D = va(z.toString(), oe, s, Y);
-      D && Object.assign(Y, D), c(Y);
+  }, []), k = D((N, P) => {
+    const { name: h, value: E, type: $, checked: F } = N == null ? void 0 : N.target, U = $ === "checkbox" ? F : E, se = e == null ? void 0 : e.find((X) => X.customUpperCode === h);
+    if (se) {
+      const X = P ? { ...P } : { ...m }, V = ba(U.toString(), se, s, X);
+      V && Object.assign(X, V), c(X);
     }
-  }, [m, e, s]), Z = M((I) => {
-    I.preventDefault();
+  }, [m, e, s]), z = D((N) => {
+    N.preventDefault();
     const P = L();
-    t == null || t(I, P);
+    t == null || t(N, P);
   }, [L, t]);
-  return { isDataValid: V, formData: o, errors: m, formRef: l, handleInputChange: T, onFocus: O, handleBlur: k, handleSubmit: Z, handleValidationSubmit: L };
+  return { isDataValid: I, formData: o, errors: m, formRef: l, handleInputChange: T, onFocus: O, handleBlur: k, handleSubmit: z, handleValidationSubmit: L };
 };
-var $e = ((e) => (e.BOOLEAN = "BOOLEAN", e.DATE = "DATE", e.DATETIME = "DATETIME", e.DROPDOWN = "DROPDOWN", e.FILE = "FILE", e.GALLERY = "GALLERY", e.HIDDEN = "HIDDEN", e.IMAGE = "IMAGE", e.MEDIA_IMAGE = "MEDIA_IMAGE", e.MULTILINE = "MULTILINE", e.MULTISELECT = "MULTISELECT", e.PRICE = "PRICE", e.SELECT = "SELECT", e.TEXT = "TEXT", e.TEXTAREA = "TEXTAREA", e.UNDEFINED = "UNDEFINED", e.VISUAL = "VISUAL", e.WEIGHT = "WEIGHT", e.EMPTY = "", e))($e || {});
-const lr = { firstname: "given-name", middlename: "additional-name", lastname: "family-name", email: "email" }, cr = (e) => lr[e], ur = Na(({ loading: e, values: t, fields: a = [], errors: r, className: i = "", onChange: s, onBlur: l, onFocus: o, slots: u, fieldIdPrefix: m }) => {
-  const c = `${i}__field`, p = _e(() => Object.fromEntries(a.flatMap((d) => [[`${d.code}.label`, `Account.AddressForm.fields.${d.code}.label`], [`${d.code}.placeholder`, `Account.AddressForm.fields.${d.code}.placeholder`]])), [a]), B = J(p), y = (d) => d.forceLabel ? d.label : B[`${d.code}.label`] || d.label, g = (d) => `${y(d)} ${d.required ? "*" : ""}`, w = (d) => B[`${d.code}.placeholder`] || d.label, v = (d, L) => {
+var Fe = ((e) => (e.BOOLEAN = "BOOLEAN", e.DATE = "DATE", e.DATETIME = "DATETIME", e.DROPDOWN = "DROPDOWN", e.FILE = "FILE", e.GALLERY = "GALLERY", e.HIDDEN = "HIDDEN", e.IMAGE = "IMAGE", e.MEDIA_IMAGE = "MEDIA_IMAGE", e.MULTILINE = "MULTILINE", e.MULTISELECT = "MULTISELECT", e.PRICE = "PRICE", e.SELECT = "SELECT", e.TEXT = "TEXT", e.TEXTAREA = "TEXTAREA", e.UNDEFINED = "UNDEFINED", e.VISUAL = "VISUAL", e.WEIGHT = "WEIGHT", e.EMPTY = "", e))(Fe || {});
+const mr = { firstname: "given-name", middlename: "additional-name", lastname: "family-name", email: "email" }, gr = (e) => mr[e], hr = Va(({ loading: e, values: t, fields: a = [], errors: r, className: i = "", onChange: s, onBlur: l, onFocus: o, slots: u, fieldIdPrefix: m }) => {
+  const c = `${i}__field`, p = ye(() => Object.fromEntries(a.flatMap((d) => [[`${d.code}.label`, `Account.AddressForm.fields.${d.code}.label`], [`${d.code}.placeholder`, `Account.AddressForm.fields.${d.code}.placeholder`]])), [a]), B = K(p), _ = (d) => d.forceLabel ? d.label : B[`${d.code}.label`] || d.label, g = (d) => `${_(d)} ${d.required ? "*" : ""}`, w = (d) => B[`${d.code}.placeholder`] || d.label, v = (d, L) => {
     if (!(u != null && u[`AddressFormInput_${d.code}`])) return;
     const x = { inputName: d.customUpperCode, handleOnChange: s, handleOnBlur: l, handleOnFocus: o, errorMessage: L, errors: r, config: d };
-    return n(Te, { "data-testid": `addressFormInput_${d.code}`, name: `AddressFormInput_${d.code}`, slot: u[`AddressFormInput_${d.code}`], context: x }, d.id);
+    return n(Ie, { "data-testid": `addressFormInput_${d.code}`, name: `AddressFormInput_${d.code}`, slot: u[`AddressFormInput_${d.code}`], context: x }, d.id);
   }, f = (d, L, x) => {
     var T;
     const O = d.defaultValue ?? ((T = d.options.find((k) => k.isDefault)) == null ? void 0 : T.value) ?? L ?? d.defaultValue;
-    return n(me, { children: v(d, x) ?? n(He, { error: x, className: U([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(Va, { "aria-label": y(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, required: d == null ? void 0 : d.required, name: d.customUpperCode, floatingLabel: g(d), placeholder: w(d), options: d.options, onBlur: l, onFocus: o, handleSelect: s, defaultValue: O, value: O, disabled: e || d.disabled }) }, d.id) });
-  }, A = (d, L, x) => n(me, { children: v(d, x) ?? n(He, { error: x, className: U([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(at, { "aria-label": y(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, autoComplete: cr(d.code), value: L ?? d.defaultValue, placeholder: w(d), floatingLabel: g(d), onBlur: l, onFocus: o, onChange: s, disabled: e || d.disabled }) }, d.id) }), C = (d, L, x) => n(me, { children: v(d, x) ?? n(He, { error: x, className: U([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(_t, { "aria-label": y(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, value: L || d.defaultValue, placeholder: w(d), floatingLabel: g(d), onBlur: l, onChange: s, disabled: e || d.disabled }) }, d.id) }), b = (d, L, x) => n(me, { children: v(d, x) ?? n(He, { error: x, className: U([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled || (d == null ? void 0 : d.isHidden), children: n(Ea, { "aria-label": y(d), "aria-required": d.required ? "true" : "false", "aria-hidden": d.isHidden, tabindex: d != null && d.isHidden ? -1 : 0, id: m ? `${m}_${d.code}` : d.code, name: d.customUpperCode, checked: typeof L == "boolean" ? L : !!d.defaultValue, placeholder: w(d), label: g(d), onBlur: l, onChange: s, disabled: e || d.disabled || (d == null ? void 0 : d.isHidden) }) }, d.id) }), V = (d, L, x) => n(me, { children: v(d, x) ?? n(He, { error: x, className: U([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(yt, { "aria-label": y(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, value: L ?? d.defaultValue, label: g(d), onBlur: l, onChange: s, disabled: e || d.disabled }) }, d.id) });
-  return a.length ? n(me, { children: a.map((d) => {
+    return n(ue, { children: v(d, x) ?? n(ze, { error: x, className: q([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(Da, { "aria-label": _(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, required: d == null ? void 0 : d.required, name: d.customUpperCode, floatingLabel: g(d), placeholder: w(d), options: d.options, onBlur: l, onFocus: o, handleSelect: s, defaultValue: O, value: O, disabled: e || d.disabled }) }, d.id) });
+  }, A = (d, L, x) => n(ue, { children: v(d, x) ?? n(ze, { error: x, className: q([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(rt, { "aria-label": _(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, autoComplete: gr(d.code), value: L ?? d.defaultValue, placeholder: w(d), floatingLabel: g(d), onBlur: l, onFocus: o, onChange: s, disabled: e || d.disabled }) }, d.id) }), C = (d, L, x) => n(ue, { children: v(d, x) ?? n(ze, { error: x, className: q([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(Bt, { "aria-label": _(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, value: L || d.defaultValue, placeholder: w(d), floatingLabel: g(d), onBlur: l, onChange: s, disabled: e || d.disabled }) }, d.id) }), b = (d, L, x) => n(ue, { children: v(d, x) ?? n(ze, { error: x, className: q([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled || (d == null ? void 0 : d.isHidden), children: n(Ta, { "aria-label": _(d), "aria-required": d.required ? "true" : "false", "aria-hidden": d.isHidden, tabindex: d != null && d.isHidden ? -1 : 0, id: m ? `${m}_${d.code}` : d.code, name: d.customUpperCode, checked: typeof L == "boolean" ? L : !!d.defaultValue, placeholder: w(d), label: g(d), onBlur: l, onChange: s, disabled: e || d.disabled || (d == null ? void 0 : d.isHidden) }) }, d.id) }), I = (d, L, x) => n(ue, { children: v(d, x) ?? n(ze, { error: x, className: q([c, `${c}--${d.id}`, [`${c}--${d.id}-hidden`, d.isHidden], d.className]), "data-testid": `${i}--${d.id}`, disabled: e || d.disabled, children: n(Ct, { "aria-label": _(d), "aria-required": d.required ? "true" : "false", id: m ? `${m}_${d.code}` : d.code, type: "text", name: d.customUpperCode, value: L ?? d.defaultValue, label: g(d), onBlur: l, onChange: s, disabled: e || d.disabled }) }, d.id) });
+  return a.length ? n(ue, { children: a.map((d) => {
     const L = r == null ? void 0 : r[d.customUpperCode], x = t == null ? void 0 : t[d.customUpperCode];
     switch (d.fieldType) {
-      case $e.TEXT:
+      case Fe.TEXT:
         return d.options.length ? f(d, x, L) : A(d, x, L);
-      case $e.MULTILINE:
+      case Fe.MULTILINE:
         return A(d, x, L);
-      case $e.SELECT:
+      case Fe.SELECT:
         return f(d, x, L);
-      case $e.DATE:
+      case Fe.DATE:
         return C(d, x, L);
-      case $e.BOOLEAN:
+      case Fe.BOOLEAN:
         return b(d, x, L);
-      case $e.TEXTAREA:
-        return V(d, x, L);
+      case Fe.TEXTAREA:
+        return I(d, x, L);
       default:
         return null;
     }
   }) }) : null;
-}), ta = ({ testId: e, withCard: t = !0 }) => {
-  const a = S(We, { "data-testid": e || "skeletonLoader", children: [n(le, { variant: "heading", size: "xlarge", fullWidth: !1, lines: 1 }), n(le, { variant: "heading", size: "xlarge", fullWidth: !0, lines: 1 }), n(le, { variant: "heading", size: "xlarge", fullWidth: !0, lines: 1 })] });
-  return t ? a : n(xe, { variant: "secondary", className: U(["account-account-loaders", "account-account-loaders--card-loader"]), children: a });
-}, pr = () => S(We, { "data-testid": "addressFormLoader", children: [n(le, { variant: "heading", size: "medium" }), n(le, { variant: "empty", size: "medium" }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large", fullWidth: !0 }), n(le, { size: "large", fullWidth: !0, lines: 3 }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large" }), n(le, { size: "large", fullWidth: !0 })] }), mr = () => n(We, { "data-testid": "addressActionsLoader", className: "account-account-loaders--address-actions-loader", children: n(le, { size: "medium" }) }), lt = Na(wt(({ setInputChange: e, showFormLoader: t, slots: a, name: r, loading: i, children: s, className: l = "defaultForm", fieldsConfig: o, onSubmit: u, onChange: m, forwardFormRef: c, regionOptions: p, showSaveCheckBox: B, handleSaveCheckBoxAddress: y, saveCheckBoxAddress: g, fieldIdPrefix: w }) => {
-  const v = J({ saveAddressBook: "Account.AddressForm.formText.saveAddressBook" }), { isDataValid: f, formData: A, errors: C, formRef: b, handleInputChange: V, handleBlur: d, handleSubmit: L, handleValidationSubmit: x, onFocus: T } = dr({ fieldsConfig: o, onSubmit: u, onChange: m, setInputChange: e, formName: r });
-  return bt(c, () => {
-    const O = sa(b);
+}), ia = ({ testId: e, withCard: t = !0 }) => {
+  const a = S(Ke, { "data-testid": e || "skeletonLoader", children: [n(oe, { variant: "heading", size: "xlarge", fullWidth: !1, lines: 1 }), n(oe, { variant: "heading", size: "xlarge", fullWidth: !0, lines: 1 }), n(oe, { variant: "heading", size: "xlarge", fullWidth: !0, lines: 1 })] });
+  return t ? a : n(xe, { variant: "secondary", className: q(["account-account-loaders", "account-account-loaders--card-loader"]), children: a });
+}, fr = () => S(Ke, { "data-testid": "addressFormLoader", children: [n(oe, { variant: "heading", size: "medium" }), n(oe, { variant: "empty", size: "medium" }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large", fullWidth: !0 }), n(oe, { size: "large", fullWidth: !0, lines: 3 }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large" }), n(oe, { size: "large", fullWidth: !0 })] }), vr = () => n(Ke, { "data-testid": "addressActionsLoader", className: "account-account-loaders--address-actions-loader", children: n(oe, { size: "medium" }) }), ut = Va(_t(({ setInputChange: e, showFormLoader: t, slots: a, name: r, loading: i, children: s, className: l = "defaultForm", fieldsConfig: o, onSubmit: u, onChange: m, forwardFormRef: c, regionOptions: p, showSaveCheckBox: B, handleSaveCheckBoxAddress: _, saveCheckBoxAddress: g, fieldIdPrefix: w }) => {
+  const v = K({ saveAddressBook: "Account.AddressForm.formText.saveAddressBook" }), { isDataValid: f, formData: A, errors: C, formRef: b, handleInputChange: I, handleBlur: d, handleSubmit: L, handleValidationSubmit: x, onFocus: T } = pr({ fieldsConfig: o, onSubmit: u, onChange: m, setInputChange: e, formName: r });
+  return At(c, () => {
+    const O = da(b);
     return { handleValidationSubmit: x, requestSubmit: () => {
       var k;
       (k = b.current) == null || k.requestSubmit();
-    }, formData: da(O, !0), isDataValid: f };
-  }), t || !(o != null && o.length) ? n(pr, {}) : S("form", { className: U(["account-form", l]), onSubmit: L, name: r, ref: b, children: [n(ur, { className: l, loading: i, fields: o, onChange: V, onBlur: d, errors: C, values: A, onFocus: T, slots: a, fieldIdPrefix: w }), a != null && a.AddressFormInputs ? n(Te, { "data-testid": "addressFormInputs", name: "AddressFormInputs", slot: a.AddressFormInputs, context: { formActions: { handleChange: V } } }) : null, B ? n("div", { className: "account-address-form--saveAddressBook", children: n(Ea, { "data-testid": "testSaveAddressBook", name: "saveAddressBook", label: v.saveAddressBook, checked: g, onChange: (O) => {
-    V(O), y == null || y(O);
+    }, formData: ca(O, !0), isDataValid: f };
+  }), t || !(o != null && o.length) ? n(fr, {}) : S("form", { className: q(["account-form", l]), onSubmit: L, name: r, ref: b, children: [n(hr, { className: l, loading: i, fields: o, onChange: I, onBlur: d, errors: C, values: A, onFocus: T, slots: a, fieldIdPrefix: w }), a != null && a.AddressFormInputs ? n(Ie, { "data-testid": "addressFormInputs", name: "AddressFormInputs", slot: a.AddressFormInputs, context: { formActions: { handleChange: I } } }) : null, B ? n("div", { className: "account-address-form--saveAddressBook", children: n(Ta, { "data-testid": "testSaveAddressBook", name: "saveAddressBook", label: v.saveAddressBook, checked: g, onChange: (O) => {
+    I(O), _ == null || _(O);
   } }) }) : null, s] });
-})), Za = (e, t, a = {}, r = "editButton") => {
+})), Ua = (e, t, a = {}, r = "editButton") => {
   const i = r === "removeButton", s = { shippingAndBilling: { edit: a.editAddressAriaLabelShippingAndBilling, remove: a.removeAddressAriaLabelShippingAndBilling }, shipping: { edit: a.editAddressAriaLabelShipping, remove: a.removeAddressAriaLabelShipping }, billing: { edit: a.editAddressAriaLabelBilling, remove: a.removeAddressAriaLabelBilling }, default: { edit: a.editAddressAriaLabelDefault, remove: a.removeAddressAriaLabelDefault } };
   let l = "default";
   return e && t ? l = "shippingAndBilling" : e ? l = "shipping" : t && (l = "billing"), i ? s[l].remove : s[l].edit;
-}, Ba = ({ slots: e, selectable: t, selectShipping: a, selectBilling: r, variant: i = "secondary", minifiedView: s, keysSortOrder: l, addressData: o, loading: u, setAddressId: m, handleRenderModal: c, handleRenderForm: p, isB2BFlow: B, permissions: y }) => {
-  const g = ua(), w = s ? "minifiedView" : "fullSizeView", v = J({ actionRemove: `Account.${w}.Addresses.addressCard.actionRemove`, actionEdit: `Account.${w}.Addresses.addressCard.actionEdit`, cardLabelShipping: `Account.${w}.Addresses.addressCard.cardLabelShipping`, cardLabelBilling: `Account.${w}.Addresses.addressCard.cardLabelBilling`, cardLabelDefaultShipping: `Account.${w}.Addresses.addressCard.cardLabelDefaultShipping`, cardLabelDefaultBilling: `Account.${w}.Addresses.addressCard.cardLabelDefaultBilling`, defaultLabelText: `Account.${w}.Addresses.addressCard.defaultLabelText`, editAddressAriaLabelDefault: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.default`, editAddressAriaLabelShipping: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.shipping`, editAddressAriaLabelBilling: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.billing`, editAddressAriaLabelShippingAndBilling: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.shippingAndBilling`, removeAddressAriaLabelDefault: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.default`, removeAddressAriaLabelShipping: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.shipping`, removeAddressAriaLabelBilling: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.billing`, removeAddressAriaLabelShippingAndBilling: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.shippingAndBilling` }), f = v.cardLabelBilling.toLocaleUpperCase(), A = v.cardLabelShipping.toLocaleUpperCase(), C = v.defaultLabelText.toLocaleUpperCase(), b = B ? v.cardLabelDefaultShipping.toLocaleUpperCase() : A, V = B ? v.cardLabelDefaultBilling.toLocaleUpperCase() : f, d = _e(() => {
+}, xa = ({ slots: e, selectable: t, selectShipping: a, selectBilling: r, variant: i = "secondary", minifiedView: s, keysSortOrder: l, addressData: o, loading: u, setAddressId: m, handleRenderModal: c, handleRenderForm: p, isB2BFlow: B, permissions: _ }) => {
+  const g = ma(), w = s ? "minifiedView" : "fullSizeView", v = K({ actionRemove: `Account.${w}.Addresses.addressCard.actionRemove`, actionEdit: `Account.${w}.Addresses.addressCard.actionEdit`, cardLabelShipping: `Account.${w}.Addresses.addressCard.cardLabelShipping`, cardLabelBilling: `Account.${w}.Addresses.addressCard.cardLabelBilling`, cardLabelDefaultShipping: `Account.${w}.Addresses.addressCard.cardLabelDefaultShipping`, cardLabelDefaultBilling: `Account.${w}.Addresses.addressCard.cardLabelDefaultBilling`, defaultLabelText: `Account.${w}.Addresses.addressCard.defaultLabelText`, editAddressAriaLabelDefault: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.default`, editAddressAriaLabelShipping: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.shipping`, editAddressAriaLabelBilling: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.billing`, editAddressAriaLabelShippingAndBilling: `Account.${w}.Addresses.addressCard.ariaLabel.editButton.shippingAndBilling`, removeAddressAriaLabelDefault: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.default`, removeAddressAriaLabelShipping: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.shipping`, removeAddressAriaLabelBilling: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.billing`, removeAddressAriaLabelShippingAndBilling: `Account.${w}.Addresses.addressCard.ariaLabel.removeButton.shippingAndBilling` }), f = v.cardLabelBilling.toLocaleUpperCase(), A = v.cardLabelShipping.toLocaleUpperCase(), C = v.defaultLabelText.toLocaleUpperCase(), b = B ? v.cardLabelDefaultShipping.toLocaleUpperCase() : A, I = B ? v.cardLabelDefaultBilling.toLocaleUpperCase() : f, d = ye(() => {
     const P = { shippingLabel: A, billingLabel: f, hideShipping: !1, hideBilling: !1 };
     return t ? a && !r ? { shippingLabel: C, billingLabel: C, hideShipping: !1, hideBilling: !0 } : r && !a ? { shippingLabel: C, billingLabel: C, hideShipping: !0, hideBilling: !1 } : P : P;
-  }, [f, C, A, r, a, t]), L = M(() => {
+  }, [f, C, A, r, a, t]), L = D(() => {
     m == null || m(o == null ? void 0 : o.id), c == null || c();
-  }, [c, o == null ? void 0 : o.id, m]), x = M(() => {
+  }, [c, o == null ? void 0 : o.id, m]), x = D(() => {
     m == null || m(o == null ? void 0 : o.id), p == null || p();
-  }, [p, o == null ? void 0 : o.id, m]), T = _e(() => {
+  }, [p, o == null ? void 0 : o.id, m]), T = ye(() => {
     if (!l || !o) return [];
-    const { region: P, ...h } = o, N = { ...h, ...P || {} }, $ = l.filter(({ name: F }) => N[F]).map((F) => ({ name: F.name, orderNumber: F.orderNumber, value: N[F.name], label: F.label }));
-    return N.nickname && !$.some(({ name: F }) => F === "nickname") && $.push({ name: "nickname", orderNumber: Number.MAX_SAFE_INTEGER, value: N.nickname, label: null }), $;
-  }, [o, l]), { shippingLabel: O, billingLabel: k, hideShipping: Z, hideBilling: I } = d;
-  return n(xe, { variant: i, className: "account-address-card", "data-testid": "addressCard", children: u ? n(ta, {}) : S(me, { children: [S("div", { className: "account-address-card__action", children: [c && (!B || y != null && y.canDeleteAddress) ? n(fe, { type: "button", variant: "tertiary", onClick: L, "data-testid": "removeButton", "aria-label": Za(o == null ? void 0 : o.defaultShipping, o == null ? void 0 : o.defaultBilling, v, "removeButton"), "aria-describedby": g, children: v.actionRemove }) : null, p && (!B || y != null && y.canEditAddress || y != null && y.canSetDefaultAddress) ? n(fe, { type: "button", variant: "tertiary", onClick: x, className: "account-address-card__action--editbutton", "data-testid": "editButton", "aria-label": Za(o == null ? void 0 : o.defaultShipping, o == null ? void 0 : o.defaultBilling, v, "editButton"), "aria-describedby": g, children: v.actionEdit }) : null] }), n("div", { className: "account-address-card__description", id: g, children: e != null && e.AddressCard ? n(Te, { name: "AddressCard", slot: e == null ? void 0 : e.AddressCard, context: { addressData: T } }) : n(me, { children: T.map((P, h) => {
-    const N = P.label ? `${P.label}: ${P == null ? void 0 : P.value}` : P == null ? void 0 : P.value;
-    return n("p", { "data-testid": `${P.name}_${h}`, children: N }, h);
-  }) }) }), (o != null && o.defaultShipping || o != null && o.defaultBilling) && !t ? S("div", { className: "account-address-card__labels", children: [o != null && o.defaultShipping ? n(Ye, { label: b }) : null, o != null && o.defaultBilling ? n(Ye, { label: V }) : null] }) : null, t ? S("div", { className: "account-address-card__labels", children: [!Z && o != null && o.defaultShipping ? n(Ye, { label: O }) : null, !I && o != null && o.defaultBilling ? n(Ye, { label: k }) : null] }) : null] }) });
-}, gr = (e) => R.createElement("svg", { id: "Icon_Add_Base", "data-name": "Icon \\u2013 Add \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, viewBox: "0 0 24 24", ...e }, R.createElement("g", { id: "Large" }, R.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), R.createElement("g", { id: "Add_icon", "data-name": "Add icon", transform: "translate(9.734 9.737)" }, R.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_579", "data-name": "Line 579", y2: 12.7, transform: "translate(2.216 -4.087)", fill: "none", stroke: "currentColor" }), R.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_580", "data-name": "Line 580", x2: 12.7, transform: "translate(-4.079 2.263)", fill: "none", stroke: "currentColor" })))), hr = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { d: "M3.375 7.38672C3.09886 7.38672 2.875 7.61058 2.875 7.88672C2.875 8.16286 3.09886 8.38672 3.375 8.38672V7.38672ZM5.88409 8.38672C6.16023 8.38672 6.38409 8.16286 6.38409 7.88672C6.38409 7.61058 6.16023 7.38672 5.88409 7.38672V8.38672ZM3.375 11.1836C3.09886 11.1836 2.875 11.4075 2.875 11.6836C2.875 11.9597 3.09886 12.1836 3.375 12.1836V11.1836ZM5.88409 12.1836C6.16023 12.1836 6.38409 11.9597 6.38409 11.6836C6.38409 11.4075 6.16023 11.1836 5.88409 11.1836V12.1836ZM3.375 15.6133C3.09886 15.6133 2.875 15.8371 2.875 16.1133C2.875 16.3894 3.09886 16.6133 3.375 16.6133V15.6133ZM5.88409 16.6133C6.16023 16.6133 6.38409 16.3894 6.38409 16.1133C6.38409 15.8371 6.16023 15.6133 5.88409 15.6133V16.6133ZM8.52059 16.4182C8.51422 16.6942 8.73286 16.9232 9.00893 16.9296C9.285 16.9359 9.51396 16.7173 9.52032 16.4412L8.52059 16.4182ZM9.19302 14.8261L8.70612 14.7124C8.70434 14.72 8.70274 14.7277 8.70132 14.7354L9.19302 14.8261ZM11.2762 13.3887L11.4404 13.8611L11.4499 13.8576L11.2762 13.3887ZM12.3195 13.1013C12.4035 12.8382 12.2583 12.5569 11.9953 12.4729C11.7322 12.3889 11.4509 12.5341 11.3669 12.7971L12.3195 13.1013ZM15.7342 16.4412C15.7406 16.7173 15.9695 16.9359 16.2456 16.9296C16.5217 16.9232 16.7403 16.6942 16.734 16.4182L15.7342 16.4412ZM16.0615 14.8261L16.5532 14.7354C16.5518 14.7277 16.5502 14.72 16.5484 14.7124L16.0615 14.8261ZM13.9784 13.3887L13.8046 13.8577L13.8142 13.861L13.9784 13.3887ZM13.8877 12.7971C13.8037 12.5341 13.5223 12.3889 13.2593 12.4729C12.9962 12.5569 12.8511 12.8382 12.9351 13.1013L13.8877 12.7971ZM10.9023 10.418L11.4023 10.418V10.418H10.9023ZM11.2309 8.60993L11.6861 8.81678L11.6861 8.81678L11.2309 8.60993ZM12.0518 12.7684L11.7218 13.1441L11.7682 13.1848L11.823 13.213L12.0518 12.7684ZM13.202 12.7684L13.4308 13.213L13.4787 13.1884L13.5203 13.1541L13.202 12.7684ZM3.375 8.38672H5.88409V7.38672H3.375V8.38672ZM3.375 12.1836H5.88409V11.1836H3.375V12.1836ZM3.375 16.6133H5.88409V15.6133H3.375V16.6133ZM6.41058 2.375H18.844V1.375H6.41058V2.375ZM18.844 2.375C19.4866 2.375 20.125 2.99614 20.125 3.9225H21.125C21.125 2.57636 20.1627 1.375 18.844 1.375V2.375ZM20.125 3.9225V20.0775H21.125V3.9225H20.125ZM20.125 20.0775C20.125 20.9945 19.485 21.625 18.844 21.625V22.625C20.1643 22.625 21.125 21.4105 21.125 20.0775H20.125ZM18.844 21.625H6.41058V22.625H18.844V21.625ZM6.41058 21.625C5.76792 21.625 5.12955 21.0039 5.12955 20.0775H4.12955C4.12955 21.4236 5.09185 22.625 6.41058 22.625V21.625ZM5.12955 20.0775V3.9225H4.12955V20.0775H5.12955ZM5.12955 3.9225C5.12955 3.0055 5.76956 2.375 6.41058 2.375V1.375C5.0902 1.375 4.12955 2.5895 4.12955 3.9225H5.12955ZM9.52032 16.4412C9.53194 15.9373 9.59014 15.4295 9.68473 14.9168L8.70132 14.7354C8.59869 15.2917 8.53362 15.853 8.52059 16.4182L9.52032 16.4412ZM9.67993 14.9397C9.69157 14.8899 9.78099 14.7261 10.1128 14.496C10.4223 14.2813 10.8711 14.0589 11.4404 13.861L11.112 12.9165C10.4856 13.1343 9.94827 13.3931 9.54284 13.6743C9.15974 13.94 8.80542 14.2871 8.70612 14.7124L9.67993 14.9397ZM11.4499 13.8576C11.5852 13.8074 11.7547 13.7102 11.8933 13.6105C11.9656 13.5584 12.0441 13.4954 12.1133 13.4247C12.1723 13.3646 12.2709 13.2534 12.3195 13.1013L11.3669 12.7971C11.3809 12.7532 11.3985 12.7277 11.4022 12.7225C11.407 12.7157 11.4073 12.7164 11.3993 12.7246C11.3827 12.7416 11.3525 12.7676 11.3092 12.7988C11.2674 12.8288 11.222 12.8575 11.1805 12.8808C11.1363 12.9057 11.1089 12.9175 11.1024 12.9199L11.4499 13.8576ZM16.734 16.4182C16.7209 15.853 16.6559 15.2917 16.5532 14.7354L15.5698 14.9168C15.6644 15.4295 15.7226 15.9373 15.7342 16.4412L16.734 16.4182ZM16.5484 14.7124C16.4491 14.2871 16.0948 13.94 15.7117 13.6743C15.3063 13.3931 14.769 13.1343 14.1426 12.9165L13.8142 13.861C14.3834 14.0589 14.8322 14.2813 15.1417 14.496C15.4736 14.7261 15.563 14.8899 15.5746 14.9397L16.5484 14.7124ZM14.1521 12.9199C14.1456 12.9175 14.1183 12.9057 14.074 12.8808C14.0325 12.8575 13.9871 12.8288 13.9453 12.7988C13.9021 12.7676 13.8719 12.7416 13.8552 12.7246C13.8472 12.7164 13.8476 12.7157 13.8524 12.7225C13.856 12.7277 13.8736 12.7532 13.8877 12.7971L12.9351 13.1013C12.9836 13.2534 13.0823 13.3646 13.1412 13.4247C13.2105 13.4954 13.2889 13.5584 13.3612 13.6105C13.4999 13.7102 13.6694 13.8074 13.8046 13.8576L14.1521 12.9199ZM11.4023 10.418C11.4023 9.83385 11.4811 9.26803 11.6861 8.81678L10.7757 8.40309C10.4878 9.03666 10.4023 9.76284 10.4023 10.418H11.4023ZM11.6861 8.81678C11.8053 8.55448 12.0796 8.38672 12.5813 8.38672V7.38672C11.8704 7.38672 11.1213 7.6426 10.7757 8.40309L11.6861 8.81678ZM12.5813 8.38672C13.087 8.38672 13.4614 8.60522 13.5777 8.83539L14.4703 8.38448C14.1169 7.685 13.2884 7.38672 12.5813 7.38672V8.38672ZM13.5777 8.83539C13.7606 9.19738 13.8523 9.72518 13.8523 10.418H14.8523C14.8523 9.66433 14.757 8.95213 14.4703 8.38448L13.5777 8.83539ZM12.5813 12.4492C12.5364 12.4492 12.5158 12.4464 12.5087 12.4451C12.5046 12.4444 12.5042 12.4442 12.5008 12.4428C12.4922 12.4391 12.4782 12.4321 12.438 12.4096C12.4018 12.3893 12.3471 12.358 12.2805 12.3238L11.823 13.213C11.8698 13.2371 11.9055 13.2576 11.9494 13.2821C11.9893 13.3045 12.0449 13.3354 12.1079 13.3623C12.2569 13.426 12.403 13.4492 12.5813 13.4492V12.4492ZM12.3817 12.3927C11.8273 11.9058 11.4022 11.3083 11.4023 10.418L10.4023 10.4179C10.4022 11.6973 11.0412 12.5462 11.7218 13.1441L12.3817 12.3927ZM13.8523 10.418C13.8523 11.3319 13.4575 11.9093 12.8838 12.3828L13.5203 13.1541C14.2611 12.5427 14.8523 11.7035 14.8523 10.418H13.8523ZM12.9733 12.3238C12.7638 12.4316 12.717 12.4492 12.5813 12.4492V13.4492C12.9639 13.4492 13.1869 13.3385 13.4308 13.213L12.9733 12.3238Z", fill: "currentColor" })), fr = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M2.00718 5H22.1507C22.7047 5 23.1579 5.45323 23.1579 6.00718V7.51794C23.1579 7.51794 1.01007 7.58844 1 7.55823V6.00718C1 5.45323 1.45323 5 2.00718 5Z", stroke: "currentColor", strokeWidth: 1 }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M23.1579 9.78409V18.3451C23.1579 18.899 22.7047 19.3523 22.1507 19.3523H2.00718C1.45323 19.3523 1 18.899 1 18.3451V9.78409H23.1579Z", stroke: "currentColor", strokeWidth: 1 }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M3.01465 15.9682H8.40305", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round" }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M17.6192 17.5897C18.4535 17.5897 19.1299 16.9133 19.1299 16.0789C19.1299 15.2446 18.4535 14.5682 17.6192 14.5682C16.7848 14.5682 16.1084 15.2446 16.1084 16.0789C16.1084 16.9133 16.7848 17.5897 17.6192 17.5897Z", stroke: "currentColor", strokeWidth: 1 }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M19.8848 17.5897C20.7192 17.5897 21.3956 16.9133 21.3956 16.0789C21.3956 15.2446 20.7192 14.5682 19.8848 14.5682C19.0504 14.5682 18.374 15.2446 18.374 16.0789C18.374 16.9133 19.0504 17.5897 19.8848 17.5897Z", stroke: "currentColor", strokeWidth: 1 })), vr = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M0.75 12C0.75 5.78421 5.78421 0.75 12 0.75C18.2158 0.75 23.25 5.78421 23.25 12C23.25 18.2158 18.2158 23.25 12 23.25C5.78421 23.25 0.75 18.2158 0.75 12Z", stroke: "currentColor" }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M6.75 12.762L10.2385 15.75L17.25 9", stroke: "currentColor" })), la = (e) => R.createElement("svg", { id: "Icon_Chevron_right_Base", "data-name": "Icon \\u2013 Chevron right \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, viewBox: "0 0 24 24", ...e }, R.createElement("g", { id: "Large" }, R.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), R.createElement("g", { id: "Chevron_right_icon", "data-name": "Chevron right icon" }, R.createElement("path", { vectorEffect: "non-scaling-stroke", id: "chevron", d: "M199.75,367.5l4.255,-4.255-4.255,-4.255", transform: "translate(-189.25 -351.0)", fill: "none", stroke: "currentColor" })))), wr = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M18.3599 5.64001L5.62988 18.37", stroke: "currentColor" }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M18.3599 18.37L5.62988 5.64001", stroke: "currentColor" })), br = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { d: "M12.002 21L11.8275 21.4686C11.981 21.5257 12.1528 21.5041 12.2873 21.4106C12.4218 21.3172 12.502 21.1638 12.502 21H12.002ZM3.89502 17.9823H3.39502C3.39502 18.1912 3.52485 18.378 3.72059 18.4509L3.89502 17.9823ZM3.89502 8.06421L4.07193 7.59655C3.91831 7.53844 3.74595 7.55948 3.61082 7.65284C3.47568 7.74619 3.39502 7.89997 3.39502 8.06421H3.89502ZM12.0007 21H11.5007C11.5007 21.1638 11.5809 21.3172 11.7154 21.4106C11.8499 21.5041 12.0216 21.5257 12.1751 21.4686L12.0007 21ZM20.1076 17.9823L20.282 18.4509C20.4778 18.378 20.6076 18.1912 20.6076 17.9823H20.1076ZM20.1076 8.06421H20.6076C20.6076 7.89997 20.527 7.74619 20.3918 7.65284C20.2567 7.55948 20.0843 7.53844 19.9307 7.59655L20.1076 8.06421ZM12.0007 11.1311L11.8238 10.6634C11.6293 10.737 11.5007 10.9232 11.5007 11.1311H12.0007ZM20.2858 8.53191C20.5441 8.43421 20.6743 8.14562 20.5766 7.88734C20.4789 7.62906 20.1903 7.49889 19.932 7.5966L20.2858 8.53191ZM12.002 4.94826L12.1775 4.48008C12.0605 4.43623 11.9314 4.43775 11.8154 4.48436L12.002 4.94826ZM5.87955 6.87106C5.62334 6.97407 5.49915 7.26528 5.60217 7.52149C5.70518 7.77769 5.99639 7.90188 6.2526 7.79887L5.87955 6.87106ZM18.1932 7.80315C18.4518 7.90008 18.74 7.76904 18.8369 7.51047C18.9338 7.2519 18.8028 6.96371 18.5442 6.86678L18.1932 7.80315ZM12 4.94827L11.5879 5.23148C11.6812 5.36719 11.8353 5.44827 12 5.44827C12.1647 5.44827 12.3188 5.36719 12.4121 5.23148L12 4.94827ZM14.0263 2L14.2028 1.53218C13.9875 1.45097 13.7446 1.52717 13.6143 1.71679L14.0263 2ZM21.8421 4.94827L22.2673 5.2113C22.3459 5.08422 22.3636 4.92863 22.3154 4.78717C22.2673 4.64571 22.1584 4.53319 22.0186 4.48045L21.8421 4.94827ZM9.97368 2L10.3857 1.71679C10.2554 1.52717 10.0125 1.45097 9.79721 1.53218L9.97368 2ZM2.15789 4.94827L1.98142 4.48045C1.84161 4.53319 1.73271 4.64571 1.68456 4.78717C1.63641 4.92863 1.65406 5.08422 1.73267 5.2113L2.15789 4.94827ZM12 11.1256L11.6702 11.5014C11.8589 11.667 12.1411 11.667 12.3298 11.5014L12 11.1256ZM15.0395 8.45812L14.8732 7.98659C14.8131 8.00779 14.7576 8.04028 14.7097 8.08232L15.0395 8.45812ZM23 5.65024L23.3288 6.0269C23.5095 5.86916 23.5527 5.60532 23.4318 5.39817C23.3109 5.19102 23.0599 5.09893 22.8337 5.17871L23 5.65024ZM8.96053 8.45812L9.29034 8.08232C9.24244 8.04028 9.18695 8.00779 9.12685 7.98659L8.96053 8.45812ZM1 5.65024L1.16632 5.17871C0.940115 5.09893 0.689119 5.19102 0.568192 5.39817C0.447264 5.60532 0.49048 5.86916 0.671176 6.0269L1 5.65024ZM12.1764 20.5314L4.06945 17.5137L3.72059 18.4509L11.8275 21.4686L12.1764 20.5314ZM4.39502 17.9823V8.06421H3.39502V17.9823H4.39502ZM3.71811 8.53187L11.8251 11.5987L12.1789 10.6634L4.07193 7.59655L3.71811 8.53187ZM11.502 11.1311V21H12.502V11.1311H11.502ZM12.1751 21.4686L20.282 18.4509L19.9332 17.5137L11.8262 20.5314L12.1751 21.4686ZM20.6076 17.9823V8.06421H19.6076V17.9823H20.6076ZM19.9307 7.59655L11.8238 10.6634L12.1776 11.5987L20.2845 8.53187L19.9307 7.59655ZM11.5007 11.1311V21H12.5007V11.1311H11.5007ZM19.932 7.5966L11.8251 10.6634L12.1789 11.5987L20.2858 8.53191L19.932 7.5966ZM11.8154 4.48436L5.87955 6.87106L6.2526 7.79887L12.1885 5.41217L11.8154 4.48436ZM11.8265 5.41645L18.1932 7.80315L18.5442 6.86678L12.1775 4.48008L11.8265 5.41645ZM11.502 4.94826V11.1311H12.502V4.94826H11.502ZM12.4121 5.23148L14.4384 2.28321L13.6143 1.71679L11.5879 4.66507L12.4121 5.23148ZM13.8498 2.46782L21.6656 5.4161L22.0186 4.48045L14.2028 1.53218L13.8498 2.46782ZM21.4169 4.68525L20.5485 6.08919L21.3989 6.61524L22.2673 5.2113L21.4169 4.68525ZM12.4121 4.66507L10.3857 1.71679L9.56162 2.28321L11.5879 5.23148L12.4121 4.66507ZM9.79721 1.53218L1.98142 4.48045L2.33437 5.4161L10.1502 2.46782L9.79721 1.53218ZM1.73267 5.2113L2.60109 6.61524L3.45154 6.08919L2.58312 4.68525L1.73267 5.2113ZM12.3298 11.5014L15.3693 8.83392L14.7097 8.08232L11.6702 10.7498L12.3298 11.5014ZM15.2058 8.92965L23.1663 6.12177L22.8337 5.17871L14.8732 7.98659L15.2058 8.92965ZM22.6712 5.27358L19.7764 7.80067L20.4341 8.554L23.3288 6.0269L22.6712 5.27358ZM12.3298 10.7498L9.29034 8.08232L8.63072 8.83392L11.6702 11.5014L12.3298 10.7498ZM9.12685 7.98659L1.16632 5.17871L0.83368 6.12177L8.79421 8.92965L9.12685 7.98659ZM0.671176 6.0269L3.56591 8.554L4.22356 7.80067L1.32882 5.27358L0.671176 6.0269Z", fill: "currentColor" })), yr = (e) => R.createElement("svg", { id: "Icon_Search_Base", "data-name": "Icon \\u2013 Search \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, fill: "none", viewBox: "0 0 24 24", ...e }, R.createElement("g", { id: "Large" }, R.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), R.createElement("g", { id: "Search_icon", "data-name": "Search icon", transform: "translate(3.75 3.75)" }, R.createElement("circle", { vectorEffect: "non-scaling-stroke", id: "Ellipse_186", "data-name": "Ellipse 186", cx: 6, cy: 6, r: 6, fill: "none", stroke: "currentColor" }), R.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_556", "data-name": "Line 556", x2: 6, y2: 6, transform: "translate(10.5 10.5)", fill: "none", stroke: "currentColor" })))), _r = (e) => R.createElement("svg", { id: "Icon_Warning_Base", width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("g", { clipPath: "url(#clip0_841_1324)" }, R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M11.9949 2.30237L0.802734 21.6977H23.1977L11.9949 2.30237Z", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round", strokeLinejoin: "round" }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M12.4336 10.5504L12.3373 14.4766H11.6632L11.5669 10.5504V9.51273H12.4336V10.5504ZM11.5883 18.2636V17.2687H12.4229V18.2636H11.5883Z", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round", strokeLinejoin: "round" })), R.createElement("defs", null, R.createElement("clipPath", { id: "clip0_841_1324" }, R.createElement("rect", { width: 24, height: 21, fill: "white", transform: "translate(0 1.5)", strokeWidth: 1 })))), La = (e) => R.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M0.75 12C0.75 5.78421 5.78421 0.75 12 0.75C18.2158 0.75 23.25 5.78421 23.25 12C23.25 18.2158 18.2158 23.25 12 23.25C5.78421 23.25 0.75 18.2158 0.75 12Z", stroke: "currentColor" }), R.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M11.75 5.88423V4.75H12.25V5.88423L12.0485 13.0713H11.9515L11.75 5.88423ZM11.7994 18.25V16.9868H12.2253V18.25H11.7994Z", stroke: "currentColor" })), za = ({ selectable: e, className: t, addNewAddress: a, minifiedView: r, routeAddressesPage: i, isB2BFlow: s, permissions: l, loading: o }) => {
-  const u = r ? "minifiedView" : "fullSizeView", m = J({ viewAllAddressesButton: `Account.${u}.Addresses.viewAllAddressesButton`, addNewAddressButton: `Account.${u}.Addresses.addNewAddressButton`, differentAddressButton: `Account.${u}.Addresses.differentAddressButton`, noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses" }), c = e ? "span" : "button", p = e ? {} : { AriaRole: "button", type: "button" }, B = r && !a ? m.viewAllAddressesButton : m.addNewAddressButton, y = e ? m.differentAddressButton : B;
-  return o ? n("div", { className: U(["account-actions-address", "account-actions-address--loading", t]), "data-testid": "addressActionsLoaderWrapper", children: n(mr, {}) }) : s && !(l != null && l.canCreateAddress) ? n("div", { className: U(["account-actions-address", "account-actions-address--no-permission", t]), "data-testid": "noPermissionMessage", children: n("span", { className: "account-actions-address__title", children: m.noPermissionCreateAddresses }) }) : S(c, { ...p, className: U(["account-actions-address", ["account-actions-address--viewall", r], ["account-actions-address--address", !r], ["account-actions-address--selectable", e], t]), "data-testid": "showRouteFullAddress", onClick: i, children: [n("span", { className: "account-actions-address__title", "data-testid": "addressActionsText", children: y }), n(aa, { source: r && !a ? la : gr, size: "32" })] });
-}, Ar = ({ minifiedView: e, keysSortOrder: t, addressData: a, open: r, submitLoading: i, onRemoveAddress: s, closeModal: l, isB2BFlow: o, permissions: u }) => {
-  const m = e ? "minifiedView" : "fullSizeView", c = J({ title: `Account.${m}.Addresses.removeAddressModal.title`, description: `Account.${m}.Addresses.removeAddressModal.description`, actionCancel: `Account.${m}.Addresses.removeAddressModal.actionCancel`, actionConfirm: `Account.${m}.Addresses.removeAddressModal.actionConfirm` });
+    const { region: P, ...h } = o, E = { ...h, ...P || {} }, $ = l.filter(({ name: F }) => E[F]).map((F) => ({ name: F.name, orderNumber: F.orderNumber, value: E[F.name], label: F.label }));
+    return E.nickname && !$.some(({ name: F }) => F === "nickname") && $.push({ name: "nickname", orderNumber: Number.MAX_SAFE_INTEGER, value: E.nickname, label: null }), $;
+  }, [o, l]), { shippingLabel: O, billingLabel: k, hideShipping: z, hideBilling: N } = d;
+  return n(xe, { variant: i, className: "account-address-card", "data-testid": "addressCard", children: u ? n(ia, {}) : S(ue, { children: [S("div", { className: "account-address-card__action", children: [c && (!B || _ != null && _.canDeleteAddress) ? n(fe, { type: "button", variant: "tertiary", onClick: L, "data-testid": "removeButton", "aria-label": Ua(o == null ? void 0 : o.defaultShipping, o == null ? void 0 : o.defaultBilling, v, "removeButton"), "aria-describedby": g, children: v.actionRemove }) : null, p && (!B || _ != null && _.canEditAddress || _ != null && _.canSetDefaultAddress) ? n(fe, { type: "button", variant: "tertiary", onClick: x, className: "account-address-card__action--editbutton", "data-testid": "editButton", "aria-label": Ua(o == null ? void 0 : o.defaultShipping, o == null ? void 0 : o.defaultBilling, v, "editButton"), "aria-describedby": g, children: v.actionEdit }) : null] }), n("div", { className: "account-address-card__description", id: g, children: e != null && e.AddressCard ? n(Ie, { name: "AddressCard", slot: e == null ? void 0 : e.AddressCard, context: { addressData: T } }) : n(ue, { children: T.map((P, h) => {
+    const E = P.label ? `${P.label}: ${P == null ? void 0 : P.value}` : P == null ? void 0 : P.value;
+    return n("p", { "data-testid": `${P.name}_${h}`, children: E }, h);
+  }) }) }), (o != null && o.defaultShipping || o != null && o.defaultBilling) && !t ? S("div", { className: "account-address-card__labels", children: [o != null && o.defaultShipping ? n(Qe, { label: b }) : null, o != null && o.defaultBilling ? n(Qe, { label: I }) : null] }) : null, t ? S("div", { className: "account-address-card__labels", children: [!z && o != null && o.defaultShipping ? n(Qe, { label: O }) : null, !N && o != null && o.defaultBilling ? n(Qe, { label: k }) : null] }) : null] }) });
+}, wr = (e) => H.createElement("svg", { id: "Icon_Add_Base", "data-name": "Icon \\u2013 Add \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, viewBox: "0 0 24 24", ...e }, H.createElement("g", { id: "Large" }, H.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), H.createElement("g", { id: "Add_icon", "data-name": "Add icon", transform: "translate(9.734 9.737)" }, H.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_579", "data-name": "Line 579", y2: 12.7, transform: "translate(2.216 -4.087)", fill: "none", stroke: "currentColor" }), H.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_580", "data-name": "Line 580", x2: 12.7, transform: "translate(-4.079 2.263)", fill: "none", stroke: "currentColor" })))), br = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { d: "M3.375 7.38672C3.09886 7.38672 2.875 7.61058 2.875 7.88672C2.875 8.16286 3.09886 8.38672 3.375 8.38672V7.38672ZM5.88409 8.38672C6.16023 8.38672 6.38409 8.16286 6.38409 7.88672C6.38409 7.61058 6.16023 7.38672 5.88409 7.38672V8.38672ZM3.375 11.1836C3.09886 11.1836 2.875 11.4075 2.875 11.6836C2.875 11.9597 3.09886 12.1836 3.375 12.1836V11.1836ZM5.88409 12.1836C6.16023 12.1836 6.38409 11.9597 6.38409 11.6836C6.38409 11.4075 6.16023 11.1836 5.88409 11.1836V12.1836ZM3.375 15.6133C3.09886 15.6133 2.875 15.8371 2.875 16.1133C2.875 16.3894 3.09886 16.6133 3.375 16.6133V15.6133ZM5.88409 16.6133C6.16023 16.6133 6.38409 16.3894 6.38409 16.1133C6.38409 15.8371 6.16023 15.6133 5.88409 15.6133V16.6133ZM8.52059 16.4182C8.51422 16.6942 8.73286 16.9232 9.00893 16.9296C9.285 16.9359 9.51396 16.7173 9.52032 16.4412L8.52059 16.4182ZM9.19302 14.8261L8.70612 14.7124C8.70434 14.72 8.70274 14.7277 8.70132 14.7354L9.19302 14.8261ZM11.2762 13.3887L11.4404 13.8611L11.4499 13.8576L11.2762 13.3887ZM12.3195 13.1013C12.4035 12.8382 12.2583 12.5569 11.9953 12.4729C11.7322 12.3889 11.4509 12.5341 11.3669 12.7971L12.3195 13.1013ZM15.7342 16.4412C15.7406 16.7173 15.9695 16.9359 16.2456 16.9296C16.5217 16.9232 16.7403 16.6942 16.734 16.4182L15.7342 16.4412ZM16.0615 14.8261L16.5532 14.7354C16.5518 14.7277 16.5502 14.72 16.5484 14.7124L16.0615 14.8261ZM13.9784 13.3887L13.8046 13.8577L13.8142 13.861L13.9784 13.3887ZM13.8877 12.7971C13.8037 12.5341 13.5223 12.3889 13.2593 12.4729C12.9962 12.5569 12.8511 12.8382 12.9351 13.1013L13.8877 12.7971ZM10.9023 10.418L11.4023 10.418V10.418H10.9023ZM11.2309 8.60993L11.6861 8.81678L11.6861 8.81678L11.2309 8.60993ZM12.0518 12.7684L11.7218 13.1441L11.7682 13.1848L11.823 13.213L12.0518 12.7684ZM13.202 12.7684L13.4308 13.213L13.4787 13.1884L13.5203 13.1541L13.202 12.7684ZM3.375 8.38672H5.88409V7.38672H3.375V8.38672ZM3.375 12.1836H5.88409V11.1836H3.375V12.1836ZM3.375 16.6133H5.88409V15.6133H3.375V16.6133ZM6.41058 2.375H18.844V1.375H6.41058V2.375ZM18.844 2.375C19.4866 2.375 20.125 2.99614 20.125 3.9225H21.125C21.125 2.57636 20.1627 1.375 18.844 1.375V2.375ZM20.125 3.9225V20.0775H21.125V3.9225H20.125ZM20.125 20.0775C20.125 20.9945 19.485 21.625 18.844 21.625V22.625C20.1643 22.625 21.125 21.4105 21.125 20.0775H20.125ZM18.844 21.625H6.41058V22.625H18.844V21.625ZM6.41058 21.625C5.76792 21.625 5.12955 21.0039 5.12955 20.0775H4.12955C4.12955 21.4236 5.09185 22.625 6.41058 22.625V21.625ZM5.12955 20.0775V3.9225H4.12955V20.0775H5.12955ZM5.12955 3.9225C5.12955 3.0055 5.76956 2.375 6.41058 2.375V1.375C5.0902 1.375 4.12955 2.5895 4.12955 3.9225H5.12955ZM9.52032 16.4412C9.53194 15.9373 9.59014 15.4295 9.68473 14.9168L8.70132 14.7354C8.59869 15.2917 8.53362 15.853 8.52059 16.4182L9.52032 16.4412ZM9.67993 14.9397C9.69157 14.8899 9.78099 14.7261 10.1128 14.496C10.4223 14.2813 10.8711 14.0589 11.4404 13.861L11.112 12.9165C10.4856 13.1343 9.94827 13.3931 9.54284 13.6743C9.15974 13.94 8.80542 14.2871 8.70612 14.7124L9.67993 14.9397ZM11.4499 13.8576C11.5852 13.8074 11.7547 13.7102 11.8933 13.6105C11.9656 13.5584 12.0441 13.4954 12.1133 13.4247C12.1723 13.3646 12.2709 13.2534 12.3195 13.1013L11.3669 12.7971C11.3809 12.7532 11.3985 12.7277 11.4022 12.7225C11.407 12.7157 11.4073 12.7164 11.3993 12.7246C11.3827 12.7416 11.3525 12.7676 11.3092 12.7988C11.2674 12.8288 11.222 12.8575 11.1805 12.8808C11.1363 12.9057 11.1089 12.9175 11.1024 12.9199L11.4499 13.8576ZM16.734 16.4182C16.7209 15.853 16.6559 15.2917 16.5532 14.7354L15.5698 14.9168C15.6644 15.4295 15.7226 15.9373 15.7342 16.4412L16.734 16.4182ZM16.5484 14.7124C16.4491 14.2871 16.0948 13.94 15.7117 13.6743C15.3063 13.3931 14.769 13.1343 14.1426 12.9165L13.8142 13.861C14.3834 14.0589 14.8322 14.2813 15.1417 14.496C15.4736 14.7261 15.563 14.8899 15.5746 14.9397L16.5484 14.7124ZM14.1521 12.9199C14.1456 12.9175 14.1183 12.9057 14.074 12.8808C14.0325 12.8575 13.9871 12.8288 13.9453 12.7988C13.9021 12.7676 13.8719 12.7416 13.8552 12.7246C13.8472 12.7164 13.8476 12.7157 13.8524 12.7225C13.856 12.7277 13.8736 12.7532 13.8877 12.7971L12.9351 13.1013C12.9836 13.2534 13.0823 13.3646 13.1412 13.4247C13.2105 13.4954 13.2889 13.5584 13.3612 13.6105C13.4999 13.7102 13.6694 13.8074 13.8046 13.8576L14.1521 12.9199ZM11.4023 10.418C11.4023 9.83385 11.4811 9.26803 11.6861 8.81678L10.7757 8.40309C10.4878 9.03666 10.4023 9.76284 10.4023 10.418H11.4023ZM11.6861 8.81678C11.8053 8.55448 12.0796 8.38672 12.5813 8.38672V7.38672C11.8704 7.38672 11.1213 7.6426 10.7757 8.40309L11.6861 8.81678ZM12.5813 8.38672C13.087 8.38672 13.4614 8.60522 13.5777 8.83539L14.4703 8.38448C14.1169 7.685 13.2884 7.38672 12.5813 7.38672V8.38672ZM13.5777 8.83539C13.7606 9.19738 13.8523 9.72518 13.8523 10.418H14.8523C14.8523 9.66433 14.757 8.95213 14.4703 8.38448L13.5777 8.83539ZM12.5813 12.4492C12.5364 12.4492 12.5158 12.4464 12.5087 12.4451C12.5046 12.4444 12.5042 12.4442 12.5008 12.4428C12.4922 12.4391 12.4782 12.4321 12.438 12.4096C12.4018 12.3893 12.3471 12.358 12.2805 12.3238L11.823 13.213C11.8698 13.2371 11.9055 13.2576 11.9494 13.2821C11.9893 13.3045 12.0449 13.3354 12.1079 13.3623C12.2569 13.426 12.403 13.4492 12.5813 13.4492V12.4492ZM12.3817 12.3927C11.8273 11.9058 11.4022 11.3083 11.4023 10.418L10.4023 10.4179C10.4022 11.6973 11.0412 12.5462 11.7218 13.1441L12.3817 12.3927ZM13.8523 10.418C13.8523 11.3319 13.4575 11.9093 12.8838 12.3828L13.5203 13.1541C14.2611 12.5427 14.8523 11.7035 14.8523 10.418H13.8523ZM12.9733 12.3238C12.7638 12.4316 12.717 12.4492 12.5813 12.4492V13.4492C12.9639 13.4492 13.1869 13.3385 13.4308 13.213L12.9733 12.3238Z", fill: "currentColor" })), yr = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M2.00718 5H22.1507C22.7047 5 23.1579 5.45323 23.1579 6.00718V7.51794C23.1579 7.51794 1.01007 7.58844 1 7.55823V6.00718C1 5.45323 1.45323 5 2.00718 5Z", stroke: "currentColor", strokeWidth: 1 }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M23.1579 9.78409V18.3451C23.1579 18.899 22.7047 19.3523 22.1507 19.3523H2.00718C1.45323 19.3523 1 18.899 1 18.3451V9.78409H23.1579Z", stroke: "currentColor", strokeWidth: 1 }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M3.01465 15.9682H8.40305", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round" }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M17.6192 17.5897C18.4535 17.5897 19.1299 16.9133 19.1299 16.0789C19.1299 15.2446 18.4535 14.5682 17.6192 14.5682C16.7848 14.5682 16.1084 15.2446 16.1084 16.0789C16.1084 16.9133 16.7848 17.5897 17.6192 17.5897Z", stroke: "currentColor", strokeWidth: 1 }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M19.8848 17.5897C20.7192 17.5897 21.3956 16.9133 21.3956 16.0789C21.3956 15.2446 20.7192 14.5682 19.8848 14.5682C19.0504 14.5682 18.374 15.2446 18.374 16.0789C18.374 16.9133 19.0504 17.5897 19.8848 17.5897Z", stroke: "currentColor", strokeWidth: 1 })), _r = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M0.75 12C0.75 5.78421 5.78421 0.75 12 0.75C18.2158 0.75 23.25 5.78421 23.25 12C23.25 18.2158 18.2158 23.25 12 23.25C5.78421 23.25 0.75 18.2158 0.75 12Z", stroke: "currentColor" }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M6.75 12.762L10.2385 15.75L17.25 9", stroke: "currentColor" })), ua = (e) => H.createElement("svg", { id: "Icon_Chevron_right_Base", "data-name": "Icon \\u2013 Chevron right \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, viewBox: "0 0 24 24", ...e }, H.createElement("g", { id: "Large" }, H.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), H.createElement("g", { id: "Chevron_right_icon", "data-name": "Chevron right icon" }, H.createElement("path", { vectorEffect: "non-scaling-stroke", id: "chevron", d: "M199.75,367.5l4.255,-4.255-4.255,-4.255", transform: "translate(-189.25 -351.0)", fill: "none", stroke: "currentColor" })))), Ar = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M18.3599 5.64001L5.62988 18.37", stroke: "currentColor" }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M18.3599 18.37L5.62988 5.64001", stroke: "currentColor" })), Cr = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { d: "M12.002 21L11.8275 21.4686C11.981 21.5257 12.1528 21.5041 12.2873 21.4106C12.4218 21.3172 12.502 21.1638 12.502 21H12.002ZM3.89502 17.9823H3.39502C3.39502 18.1912 3.52485 18.378 3.72059 18.4509L3.89502 17.9823ZM3.89502 8.06421L4.07193 7.59655C3.91831 7.53844 3.74595 7.55948 3.61082 7.65284C3.47568 7.74619 3.39502 7.89997 3.39502 8.06421H3.89502ZM12.0007 21H11.5007C11.5007 21.1638 11.5809 21.3172 11.7154 21.4106C11.8499 21.5041 12.0216 21.5257 12.1751 21.4686L12.0007 21ZM20.1076 17.9823L20.282 18.4509C20.4778 18.378 20.6076 18.1912 20.6076 17.9823H20.1076ZM20.1076 8.06421H20.6076C20.6076 7.89997 20.527 7.74619 20.3918 7.65284C20.2567 7.55948 20.0843 7.53844 19.9307 7.59655L20.1076 8.06421ZM12.0007 11.1311L11.8238 10.6634C11.6293 10.737 11.5007 10.9232 11.5007 11.1311H12.0007ZM20.2858 8.53191C20.5441 8.43421 20.6743 8.14562 20.5766 7.88734C20.4789 7.62906 20.1903 7.49889 19.932 7.5966L20.2858 8.53191ZM12.002 4.94826L12.1775 4.48008C12.0605 4.43623 11.9314 4.43775 11.8154 4.48436L12.002 4.94826ZM5.87955 6.87106C5.62334 6.97407 5.49915 7.26528 5.60217 7.52149C5.70518 7.77769 5.99639 7.90188 6.2526 7.79887L5.87955 6.87106ZM18.1932 7.80315C18.4518 7.90008 18.74 7.76904 18.8369 7.51047C18.9338 7.2519 18.8028 6.96371 18.5442 6.86678L18.1932 7.80315ZM12 4.94827L11.5879 5.23148C11.6812 5.36719 11.8353 5.44827 12 5.44827C12.1647 5.44827 12.3188 5.36719 12.4121 5.23148L12 4.94827ZM14.0263 2L14.2028 1.53218C13.9875 1.45097 13.7446 1.52717 13.6143 1.71679L14.0263 2ZM21.8421 4.94827L22.2673 5.2113C22.3459 5.08422 22.3636 4.92863 22.3154 4.78717C22.2673 4.64571 22.1584 4.53319 22.0186 4.48045L21.8421 4.94827ZM9.97368 2L10.3857 1.71679C10.2554 1.52717 10.0125 1.45097 9.79721 1.53218L9.97368 2ZM2.15789 4.94827L1.98142 4.48045C1.84161 4.53319 1.73271 4.64571 1.68456 4.78717C1.63641 4.92863 1.65406 5.08422 1.73267 5.2113L2.15789 4.94827ZM12 11.1256L11.6702 11.5014C11.8589 11.667 12.1411 11.667 12.3298 11.5014L12 11.1256ZM15.0395 8.45812L14.8732 7.98659C14.8131 8.00779 14.7576 8.04028 14.7097 8.08232L15.0395 8.45812ZM23 5.65024L23.3288 6.0269C23.5095 5.86916 23.5527 5.60532 23.4318 5.39817C23.3109 5.19102 23.0599 5.09893 22.8337 5.17871L23 5.65024ZM8.96053 8.45812L9.29034 8.08232C9.24244 8.04028 9.18695 8.00779 9.12685 7.98659L8.96053 8.45812ZM1 5.65024L1.16632 5.17871C0.940115 5.09893 0.689119 5.19102 0.568192 5.39817C0.447264 5.60532 0.49048 5.86916 0.671176 6.0269L1 5.65024ZM12.1764 20.5314L4.06945 17.5137L3.72059 18.4509L11.8275 21.4686L12.1764 20.5314ZM4.39502 17.9823V8.06421H3.39502V17.9823H4.39502ZM3.71811 8.53187L11.8251 11.5987L12.1789 10.6634L4.07193 7.59655L3.71811 8.53187ZM11.502 11.1311V21H12.502V11.1311H11.502ZM12.1751 21.4686L20.282 18.4509L19.9332 17.5137L11.8262 20.5314L12.1751 21.4686ZM20.6076 17.9823V8.06421H19.6076V17.9823H20.6076ZM19.9307 7.59655L11.8238 10.6634L12.1776 11.5987L20.2845 8.53187L19.9307 7.59655ZM11.5007 11.1311V21H12.5007V11.1311H11.5007ZM19.932 7.5966L11.8251 10.6634L12.1789 11.5987L20.2858 8.53191L19.932 7.5966ZM11.8154 4.48436L5.87955 6.87106L6.2526 7.79887L12.1885 5.41217L11.8154 4.48436ZM11.8265 5.41645L18.1932 7.80315L18.5442 6.86678L12.1775 4.48008L11.8265 5.41645ZM11.502 4.94826V11.1311H12.502V4.94826H11.502ZM12.4121 5.23148L14.4384 2.28321L13.6143 1.71679L11.5879 4.66507L12.4121 5.23148ZM13.8498 2.46782L21.6656 5.4161L22.0186 4.48045L14.2028 1.53218L13.8498 2.46782ZM21.4169 4.68525L20.5485 6.08919L21.3989 6.61524L22.2673 5.2113L21.4169 4.68525ZM12.4121 4.66507L10.3857 1.71679L9.56162 2.28321L11.5879 5.23148L12.4121 4.66507ZM9.79721 1.53218L1.98142 4.48045L2.33437 5.4161L10.1502 2.46782L9.79721 1.53218ZM1.73267 5.2113L2.60109 6.61524L3.45154 6.08919L2.58312 4.68525L1.73267 5.2113ZM12.3298 11.5014L15.3693 8.83392L14.7097 8.08232L11.6702 10.7498L12.3298 11.5014ZM15.2058 8.92965L23.1663 6.12177L22.8337 5.17871L14.8732 7.98659L15.2058 8.92965ZM22.6712 5.27358L19.7764 7.80067L20.4341 8.554L23.3288 6.0269L22.6712 5.27358ZM12.3298 10.7498L9.29034 8.08232L8.63072 8.83392L11.6702 11.5014L12.3298 10.7498ZM9.12685 7.98659L1.16632 5.17871L0.83368 6.12177L8.79421 8.92965L9.12685 7.98659ZM0.671176 6.0269L3.56591 8.554L4.22356 7.80067L1.32882 5.27358L0.671176 6.0269Z", fill: "currentColor" })), Br = (e) => H.createElement("svg", { id: "Icon_Search_Base", "data-name": "Icon \\u2013 Search \\u2013 Base", xmlns: "http://www.w3.org/2000/svg", width: 24, height: 24, fill: "none", viewBox: "0 0 24 24", ...e }, H.createElement("g", { id: "Large" }, H.createElement("rect", { id: "Placement_area", "data-name": "Placement area", width: 24, height: 24, fill: "#fff", opacity: 0 }), H.createElement("g", { id: "Search_icon", "data-name": "Search icon", transform: "translate(3.75 3.75)" }, H.createElement("circle", { vectorEffect: "non-scaling-stroke", id: "Ellipse_186", "data-name": "Ellipse 186", cx: 6, cy: 6, r: 6, fill: "none", stroke: "currentColor" }), H.createElement("line", { vectorEffect: "non-scaling-stroke", id: "Line_556", "data-name": "Line 556", x2: 6, y2: 6, transform: "translate(10.5 10.5)", fill: "none", stroke: "currentColor" })))), Lr = (e) => H.createElement("svg", { id: "Icon_Warning_Base", width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("g", { clipPath: "url(#clip0_841_1324)" }, H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M11.9949 2.30237L0.802734 21.6977H23.1977L11.9949 2.30237Z", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round", strokeLinejoin: "round" }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M12.4336 10.5504L12.3373 14.4766H11.6632L11.5669 10.5504V9.51273H12.4336V10.5504ZM11.5883 18.2636V17.2687H12.4229V18.2636H11.5883Z", stroke: "currentColor", strokeWidth: 1, strokeLinecap: "round", strokeLinejoin: "round" })), H.createElement("defs", null, H.createElement("clipPath", { id: "clip0_841_1324" }, H.createElement("rect", { width: 24, height: 21, fill: "white", transform: "translate(0 1.5)", strokeWidth: 1 })))), Sa = (e) => H.createElement("svg", { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", ...e }, H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M0.75 12C0.75 5.78421 5.78421 0.75 12 0.75C18.2158 0.75 23.25 5.78421 23.25 12C23.25 18.2158 18.2158 23.25 12 23.25C5.78421 23.25 0.75 18.2158 0.75 12Z", stroke: "currentColor" }), H.createElement("path", { vectorEffect: "non-scaling-stroke", d: "M11.75 5.88423V4.75H12.25V5.88423L12.0485 13.0713H11.9515L11.75 5.88423ZM11.7994 18.25V16.9868H12.2253V18.25H11.7994Z", stroke: "currentColor" })), qa = ({ selectable: e, className: t, addNewAddress: a, minifiedView: r, routeAddressesPage: i, isB2BFlow: s, permissions: l, loading: o }) => {
+  const u = r ? "minifiedView" : "fullSizeView", m = K({ viewAllAddressesButton: `Account.${u}.Addresses.viewAllAddressesButton`, addNewAddressButton: `Account.${u}.Addresses.addNewAddressButton`, differentAddressButton: `Account.${u}.Addresses.differentAddressButton`, noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses" }), c = e ? "span" : "button", p = e ? {} : { AriaRole: "button", type: "button" }, B = r && !a ? m.viewAllAddressesButton : m.addNewAddressButton, _ = e ? m.differentAddressButton : B;
+  return o ? n("div", { className: q(["account-actions-address", "account-actions-address--loading", t]), "data-testid": "addressActionsLoaderWrapper", children: n(vr, {}) }) : s && !(l != null && l.canCreateAddress) ? n("div", { className: q(["account-actions-address", "account-actions-address--no-permission", t]), "data-testid": "noPermissionMessage", children: n("span", { className: "account-actions-address__title", children: m.noPermissionCreateAddresses }) }) : S(c, { ...p, className: q(["account-actions-address", ["account-actions-address--viewall", r], ["account-actions-address--address", !r], ["account-actions-address--selectable", e], t]), "data-testid": "showRouteFullAddress", onClick: i, children: [n("span", { className: "account-actions-address__title", "data-testid": "addressActionsText", children: _ }), n(na, { source: r && !a ? ua : wr, size: "32" })] });
+}, xr = ({ minifiedView: e, keysSortOrder: t, addressData: a, open: r, submitLoading: i, onRemoveAddress: s, closeModal: l, isB2BFlow: o, permissions: u }) => {
+  const m = e ? "minifiedView" : "fullSizeView", c = K({ title: `Account.${m}.Addresses.removeAddressModal.title`, description: `Account.${m}.Addresses.removeAddressModal.description`, actionCancel: `Account.${m}.Addresses.removeAddressModal.actionCancel`, actionConfirm: `Account.${m}.Addresses.removeAddressModal.actionConfirm` });
   if (!r) return null;
   const p = i || o && !(u != null && u.canDeleteAddress);
-  return n(tt, { className: "account-address-modal--overlay", title: n("h3", { children: c.title }), size: "full", "data-testid": "addressModal", showCloseButton: !0, onClose: l, children: S("div", { className: "account-address-modal", children: [i ? n("div", { className: "account-address-modal__spinner", "data-testid": "progressSpinner", children: n(rt, { stroke: "4", size: "large" }) }) : null, n("p", { children: c.description }), a ? n(Ba, { minifiedView: e, addressData: a, keysSortOrder: t }) : null, S("div", { className: "account-address-modal__buttons", children: [n(fe, { type: "button", onClick: l, variant: "secondary", disabled: i, children: c.actionCancel }), n(fe, { disabled: p, onClick: s, children: c.actionConfirm })] })] }) });
-}, ca = ({ typeList: e, isEmpty: t, minifiedView: a, className: r }) => {
-  const i = a ? "minifiedView" : "fullSizeView", s = J({ addressesMessage: `Account.${i}.EmptyList.Addresses.message`, ordersListMessage: `Account.${i}.EmptyList.OrdersList.message`, paymentsMessage: `Account.${i}.EmptyList.Payments.message` }), l = _e(() => {
+  return n(nt, { className: "account-address-modal--overlay", title: n("h3", { children: c.title }), size: "full", "data-testid": "addressModal", showCloseButton: !0, onClose: l, children: S("div", { className: "account-address-modal", children: [i ? n("div", { className: "account-address-modal__spinner", "data-testid": "progressSpinner", children: n(it, { stroke: "4", size: "large" }) }) : null, n("p", { children: c.description }), a ? n(xa, { minifiedView: e, addressData: a, keysSortOrder: t }) : null, S("div", { className: "account-address-modal__buttons", children: [n(fe, { type: "button", onClick: l, variant: "secondary", disabled: i, children: c.actionCancel }), n(fe, { disabled: p, onClick: s, children: c.actionConfirm })] })] }) });
+}, pa = ({ typeList: e, isEmpty: t, minifiedView: a, className: r }) => {
+  const i = a ? "minifiedView" : "fullSizeView", s = K({ addressesMessage: `Account.${i}.EmptyList.Addresses.message`, ordersListMessage: `Account.${i}.EmptyList.OrdersList.message`, paymentsMessage: `Account.${i}.EmptyList.Payments.message` }), l = ye(() => {
     switch (e) {
       case "address":
-        return { icon: hr, text: n("p", { children: s.addressesMessage }) };
+        return { icon: br, text: n("p", { children: s.addressesMessage }) };
       case "orders":
-        return { icon: br, text: n("p", { children: s.ordersListMessage }) };
+        return { icon: Cr, text: n("p", { children: s.ordersListMessage }) };
       case "payments":
-        return { icon: fr, text: n("p", { children: s.paymentsMessage }) };
+        return { icon: yr, text: n("p", { children: s.paymentsMessage }) };
       default:
         return { icon: "", text: "" };
     }
   }, [e, s]);
-  return !t || !e || !l.text ? null : n(Qe, { className: U(["account-empty-list", a ? "account-empty-list--minified" : "", r]), message: l.text, icon: n(aa, { source: l.icon }), "data-testid": "emptyList" });
-}, Ua = { size: "32", stroke: "2" }, qa = ({ minifiedView: e, orderNumber: t, orderToken: a, routeOrdersList: r, routeOrderDetails: i }) => {
-  const s = e ? "minifiedView" : "fullSizeView", l = J({ viewAllOrdersButton: `Account.${s}.OrdersList.viewAllOrdersButton`, ariaLabelLink: `Account.${s}.OrdersList.ariaLabelLink` });
-  return r ? n("a", { className: U(["account-orders-list-action", ["account-orders-list-action--minifiedView", e]]), "data-testid": "ordersListActionButtonMinifiedView", href: r(), children: n(xe, { "data-testid": "ordersListActionMinifiedView", variant: "secondary", children: S("div", { className: "account-orders-list-action__card-wrapper", children: [n("p", { children: l.viewAllOrdersButton }), n(aa, { source: la, ...Ua })] }) }) }) : n("a", { "aria-label": `${l.ariaLabelLink} ${t ?? a}`, href: pa(i) ? i(t, a) : "#", className: "account-orders-list-action", "data-testid": "ordersListActionButton", children: n(aa, { source: la, ...Ua }) });
-}, Cr = () => {
-  const [e, t] = _(window.innerWidth < 768);
-  return W(() => {
+  return !t || !e || !l.text ? null : n(ta, { className: q(["account-empty-list", a ? "account-empty-list--minified" : "", r]), message: l.text, icon: n(na, { source: l.icon }), "data-testid": "emptyList" });
+}, ja = { size: "32", stroke: "2" }, Ga = ({ minifiedView: e, orderNumber: t, orderToken: a, routeOrdersList: r, routeOrderDetails: i }) => {
+  const s = e ? "minifiedView" : "fullSizeView", l = K({ viewAllOrdersButton: `Account.${s}.OrdersList.viewAllOrdersButton`, ariaLabelLink: `Account.${s}.OrdersList.ariaLabelLink` });
+  return r ? n("a", { className: q(["account-orders-list-action", ["account-orders-list-action--minifiedView", e]]), "data-testid": "ordersListActionButtonMinifiedView", href: r(), children: n(xe, { "data-testid": "ordersListActionMinifiedView", variant: "secondary", children: S("div", { className: "account-orders-list-action__card-wrapper", children: [n("p", { children: l.viewAllOrdersButton }), n(na, { source: ua, ...ja })] }) }) }) : n("a", { "aria-label": `${l.ariaLabelLink} ${t ?? a}`, href: ga(i) ? i(t, a) : "#", className: "account-orders-list-action", "data-testid": "ordersListActionButton", children: n(na, { source: ua, ...ja }) });
+}, Sr = () => {
+  const [e, t] = y(window.innerWidth < 768);
+  return J(() => {
     const a = () => {
       t(window.innerWidth < 768);
     };
@@ -238,58 +238,58 @@ const lr = { firstname: "given-name", middlename: "additional-name", lastname: "
       window.removeEventListener("resize", a);
     };
   }, []), e;
-}, Br = ({ placeholderImage: e, minifiedView: t, item: a, withThumbnails: r, children: i, slots: s, routeTracking: l, routeOrderProduct: o, routeReturnDetails: u, ...m }) => {
-  var c, p, B, y, g, w, v, f, A, C, b, V;
-  const d = t ? "minifiedView" : "fullSizeView", L = J({ orderNumber: `Account.${d}.OrdersList.OrdersListCard.orderNumber`, itemsAmount: `Account.${d}.OrdersList.OrdersListCard.itemsAmount`, carrier: `Account.${d}.OrdersList.OrdersListCard.carrier`, returnsText: `Account.${d}.OrdersList.OrdersListCard.returns`, deliveryDateText: `Account.${d}.OrdersList.OrdersListCard.orderDate`, placedByAdministrator: `Account.${d}.OrdersList.OrdersListCard.placedByAdministrator` }), x = Cr(), T = pa(o), O = _e(() => ((a == null ? void 0 : a.items) ?? []).map((k, Z) => {
-    var I, P;
-    const h = { title: (k == null ? void 0 : k.productName) ?? "", src: ((P = (I = k == null ? void 0 : k.product) == null ? void 0 : I.smallImage) == null ? void 0 : P.url) || e, alt: (k == null ? void 0 : k.productName) ?? "", width: 65, height: 65, loading: "eager" };
-    return n(Te, { name: "OrderItemImage", slot: s == null ? void 0 : s.OrderItemImage, context: { data: k, defaultImageProps: h }, children: T ? n("a", { href: (o == null ? void 0 : o(k)) ?? "", target: "_blank", rel: "noreferrer", children: n(Fa, { ...h }) }) : n(Fa, { ...h }) }, `${Z}_${k.id}`);
+}, Pr = ({ placeholderImage: e, minifiedView: t, item: a, withThumbnails: r, children: i, slots: s, routeTracking: l, routeOrderProduct: o, routeReturnDetails: u, ...m }) => {
+  var c, p, B, _, g, w, v, f, A, C, b, I;
+  const d = t ? "minifiedView" : "fullSizeView", L = K({ orderNumber: `Account.${d}.OrdersList.OrdersListCard.orderNumber`, itemsAmount: `Account.${d}.OrdersList.OrdersListCard.itemsAmount`, carrier: `Account.${d}.OrdersList.OrdersListCard.carrier`, returnsText: `Account.${d}.OrdersList.OrdersListCard.returns`, deliveryDateText: `Account.${d}.OrdersList.OrdersListCard.orderDate`, placedByAdministrator: `Account.${d}.OrdersList.OrdersListCard.placedByAdministrator` }), x = Sr(), T = ga(o), O = ye(() => ((a == null ? void 0 : a.items) ?? []).map((k, z) => {
+    var N, P;
+    const h = { title: (k == null ? void 0 : k.productName) ?? "", src: ((P = (N = k == null ? void 0 : k.product) == null ? void 0 : N.smallImage) == null ? void 0 : P.url) || e, alt: (k == null ? void 0 : k.productName) ?? "", width: 65, height: 65, loading: "eager" };
+    return n(Ie, { name: "OrderItemImage", slot: s == null ? void 0 : s.OrderItemImage, context: { data: k, defaultImageProps: h }, children: T ? n("a", { href: (o == null ? void 0 : o(k)) ?? "", target: "_blank", rel: "noreferrer", children: n($a, { ...h }) }) : n($a, { ...h }) }, `${z}_${k.id}`);
   }), [T, a.items, e, o, s == null ? void 0 : s.OrderItemImage]);
-  return S(xe, { variant: "secondary", ...m, className: U(["account-orders-list-card", ["account-orders-list-card--full", ((c = a == null ? void 0 : a.items) == null ? void 0 : c.length) > 6]]), children: [n("div", { className: "account-orders-list-card__content", children: s != null && s.OrdersListCard ? n(Te, { "data-testid": `ordersListCard${a.id}`, name: "OrdersListCard", slot: s == null ? void 0 : s.OrdersListCard, context: { orderHistoryListItem: a } }) : S(me, { children: [n("div", { children: a == null ? void 0 : a.status }), (a == null ? void 0 : a.adminAssistedOrder) > 0 && n("div", { children: L.placedByAdministrator }), s != null && s.OrdersListOrderTime ? n(Te, { "data-testid": `ordersListOrderTime${a.id}`, name: "OrdersListOrderTime", slot: s == null ? void 0 : s.OrdersListOrderTime, context: { deliveryDateText: L.deliveryDateText, orderDate: a == null ? void 0 : a.orderDate, orderTime: a == null ? void 0 : a.orderTime } }) : S("p", { children: [L.deliveryDateText, " ", a == null ? void 0 : a.orderDate] }), S("p", { children: [L.orderNumber, " ", a.number] }), (p = a == null ? void 0 : a.shipments) == null ? void 0 : p.map((k) => {
-    var Z;
-    return (Z = k == null ? void 0 : k.tracking) == null ? void 0 : Z.map((I) => {
-      const P = l == null ? void 0 : l(I);
-      return S("p", { "data-testid": I.number, children: [n("span", { children: `${L.carrier} ${I.carrier.toLocaleUpperCase()} ` }), P ? n("a", { href: P, target: "_blank", className: "account-orders-list-card__content--track_number", rel: "noreferrer", children: I.number }) : n("span", { className: "account-orders-list-card__content--track_number", children: I.number })] }, k.id);
+  return S(xe, { variant: "secondary", ...m, className: q(["account-orders-list-card", ["account-orders-list-card--full", ((c = a == null ? void 0 : a.items) == null ? void 0 : c.length) > 6]]), children: [n("div", { className: "account-orders-list-card__content", children: s != null && s.OrdersListCard ? n(Ie, { "data-testid": `ordersListCard${a.id}`, name: "OrdersListCard", slot: s == null ? void 0 : s.OrdersListCard, context: { orderHistoryListItem: a } }) : S(ue, { children: [n("div", { children: a == null ? void 0 : a.status }), (a == null ? void 0 : a.adminAssistedOrder) > 0 && n("div", { children: L.placedByAdministrator }), s != null && s.OrdersListOrderTime ? n(Ie, { "data-testid": `ordersListOrderTime${a.id}`, name: "OrdersListOrderTime", slot: s == null ? void 0 : s.OrdersListOrderTime, context: { deliveryDateText: L.deliveryDateText, orderDate: a == null ? void 0 : a.orderDate, orderTime: a == null ? void 0 : a.orderTime } }) : S("p", { children: [L.deliveryDateText, " ", a == null ? void 0 : a.orderDate] }), S("p", { children: [L.orderNumber, " ", a.number] }), (p = a == null ? void 0 : a.shipments) == null ? void 0 : p.map((k) => {
+    var z;
+    return (z = k == null ? void 0 : k.tracking) == null ? void 0 : z.map((N) => {
+      const P = l == null ? void 0 : l(N);
+      return S("p", { "data-testid": N.number, children: [n("span", { children: `${L.carrier} ${N.carrier.toLocaleUpperCase()} ` }), P ? n("a", { href: P, target: "_blank", className: "account-orders-list-card__content--track_number", rel: "noreferrer", children: N.number }) : n("span", { className: "account-orders-list-card__content--track_number", children: N.number })] }, k.id);
     });
-  }), a != null && a.returns && (B = a.returns) != null && B.length ? S("p", { "data-testid": a.number, children: [S("span", { children: [L.returnsText, " "] }), (y = a == null ? void 0 : a.returns) == null ? void 0 : y.map((k) => n("span", { "data-testid": k.number, children: S("a", { href: (u == null ? void 0 : u({ orderNumber: a.number, orderToken: a.token, returnNumber: k.number })) ?? "#", className: "account-orders-list-card__content--return_number", children: [k.number, " "] }) }, k.uid))] }, a.id) : null, n("p", { children: n(Bt, { amount: ((w = (g = a == null ? void 0 : a.total) == null ? void 0 : g.grandTotal) == null ? void 0 : w.value) ?? 0, currency: (f = (v = a == null ? void 0 : a.total) == null ? void 0 : v.grandTotal) == null ? void 0 : f.currency, weight: "normal", size: "medium" }) }), S("p", { "data-testid": "itemsAmount", children: [(A = a == null ? void 0 : a.items) != null && A.length ? (C = a == null ? void 0 : a.items) == null ? void 0 : C.reduce((k, Z) => {
-    const I = (Z == null ? void 0 : Z.quantityOrdered) || 0;
-    return k + I;
-  }, 0) : 0, " ", L.itemsAmount] }), (b = a == null ? void 0 : a.items) != null && b.length ? n("ul", { className: "account-orders-list-card__product-list", children: a.items.map((k, Z) => {
-    if (Z >= 0 && Z < 10) return S("li", { className: "account-orders-list-card__content--product-name", children: [S("span", { className: "account-orders-list-card__content--quantity", children: [(k == null ? void 0 : k.quantityOrdered) > 1 ? k == null ? void 0 : k.quantityOrdered : null, " "] }), k == null ? void 0 : k.productName.replaceAll("-", " ")] }, `${Z}_${k.id}`);
-    if (Z === 11) return n("li", { children: "..." }, "ellipsis");
-  }) }) : null] }) }), r && (V = a == null ? void 0 : a.items) != null && V.length ? n(Lt, { maxColumns: x ? 3 : 9, emptyGridContent: n(me, {}), className: U(["account-orders-list-card__images", ["account-orders-list-card__images-3", x]]), "data-testid": "ordersListCardImages", children: O }) : null, n("div", { className: "account-orders-list-card__actions", children: i })] });
-}, Lr = (e, t) => e || (t ? "checkout" : "addressBook"), xr = (e) => e === "addressBook", Sr = (e) => e === "checkout", Pr = (e, t) => !!e && !!t, kr = (e) => !!(e != null && e.canAccessAddressBook) && !!(e != null && e.canViewAddress), Ir = ({ isB2BCandidate: e, isCompanyAddressBookEnabled: t, enforceB2BPermissions: a, permissions: r, hasB2BContainerAccess: i }) => !!e && !!t && a && !(r != null && r.loading) && !i, Nr = ({ isB2BCandidate: e, isCompanyAddressBookEnabled: t, isB2BWithoutViewAccess: a }) => !!e && (t || a), Er = ({ isCheckoutContext: e, isB2BFlow: t, selectable: a, isCustomShippingAddressAllowed: r, selectShipping: i, selectBilling: s }) => e && !!t && !!a && (!!s && !i || !r), Vr = ({ b2bEnabled: e, customerTypeLoading: t }) => !!e && t, Dr = ({ isB2BCandidate: e, enforceB2BPermissions: t, permissionsLoading: a }) => e && t && !!a, Tr = (e) => e, Mr = ({ enforceB2BPermissions: e, hasB2BContainerAccess: t }) => e && !t, Fr = async (e, t) => {
+  }), a != null && a.returns && (B = a.returns) != null && B.length ? S("p", { "data-testid": a.number, children: [S("span", { children: [L.returnsText, " "] }), (_ = a == null ? void 0 : a.returns) == null ? void 0 : _.map((k) => n("span", { "data-testid": k.number, children: S("a", { href: (u == null ? void 0 : u({ orderNumber: a.number, orderToken: a.token, returnNumber: k.number })) ?? "#", className: "account-orders-list-card__content--return_number", children: [k.number, " "] }) }, k.uid))] }, a.id) : null, n("p", { children: n(St, { amount: ((w = (g = a == null ? void 0 : a.total) == null ? void 0 : g.grandTotal) == null ? void 0 : w.value) ?? 0, currency: (f = (v = a == null ? void 0 : a.total) == null ? void 0 : v.grandTotal) == null ? void 0 : f.currency, weight: "normal", size: "medium" }) }), S("p", { "data-testid": "itemsAmount", children: [(A = a == null ? void 0 : a.items) != null && A.length ? (C = a == null ? void 0 : a.items) == null ? void 0 : C.reduce((k, z) => {
+    const N = (z == null ? void 0 : z.quantityOrdered) || 0;
+    return k + N;
+  }, 0) : 0, " ", L.itemsAmount] }), (b = a == null ? void 0 : a.items) != null && b.length ? n("ul", { className: "account-orders-list-card__product-list", children: a.items.map((k, z) => {
+    if (z >= 0 && z < 10) return S("li", { className: "account-orders-list-card__content--product-name", children: [S("span", { className: "account-orders-list-card__content--quantity", children: [(k == null ? void 0 : k.quantityOrdered) > 1 ? k == null ? void 0 : k.quantityOrdered : null, " "] }), k == null ? void 0 : k.productName.replaceAll("-", " ")] }, `${z}_${k.id}`);
+    if (z === 11) return n("li", { children: "..." }, "ellipsis");
+  }) }) : null] }) }), r && (I = a == null ? void 0 : a.items) != null && I.length ? n(Pt, { maxColumns: x ? 3 : 9, emptyGridContent: n(ue, {}), className: q(["account-orders-list-card__images", ["account-orders-list-card__images-3", x]]), "data-testid": "ordersListCardImages", children: O }) : null, n("div", { className: "account-orders-list-card__actions", children: i })] });
+}, kr = (e, t) => e || (t ? "checkout" : "addressBook"), Nr = (e) => e === "addressBook", Er = (e) => e === "checkout", Ir = (e, t) => !!e && !!t, Vr = (e) => !!(e != null && e.canAccessAddressBook) && !!(e != null && e.canViewAddress), Tr = ({ isB2BCandidate: e, isCompanyAddressBookEnabled: t, enforceB2BPermissions: a, permissions: r, hasB2BContainerAccess: i }) => !!e && !!t && a && !(r != null && r.loading) && !i, Dr = ({ isB2BCandidate: e, isCompanyAddressBookEnabled: t, isB2BWithoutViewAccess: a }) => !!e && (t || a), Mr = ({ isCheckoutContext: e, isB2BFlow: t, selectable: a, isCustomShippingAddressAllowed: r, selectShipping: i, selectBilling: s }) => e && !!t && !!a && (!!s && !i || !r), Fr = ({ b2bEnabled: e, customerTypeLoading: t }) => !!e && t, Or = ({ isB2BCandidate: e, enforceB2BPermissions: t, permissionsLoading: a }) => e && t && !!a, $r = (e) => e, Rr = ({ enforceB2BPermissions: e, hasB2BContainerAccess: t }) => e && !t, Hr = async (e, t) => {
   if (t.length === 1) {
     const s = t[0], l = Object.values(s.region).every((o) => !!o) ? {} : { region: { ...s.region, regionId: 0 } };
-    return !!await Aa({ addressId: Number(s == null ? void 0 : s.id), defaultShipping: !1, defaultBilling: !1, ...l });
+    return !!await Ba({ addressId: Number(s == null ? void 0 : s.id), defaultShipping: !1, defaultBilling: !1, ...l });
   }
   const a = t.filter((s) => s.id !== e && (s.defaultBilling || s.defaultShipping) || s.id !== e), r = t[t.length - 1], i = a[0] || ((r == null ? void 0 : r.id) !== e ? r : null);
-  return !i || !i.id ? !1 : !!await Aa({ addressId: +i.id, defaultShipping: !0, defaultBilling: !0 });
-}, Or = ["firstname", "lastname", "city", "company", "country_code", "region", "region_code", "region_id", "telephone", "id", "vat_id", "postcode", "street", "street_multiline_2", "default_shipping", "default_billing", "fax", "prefix", "suffix", "middlename"], $r = ["email", "firstname", "lastname", "middlename", "gender", "dob", "prefix", "suffix", "fax"], xa = (e, t, a) => {
+  return !i || !i.id ? !1 : !!await Ba({ addressId: +i.id, defaultShipping: !0, defaultBilling: !0 });
+}, Zr = ["firstname", "lastname", "city", "company", "country_code", "region", "region_code", "region_id", "telephone", "id", "vat_id", "postcode", "street", "street_multiline_2", "default_shipping", "default_billing", "fax", "prefix", "suffix", "middlename"], zr = ["email", "firstname", "lastname", "middlename", "gender", "dob", "prefix", "suffix", "fax"], Pa = (e, t, a) => {
   if (t && a || !t && !a) return e;
   const r = e.slice();
   return t ? r.sort((i, s) => Number(s.defaultShipping) - Number(i.defaultShipping)) : r.sort((i, s) => Number(s.defaultBilling) - Number(i.defaultBilling));
 };
-var Ge = ((e) => (e.SHIPPING = "SHIPPING", e.BILLING = "BILLING", e))(Ge || {});
-const Rr = (e) => {
-  if ((e == null ? void 0 : e.addressType) === Ge.SHIPPING || (e == null ? void 0 : e.addressType) === Ge.BILLING) return e.addressType;
+var Ye = ((e) => (e.SHIPPING = "SHIPPING", e.BILLING = "BILLING", e))(Ye || {});
+const Ur = (e) => {
+  if ((e == null ? void 0 : e.addressType) === Ye.SHIPPING || (e == null ? void 0 : e.addressType) === Ye.BILLING) return e.addressType;
   const t = !!(e != null && e.defaultShipping), a = !!(e != null && e.defaultBilling);
-  if (t !== a) return t ? Ge.SHIPPING : Ge.BILLING;
-}, Hr = ({ addresses: e, isCheckoutContext: t, selectable: a, selectShipping: r, selectBilling: i }) => {
+  if (t !== a) return t ? Ye.SHIPPING : Ye.BILLING;
+}, qr = ({ addresses: e, isCheckoutContext: t, selectable: a, selectShipping: r, selectBilling: i }) => {
   if (!t || !a) return e;
   const s = !!(r && !i);
   if (!s && !(i && !r)) return e;
-  const l = s ? Ge.SHIPPING : Ge.BILLING;
-  return e.filter((o) => Rr(o) === l);
-}, Zr = (e = !0) => {
-  const [t, a] = _(e), [r, i] = _(!1);
-  return W(() => {
+  const l = s ? Ye.SHIPPING : Ye.BILLING;
+  return e.filter((o) => Ur(o) === l);
+}, jr = (e = !0) => {
+  const [t, a] = y(e), [r, i] = y(!1);
+  return J(() => {
     if (!e) {
       i(!1), a(!1);
       return;
     }
     let s = !0;
-    return a(!0), Nt().then((l) => {
+    return a(!0), Dt().then((l) => {
       s && i(l);
     }).catch((l) => {
       console.error("[Account][useCustomerType] Failed to resolve company context", l), s && i(!1);
@@ -299,25 +299,25 @@ const Rr = (e) => {
       s = !1;
     };
   }, [e]), { isB2BCustomer: r, loading: t };
-}, zr = (e = !0) => {
-  const [t, a] = _(e), [r, i] = _(ha());
-  return W(() => {
+}, Gr = (e = !0) => {
+  const [t, a] = y(e), [r, i] = y(va());
+  return J(() => {
     if (!e) {
-      i(ha()), a(!1);
+      i(va()), a(!1);
       return;
     }
     let s = !0;
-    return a(!0), Et().then((l) => {
+    return a(!0), Mt().then((l) => {
       s && i(l);
     }).catch((l) => {
-      console.error("[Account][useCompanyAddressPermissions] Failed to resolve role permissions", l), s && i(ha());
+      console.error("[Account][useCompanyAddressPermissions] Failed to resolve role permissions", l), s && i(va());
     }).finally(() => {
       s && a(!1);
     }), () => {
       s = !1;
     };
   }, [e]), { ...r, loading: t };
-}, Sa = (e) => e == null ? !0 : typeof e != "object" ? !1 : Object.keys(e).length === 0 || Object.values(e).every(Sa), Ur = (e) => {
+}, ka = (e) => e == null ? !0 : typeof e != "object" ? !1 : Object.keys(e).length === 0 || Object.values(e).every(ka), Wr = (e) => {
   const t = e == null ? void 0 : e.region;
   if (!t || typeof t != "object") return e;
   const a = { ...t }, r = a.regionId;
@@ -327,170 +327,179 @@ const Rr = (e) => {
     !i || !/^\d+$/.test(i) ? delete a.regionId : a.regionId = Number(i);
   } else typeof r == "number" && !Number.isFinite(r) && delete a.regionId;
   return { ...e, region: a };
-}, ja = ({ item: e, isCheckoutContext: t, selectable: a, isB2BFlow: r }) => {
-  const i = da(e);
+}, Wa = ({ item: e, isCheckoutContext: t, selectable: a, isB2BFlow: r }) => {
+  const i = ca(e);
   if (t && a && r) {
     const s = { ...i };
     s.id && (s.companyAddressId = s.id), delete s.id;
-    const l = Ur(s);
+    const l = Wr(s);
     return { selectedItem: e, data: l };
   }
   return { selectedItem: e, data: i };
-}, ct = 20, qr = ({ b2bEnabled: e, selectShipping: t, selectBilling: a, selectable: r, contextMode: i, defaultSelectAddressId: s, onAddressData: l, minifiedView: o, routeAddressesPage: u, onSuccess: m, pageSize: c }) => {
-  const p = typeof c == "number" && Number.isInteger(c) && c > 0 ? c : ct, { isB2BCustomer: B, loading: y } = Zr(!!e), g = zr(!!e), w = Pr(e, B), v = Lr(i, r), f = xr(v), A = Sr(v), C = !!r || A || !!o, [b, V] = _(""), [d, L] = _(!1), [x, T] = _(!1), [O, k] = _(!1), [Z, I] = _(!1), [P, h] = _(!1), [N, $] = _(""), [F, z] = _([]), [oe, Y] = _(1), [D, H] = _(1), [K, j] = _([]), [he, Ae] = _(!1), [Ne, ue] = _(!0), [Ce, Pe] = _(!1), [Me, ve] = _(!1), Ee = Re(0), Fe = C ? 1 : oe, Be = kr(g), qe = Ir({ isB2BCandidate: w, isCompanyAddressBookEnabled: he, enforceB2BPermissions: f, permissions: g, hasB2BContainerAccess: Be }), ne = Nr({ isB2BCandidate: w, isCompanyAddressBookEnabled: he, isB2BWithoutViewAccess: qe }), E = Er({ isCheckoutContext: A, isB2BFlow: ne, selectable: r, isCustomShippingAddressAllowed: Ne, selectShipping: t, selectBilling: a }), Q = M((G) => {
+}, pt = 20, Jr = ({ b2bEnabled: e, selectShipping: t, selectBilling: a, selectable: r, contextMode: i, defaultSelectAddressId: s, onAddressData: l, minifiedView: o, routeAddressesPage: u, onSuccess: m, pageSize: c }) => {
+  const p = typeof c == "number" && Number.isInteger(c) && c > 0 ? c : pt, { isB2BCustomer: B, loading: _ } = jr(!!e), g = Gr(!!e), w = Ir(e, B), v = kr(i, r), f = Nr(v), A = Er(v), C = !!r || A || !!o, [b, I] = y(""), [d, L] = y(!1), [x, T] = y(!1), [O, k] = y(!1), [z, N] = y(!1), [P, h] = y(!1), [E, $] = y(""), [F, U] = y([]), [se, X] = y(1), [V, Z] = y(1), [Q, j] = y([]), [ge, be] = y(!1), [Ee, de] = y(!0), [_e, ke] = y(!1), [Te, ve] = y(!1), [$e, De] = y(!1), Ae = Ve(!1), Re = Ve(0), Ce = C ? 1 : se, M = Vr(g), ne = Tr({ isB2BCandidate: w, isCompanyAddressBookEnabled: ge, enforceB2BPermissions: f, permissions: g, hasB2BContainerAccess: M }), R = Dr({ isB2BCandidate: w, isCompanyAddressBookEnabled: ge, isB2BWithoutViewAccess: ne }), ie = Mr({ isCheckoutContext: A, isB2BFlow: R, selectable: r, isCustomShippingAddressAllowed: Ee, selectShipping: t, selectBilling: a }), Ne = D((G) => {
     if (!G) return;
-    const ge = G.map(({ name: ae, orderNumber: te, label: re }) => ({ name: xt(ae), orderNumber: te, label: Or.includes(ae) ? null : re }));
-    j(ge);
-  }, []), q = M(async () => {
-    var G, ge, ae;
-    const te = Vr({ b2bEnabled: e, customerTypeLoading: y }), re = Dr({ isB2BCandidate: w, enforceB2BPermissions: f, permissionsLoading: g == null ? void 0 : g.loading });
-    if (te || re) {
-      Ee.current += 1, k(!0);
+    const me = G.map(({ name: W, orderNumber: ee, label: Le }) => ({ name: kt(W), orderNumber: ee, label: Zr.includes(W) ? null : Le }));
+    j(me);
+  }, []), Y = D(async () => {
+    var G, me, W;
+    const ee = Fr({ b2bEnabled: e, customerTypeLoading: _ }), Le = Or({ isB2BCandidate: w, enforceB2BPermissions: f, permissionsLoading: g == null ? void 0 : g.loading });
+    if (ee || Le) {
+      Re.current += 1, k(!0);
       return;
     }
-    const Ve = ++Ee.current, Ie = () => Ve !== Ee.current;
-    k(!0);
+    const He = ++Re.current, we = () => He !== Re.current;
+    k(!0), De(!1);
     try {
-      if (Tr(w)) try {
-        const ce = await St(C ? { fetchAll: !0 } : { pageSize: p, currentPage: Fe });
-        if (Ie()) return;
-        const de = !!(ce != null && ce.addressBookEnabled), Ue = !!(ce != null && ce.addressBookCustomShippingAddressEnabled);
-        if (Ae(de), ue(Ue), de) {
-          if (Mr({ enforceB2BPermissions: f, hasB2BContainerAccess: Be })) {
-            z([]), Pe(!1), ve(!1), H(1), Y(1);
+      if ($r(w)) try {
+        const re = await Nt(C ? { fetchAll: !0 } : { pageSize: p, currentPage: Ce });
+        if (we()) return;
+        const Ze = !!(re != null && re.addressBookEnabled), We = !!(re != null && re.addressBookCustomShippingAddressEnabled);
+        if (Ae.current = Ze, be(Ze), de(We), Ze) {
+          if (Rr({ enforceB2BPermissions: f, hasB2BContainerAccess: M })) {
+            U([]), ke(!1), ve(!1), Z(1), X(1);
             return;
           }
-          const na = await oa("shortRequest");
-          if (Ie()) return;
-          Q(na);
-          const ma = ((G = ce == null ? void 0 : ce.addresses) == null ? void 0 : G.items) ?? [], je = Hr({ addresses: ma, isCheckoutContext: A, selectable: r, selectShipping: t, selectBilling: a });
-          if (Pe((ce == null ? void 0 : ce.hasDefaultShippingAddress) ?? je.some((Se) => !!Se.defaultShipping)), ve((ce == null ? void 0 : ce.hasDefaultBillingAddress) ?? je.some((Se) => !!Se.defaultBilling)), o) {
-            const Se = je.filter((Ta) => !!Ta.defaultShipping || !!Ta.defaultBilling), ga = Se.length ? Se : je.slice(-1);
-            H(1), z(ga);
+          const ha = await la("shortRequest");
+          if (we()) return;
+          Ne(ha);
+          const bt = ((G = re == null ? void 0 : re.addresses) == null ? void 0 : G.items) ?? [], Je = qr({ addresses: bt, isCheckoutContext: A, selectable: r, selectShipping: t, selectBilling: a });
+          if (ke((re == null ? void 0 : re.hasDefaultShippingAddress) ?? Je.some((Pe) => !!Pe.defaultShipping)), ve((re == null ? void 0 : re.hasDefaultBillingAddress) ?? Je.some((Pe) => !!Pe.defaultBilling)), o) {
+            const Pe = Je.filter((Fa) => !!Fa.defaultShipping || !!Fa.defaultBilling), fa = Pe.length ? Pe : Je.slice(-1);
+            Z(1), U(fa);
           } else if (C) {
-            const Se = Math.max(1, Math.ceil(je.length / p));
-            H(Se), Y((ga) => Math.min(ga, Se)), z(je);
+            const Pe = Math.max(1, Math.ceil(Je.length / p));
+            Z(Pe), X((fa) => Math.min(fa, Pe)), U(Je);
           } else {
-            const Se = Math.max(1, ((ae = (ge = ce == null ? void 0 : ce.addresses) == null ? void 0 : ge.pageInfo) == null ? void 0 : ae.totalPages) ?? 1);
-            if (H(Se), Fe > Se) {
-              Y(Se);
+            const Pe = Math.max(1, ((W = (me = re == null ? void 0 : re.addresses) == null ? void 0 : me.pageInfo) == null ? void 0 : W.totalPages) ?? 1);
+            if (Z(Pe), Ce > Pe) {
+              X(Pe);
               return;
             }
-            z(je);
+            U(Je);
           }
           return;
         }
-      } catch {
-        if (Ie()) return;
-        Ae(!1), ue(!0);
+      } catch (re) {
+        if (we()) return;
+        if (Et(re) && re.addressBookEnabled) {
+          Ae.current = !0, be(!0), de(!!re.addressBookCustomShippingAddressEnabled), De(!0);
+          return;
+        }
+        if (Ae.current) {
+          De(!0);
+          return;
+        }
+        be(!1), de(!0);
       }
-      Ae(!1), ue(!0), Pe(!1), ve(!1), H(1), Y(1);
-      const [Le, De] = await Promise.all([oa("shortRequest"), Pt()]);
-      if (Ie()) return;
-      if (Q(Le), De) if (o) {
-        const ce = De.filter((Ue) => !!Ue.defaultShipping || !!Ue.defaultBilling), de = ce.length ? ce : De.slice(-1);
-        z(de);
-      } else z(De);
+      else Ae.current = !1;
+      be(!1), de(!0), ke(!1), ve(!1), Z(1), X(1);
+      const [ce, Me] = await Promise.all([la("shortRequest"), It()]);
+      if (we()) return;
+      if (Ne(ce), Me) if (o) {
+        const re = Me.filter((We) => !!We.defaultShipping || !!We.defaultBilling), Ze = re.length ? re : Me.slice(-1);
+        U(Ze);
+      } else U(Me);
     } catch {
     } finally {
-      Ie() || k(!1);
+      we() || k(!1);
     }
-  }, [e, y, o, w, A, r, t, a, f, Be, g == null ? void 0 : g.loading, Q, C, p, Fe]);
-  W(() => {
-    q();
-  }, [q]), W(() => {
+  }, [e, _, o, w, A, r, t, a, f, M, g == null ? void 0 : g.loading, Ne, C, p, Ce]);
+  J(() => {
+    Y();
+  }, [Y]), J(() => {
     var G;
-    const ge = () => {
-      V(""), h(!1), l == null || l({ data: {}, isDataValid: !1 });
+    const me = () => {
+      I(""), h(!1), l == null || l({ data: {}, isDataValid: !1 });
     };
     if (!F.length) {
-      E && ge();
+      ie && me();
       return;
     }
     if (s === 0) {
-      if (E) {
-        ge();
+      if (ie) {
+        me();
         return;
       }
-      h(!0), V("0");
+      h(!0), I("0");
       return;
     }
-    const ae = F.find((Le) => {
-      var De;
-      return typeof s == "string" ? Le.uid === s || ((De = Le.id) == null ? void 0 : De.toString()) === s : +Le.id === s;
-    }) || xa(F, t, a)[0], { selectedItem: te, data: re } = ja({ item: ae, isCheckoutContext: A, selectable: r, isB2BFlow: ne }), Ve = { data: re, isDataValid: !Sa(te) }, Ie = ((G = ae == null ? void 0 : ae.id) == null ? void 0 : G.toString()) || (ae == null ? void 0 : ae.uid) || "";
-    V(Ie), l == null || l(Ve);
-  }, [F, s, l, a, t, E, A, r, ne]), W(() => {
-    if (!ne || !r || !F.length || s === 0) return;
-    const G = xa(F, t, a), ge = G.findIndex((ae) => {
-      var te;
-      return typeof s == "string" ? ae.uid === s || ((te = ae.id) == null ? void 0 : te.toString()) === s : +ae.id === s;
+    const W = F.find((ce) => {
+      var Me;
+      return typeof s == "string" ? ce.uid === s || ((Me = ce.id) == null ? void 0 : Me.toString()) === s : +ce.id === s;
+    }) || Pa(F, t, a)[0], { selectedItem: ee, data: Le } = Wa({ item: W, isCheckoutContext: A, selectable: r, isB2BFlow: R }), He = { data: Le, isDataValid: !ka(ee) }, we = ((G = W == null ? void 0 : W.id) == null ? void 0 : G.toString()) || (W == null ? void 0 : W.uid) || "";
+    I(we), l == null || l(He);
+  }, [F, s, l, a, t, ie, A, r, R]), J(() => {
+    if (!R || !r || !F.length || s === 0) return;
+    const G = Pa(F, t, a), me = G.findIndex((W) => {
+      var ee;
+      return typeof s == "string" ? W.uid === s || ((ee = W.id) == null ? void 0 : ee.toString()) === s : +W.id === s;
     });
-    ge >= 0 ? Y(Math.floor(ge / p) + 1) : G.length > 0 && Y(1);
-  }, [F, s, t, a, r, ne, p]);
-  const ye = M((G) => {
+    me >= 0 ? X(Math.floor(me / p) + 1) : G.length > 0 && X(1);
+  }, [F, s, t, a, r, R, p]);
+  const le = D((G) => {
     $(G), h(!1);
-  }, []), Oe = M((G, ge) => {
-    const ae = (G == null ? void 0 : G.target).value;
-    if (E && ae === "0") return;
-    const te = (G == null ? void 0 : G.target).nextSibling;
-    V(ae);
-    const { data: re } = ja({ item: ge, isCheckoutContext: A, selectable: r, isB2BFlow: ne }), Ve = { data: re, isDataValid: !Sa(re) };
-    l == null || l(Ve), h(ae === "0"), te && (te.focus(), window.scrollBy(0, 100));
-  }, [l, E, A, r, ne]), ee = M(() => {
+  }, []), Se = D((G, me) => {
+    const W = (G == null ? void 0 : G.target).value;
+    if (ie && W === "0") return;
+    const ee = (G == null ? void 0 : G.target).nextSibling;
+    I(W);
+    const { data: Le } = Wa({ item: me, isCheckoutContext: A, selectable: r, isB2BFlow: R }), He = { data: Le, isDataValid: !ka(Le) };
+    l == null || l(He), h(W === "0"), ee && (ee.focus(), window.scrollBy(0, 100));
+  }, [l, ie, A, r, R]), Be = D(() => {
     T(!0);
-  }, []), ie = M(() => {
+  }, []), te = D(() => {
     $(""), T(!1), L(!1);
-  }, []), ke = M(() => {
+  }, []), ae = D(() => {
     L(!0);
-  }, []), we = M(async () => {
-    I(!0);
+  }, []), he = D(async () => {
+    N(!0);
     try {
-      if (ne) {
+      if (R) {
         if (!(g != null && g.canDeleteAddress)) return;
-        await kt(N);
-      } else await Fr(N, F), await It(+N);
-      ie(), ne && !C && oe > 1 && F.length === 1 ? Y((G) => Math.max(1, G - 1)) : await q();
+        await Vt(E);
+      } else await Hr(E, F), await Tt(+E);
+      te(), R && !C && se > 1 && F.length === 1 ? X((G) => Math.max(1, G - 1)) : await Y();
     } catch {
     } finally {
-      I(!1);
+      N(!1);
     }
-  }, [F, N, ie, q, ne, C, oe, g == null ? void 0 : g.canDeleteAddress]), se = M((G) => {
-    !Number.isInteger(G) || G < 1 || (Y(G), $(""), T(!1), h(!1));
-  }, []), X = M(() => {
+  }, [F, E, te, Y, R, C, se, g == null ? void 0 : g.canDeleteAddress]), pe = D((G) => {
+    !Number.isInteger(G) || G < 1 || (X(G), $(""), T(!1), r && b === "0" || h(!1));
+  }, [r, b]), qe = D(() => {
     h(!1);
-  }, []), pe = M(() => {
-    E || (pa(u) && o && !P ? window.location.href = u() : (h(!0), $("")));
-  }, [P, u, o, E]), be = M(async () => {
-    await q(), await (m == null ? void 0 : m());
-  }, [q, m]);
-  return { keysSortOrder: K, submitLoading: Z, isModalRendered: d, isFormRendered: x, loading: O, addNewAddress: P, addressesList: F, addressId: N, handleRenderForm: ee, handleRenderModal: ke, removeAddress: we, onCloseBtnClick: ie, setEditingAddressId: ye, closeNewAddressForm: X, redirectToAddressesRoute: pe, handleOnSuccess: be, handleSelectAddressOption: Oe, selectedAddressOption: b, permissions: g, isB2BFlow: ne, enforceB2BPermissions: f, isAddressSelectionLocked: E, currentPage: oe, totalPages: D, handlePageChange: se, useClientSidePagination: C, hasDefaultShippingAddress: ne ? Ce : F.some((G) => !!G.defaultShipping), hasDefaultBillingAddress: ne ? Me : F.some((G) => !!G.defaultBilling) };
-}, jr = Na(({ minifiedViewKey: e, hideActionFormButtons: t = !1, inputName: a, b2bEnabled: r, slots: i, title: s = "", headerLevel: l, addressFormTitle: o = "", defaultSelectAddressId: u = "", showFormLoader: m = !1, onAddressData: c, forwardFormRef: p, className: B, showSaveCheckBox: y = !1, saveCheckBoxValue: g = !1, selectShipping: w = !1, selectBilling: v = !1, selectable: f = !1, withHeader: A = !0, minifiedView: C = !1, withActionsInMinifiedView: b = !1, withActionsInFullSizeView: V = !0, inputsDefaultValueSet: d, showShippingCheckBox: L = !0, showBillingCheckBox: x = !0, shippingCheckBoxValue: T = !0, billingCheckBoxValue: O = !0, routeAddressesPage: k, onSubmit: Z, onSuccess: I, onError: P, fieldIdPrefix: h, contextMode: N, pageSize: $ }) => {
-  const F = J({ containerTitle: `Account.${e}.Addresses.containerTitle`, differentAddressButton: `Account.${e}.Addresses.differentAddressButton`, differentAddressFormTitle: `Account.${e}.Addresses.differentAddressFormTitle`, editAddressFormTitle: `Account.${e}.Addresses.editAddressFormTitle`, viewAllAddressesButton: `Account.${e}.Addresses.viewAllAddressesButton`, newAddressFormTitle: `Account.${e}.Addresses.newAddressFormTitle`, loading: "Account.Addresses.loading", loaded: "Account.Addresses.loaded" }), { keysSortOrder: z, submitLoading: oe, isModalRendered: Y, isFormRendered: D, loading: H, addNewAddress: K, addressesList: j, addressId: he, handleRenderForm: Ae, handleRenderModal: Ne, removeAddress: ue, onCloseBtnClick: Ce, handleOnSuccess: Pe, setEditingAddressId: Me, closeNewAddressForm: ve, redirectToAddressesRoute: Ee, handleSelectAddressOption: Fe, selectedAddressOption: Be, isAddressSelectionLocked: qe, permissions: ne, isB2BFlow: E, enforceB2BPermissions: Q, currentPage: q = 1, totalPages: ye = 1, handlePageChange: Oe, useClientSidePagination: ee = !1, hasDefaultShippingAddress: ie, hasDefaultBillingAddress: ke } = qr({ b2bEnabled: r, defaultSelectAddressId: u, minifiedView: C, routeAddressesPage: k, onSuccess: I, onAddressData: c, selectShipping: w, selectBilling: v, selectable: f, contextMode: N, pageSize: $ }), we = typeof $ == "number" && Number.isInteger($) && $ > 0 ? $ : ct, se = !H && !C && ye > 1 && !!Oe, X = Q !== !1, pe = !!E && X, be = s || F.containerTitle, G = ie ?? j.some((te) => !!te.defaultShipping), ge = ke ?? j.some((te) => !!te.defaultBilling);
-  let ae = null;
+  }, []), Ge = D(() => {
+    ie || (ga(u) && o && !P ? window.location.href = u() : (h(!0), $("")));
+  }, [P, u, o, ie]), je = D(async () => {
+    await Y(), await (m == null ? void 0 : m());
+  }, [Y, m]);
+  return { keysSortOrder: Q, submitLoading: z, isModalRendered: d, isFormRendered: x, loading: O, addNewAddress: P, addressesList: F, addressId: E, handleRenderForm: Be, handleRenderModal: ae, removeAddress: he, onCloseBtnClick: te, setEditingAddressId: le, closeNewAddressForm: qe, redirectToAddressesRoute: Ge, handleOnSuccess: je, handleSelectAddressOption: Se, selectedAddressOption: b, permissions: g, isB2BFlow: R, enforceB2BPermissions: f, isAddressSelectionLocked: ie, currentPage: se, totalPages: V, handlePageChange: pe, useClientSidePagination: C, addressBookError: $e, retryGetAddressesList: Y, hasDefaultShippingAddress: R ? _e : F.some((G) => !!G.defaultShipping), hasDefaultBillingAddress: R ? Te : F.some((G) => !!G.defaultBilling) };
+}, Yr = Va(({ minifiedViewKey: e, hideActionFormButtons: t = !1, inputName: a, b2bEnabled: r, slots: i, title: s = "", headerLevel: l, addressFormTitle: o = "", defaultSelectAddressId: u = "", showFormLoader: m = !1, onAddressData: c, forwardFormRef: p, className: B, showSaveCheckBox: _ = !1, saveCheckBoxValue: g = !1, selectShipping: w = !1, selectBilling: v = !1, selectable: f = !1, withHeader: A = !0, minifiedView: C = !1, withActionsInMinifiedView: b = !1, withActionsInFullSizeView: I = !0, inputsDefaultValueSet: d, showShippingCheckBox: L = !0, showBillingCheckBox: x = !0, shippingCheckBoxValue: T = !0, billingCheckBoxValue: O = !0, routeAddressesPage: k, onSubmit: z, onSuccess: N, onError: P, fieldIdPrefix: h, contextMode: E, pageSize: $ }) => {
+  const F = K({ containerTitle: `Account.${e}.Addresses.containerTitle`, differentAddressButton: `Account.${e}.Addresses.differentAddressButton`, differentAddressFormTitle: `Account.${e}.Addresses.differentAddressFormTitle`, editAddressFormTitle: `Account.${e}.Addresses.editAddressFormTitle`, viewAllAddressesButton: `Account.${e}.Addresses.viewAllAddressesButton`, newAddressFormTitle: `Account.${e}.Addresses.newAddressFormTitle`, loading: "Account.Addresses.loading", loaded: "Account.Addresses.loaded", loadError: "Account.Addresses.loadError", retry: "Account.Addresses.retry" }), { keysSortOrder: U, submitLoading: se, isModalRendered: X, isFormRendered: V, loading: Z, addNewAddress: Q, addressesList: j, addressId: ge, handleRenderForm: be, handleRenderModal: Ee, removeAddress: de, onCloseBtnClick: _e, handleOnSuccess: ke, setEditingAddressId: Te, closeNewAddressForm: ve, redirectToAddressesRoute: $e, handleSelectAddressOption: De, selectedAddressOption: Ae, isAddressSelectionLocked: Re, permissions: Ce, isB2BFlow: M, enforceB2BPermissions: ne, currentPage: R = 1, totalPages: ie = 1, handlePageChange: Ne, useClientSidePagination: Y = !1, addressBookError: le = !1, retryGetAddressesList: Se, hasDefaultShippingAddress: Be, hasDefaultBillingAddress: te } = Jr({ b2bEnabled: r, defaultSelectAddressId: u, minifiedView: C, routeAddressesPage: k, onSuccess: N, onAddressData: c, selectShipping: w, selectBilling: v, selectable: f, contextMode: E, pageSize: $ }), ae = typeof $ == "number" && Number.isInteger($) && $ > 0 ? $ : pt, he = !Z && !C && ie > 1 && !!Ne, pe = ne !== !1, qe = !!M && pe, Ge = s || F.containerTitle, je = Be ?? j.some((W) => !!W.defaultShipping), G = te ?? j.some((W) => !!W.defaultBilling);
+  let me = null;
   if (f) {
-    const te = xa(j, w, v) || [];
-    let re;
-    K && !qe ? re = n("div", { className: U(["account-addresses-form__footer__wrapper", ["account-addresses-form__footer__wrapper-show", K]]), children: n(Ke, { slots: i, hideActionFormButtons: t, fieldIdPrefix: h, formName: a, showFormLoader: m, isOpen: K, forwardFormRef: p, showSaveCheckBox: y, saveCheckBoxValue: g, shippingCheckBoxValue: T, billingCheckBoxValue: O, addressesFormTitle: o || F.differentAddressFormTitle, inputsDefaultValueSet: d, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: G, hasDefaultBillingAddress: ge, onCloseBtnClick: ve, onChange: c, onError: P, onSubmit: Z, onSuccess: Pe, isB2BFlow: E, enforceB2BPermissions: X, permissions: ne }) }) : te.length && !qe ? re = n(za, { selectable: f, minifiedView: C, addNewAddress: K, routeAddressesPage: Ee, isB2BFlow: pe, permissions: ne, loading: H }) : re = null;
-    const Ve = `generalLabel_${be.replace(/\s+/g, "")}`, Ie = ye > 1 ? te.slice((q - 1) * we, q * we) : te;
-    ae = S(me, { children: [S("div", { className: "account-addresses-wrapper--select-view", role: "radiogroup", "aria-labelledby": Ve, children: [n("span", { id: Ve, style: "display: none;", children: be }), Ie.map((Le, De) => {
-      var ce;
-      const de = ((ce = Le.id) == null ? void 0 : ce.toString()) || Le.uid, Ue = `${a}_${de}`, na = `${Ue}_label`;
-      return S(Oa, { children: [n("input", { "data-testid": `radio-${De + 1}`, type: "radio", name: a, id: Ue, value: de, checked: Be === de, onChange: (ma) => Fe(ma, Le), "aria-labelledby": `${Ve} ${na}` }), n("label", { id: na, htmlFor: Ue, className: "account-addresses-wrapper__label", children: n(Ba, { slots: i, selectable: f, selectShipping: w, selectBilling: v, minifiedView: C, addressData: Le, keysSortOrder: z, loading: H }) })] }, de);
-    }), re && S("div", { className: "account-addresses-wrapper__footer-section", children: [n("input", { "aria-label": F.differentAddressButton, "data-testid": "radio-0", type: "radio", name: a, id: `${a}_addressActions`, value: "0", checked: Be === "0", onChange: (Le) => Fe(Le, {}), tabindex: re ? 0 : -1 }), n("label", { htmlFor: `${a}_addressActions`, className: "account-addresses-wrapper__label", children: re })] })] }), se && n("div", { className: "account-addresses__pagination", children: n(ea, { currentPage: q, totalPages: ye, onChange: Oe }) })] });
+    const W = Pa(j, w, v) || [];
+    let ee;
+    Q && !Re ? ee = n("div", { className: q(["account-addresses-form__footer__wrapper", ["account-addresses-form__footer__wrapper-show", Q]]), children: n(ea, { slots: i, hideActionFormButtons: t, fieldIdPrefix: h, formName: a, showFormLoader: m, isOpen: Q, forwardFormRef: p, showSaveCheckBox: _, saveCheckBoxValue: g, shippingCheckBoxValue: T, billingCheckBoxValue: O, addressesFormTitle: o || F.differentAddressFormTitle, inputsDefaultValueSet: d, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: je, hasDefaultBillingAddress: G, onCloseBtnClick: ve, onChange: c, onError: P, onSubmit: z, onSuccess: ke, isB2BFlow: M, enforceB2BPermissions: pe, permissions: Ce }) }) : W.length && !Re ? ee = n(qa, { selectable: f, minifiedView: C, addNewAddress: Q, routeAddressesPage: $e, isB2BFlow: qe, permissions: Ce, loading: Z }) : ee = null;
+    const Le = `generalLabel_${Ge.replace(/\s+/g, "")}`, He = ie > 1 ? W.slice((R - 1) * ae, R * ae) : W;
+    me = S(ue, { children: [S("div", { className: "account-addresses-wrapper--select-view", role: "radiogroup", "aria-labelledby": Le, children: [n("span", { id: Le, style: "display: none;", children: Ge }), He.map((we, ce) => {
+      var Me;
+      const re = ((Me = we.id) == null ? void 0 : Me.toString()) || we.uid, Ze = `${a}_${re}`, We = `${Ze}_label`;
+      return S(Ra, { children: [n("input", { "data-testid": `radio-${ce + 1}`, type: "radio", name: a, id: Ze, value: re, checked: Ae === re, onChange: (ha) => De(ha, we), "aria-labelledby": `${Le} ${We}` }), n("label", { id: We, htmlFor: Ze, className: "account-addresses-wrapper__label", children: n(xa, { slots: i, selectable: f, selectShipping: w, selectBilling: v, minifiedView: C, addressData: we, keysSortOrder: U, loading: Z }) })] }, re);
+    }), ee && S("div", { className: "account-addresses-wrapper__footer-section", children: [n("input", { "aria-label": F.differentAddressButton, "data-testid": "radio-0", type: "radio", name: a, id: `${a}_addressActions`, value: "0", checked: Ae === "0", onChange: (we) => De(we, {}), tabindex: ee ? 0 : -1 }), n("label", { htmlFor: `${a}_addressActions`, className: "account-addresses-wrapper__label", children: ee })] })] }), he && n("div", { className: "account-addresses__pagination", children: n(ra, { currentPage: R, totalPages: ie, onChange: Ne }) })] });
   } else {
-    const te = ee && ye > 1 ? j.slice((q - 1) * we, q * we) : j;
-    ae = S(me, { children: [te.map((re) => n(Oa, { children: he === re.id && D ? n(xe, { variant: "secondary", style: { marginBottom: 20 }, children: n(Ke, { slots: i, fieldIdPrefix: h, isOpen: he === re.id && D, addressFormId: he, inputsDefaultValueSet: re, addressesFormTitle: F.editAddressFormTitle, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: G, hasDefaultBillingAddress: ge, shippingCheckBoxValue: T, billingCheckBoxValue: O, forwardFormRef: p, onCloseBtnClick: Ce, onChange: c, onError: P, onSubmit: Z, onSuccess: Pe, isB2BFlow: E, enforceB2BPermissions: X, permissions: ne }) }) : n(Ba, { slots: i, minifiedView: C, addressData: re, keysSortOrder: z, loading: H, setAddressId: Me, handleRenderModal: C && b || !C && V ? Ne : void 0, handleRenderForm: C && b || !C && V ? Ae : void 0, isB2BFlow: pe, permissions: ne }, re.id) }, re.id)), se && n("div", { className: "account-addresses__pagination", children: n(ea, { currentPage: q, totalPages: ye, onChange: Oe }) }), n("div", { className: "account-addresses__footer", children: K ? n(xe, { variant: "secondary", children: n(Ke, { slots: i, fieldIdPrefix: h, isOpen: K, addressesFormTitle: F.newAddressFormTitle, inputsDefaultValueSet: d, showShippingCheckBox: !!(j != null && j.length), showBillingCheckBox: !!(j != null && j.length), hasDefaultShippingAddress: G, hasDefaultBillingAddress: ge, shippingCheckBoxValue: T, billingCheckBoxValue: O, forwardFormRef: p, onChange: c, onCloseBtnClick: ve, onError: P, onSubmit: Z, onSuccess: Pe, isB2BFlow: E, enforceB2BPermissions: X, permissions: ne }) }) : n(za, { minifiedView: C, addNewAddress: K, routeAddressesPage: Ee, isB2BFlow: pe, permissions: ne, loading: H }) })] });
+    const W = Y && ie > 1 ? j.slice((R - 1) * ae, R * ae) : j;
+    me = S(ue, { children: [W.map((ee) => n(Ra, { children: ge === ee.id && V ? n(xe, { variant: "secondary", style: { marginBottom: 20 }, children: n(ea, { slots: i, fieldIdPrefix: h, isOpen: ge === ee.id && V, addressFormId: ge, inputsDefaultValueSet: ee, addressesFormTitle: F.editAddressFormTitle, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: je, hasDefaultBillingAddress: G, shippingCheckBoxValue: T, billingCheckBoxValue: O, forwardFormRef: p, onCloseBtnClick: _e, onChange: c, onError: P, onSubmit: z, onSuccess: ke, isB2BFlow: M, enforceB2BPermissions: pe, permissions: Ce }) }) : n(xa, { slots: i, minifiedView: C, addressData: ee, keysSortOrder: U, loading: Z, setAddressId: Te, handleRenderModal: C && b || !C && I ? Ee : void 0, handleRenderForm: C && b || !C && I ? be : void 0, isB2BFlow: qe, permissions: Ce }, ee.id) }, ee.id)), he && n("div", { className: "account-addresses__pagination", children: n(ra, { currentPage: R, totalPages: ie, onChange: Ne }) }), n("div", { className: "account-addresses__footer", children: Q ? n(xe, { variant: "secondary", children: n(ea, { slots: i, fieldIdPrefix: h, isOpen: Q, addressesFormTitle: F.newAddressFormTitle, inputsDefaultValueSet: d, showShippingCheckBox: !!(j != null && j.length), showBillingCheckBox: !!(j != null && j.length), hasDefaultShippingAddress: je, hasDefaultBillingAddress: G, shippingCheckBoxValue: T, billingCheckBoxValue: O, forwardFormRef: p, onChange: c, onCloseBtnClick: ve, onError: P, onSubmit: z, onSuccess: ke, isB2BFlow: M, enforceB2BPermissions: pe, permissions: Ce }) }) : n(qa, { minifiedView: C, addNewAddress: Q, routeAddressesPage: $e, isB2BFlow: qe, permissions: Ce, loading: Z }) })] });
   }
-  return S("div", { children: [A ? n(Ze, { title: be, divider: !C, className: U(["account-addresses-header-title", ["account-addresses-header", C]]), level: l ?? (C ? 2 : 1) }) : null, S("div", { className: U(["account-addresses-wrapper", B]), "data-testid": "addressesIdWrapper", children: [n(Ar, { minifiedView: C, addressData: j == null ? void 0 : j.find((te) => te.id === he), keysSortOrder: z, submitLoading: oe, open: Y, closeModal: Ce, onRemoveAddress: ue, isB2BFlow: pe, permissions: ne }), n(et, { message: H ? F.loading : F.loaded }), H ? n(ta, { testId: "addressSkeletonLoader", withCard: !1 }) : f ? qe ? n(ca, { isEmpty: !(j != null && j.length), typeList: "address", minifiedView: C }) : n(Ke, { slots: i, hideActionFormButtons: t, fieldIdPrefix: h, formName: a, isOpen: !(j != null && j.length), forwardFormRef: p, showSaveCheckBox: y, saveCheckBoxValue: g, shippingCheckBoxValue: T, billingCheckBoxValue: O, inputsDefaultValueSet: d, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: G, hasDefaultBillingAddress: ge, onChange: c, onCloseBtnClick: ve, onError: P, onSubmit: Z, onSuccess: Pe, isB2BFlow: E, enforceB2BPermissions: X, permissions: ne }) : n(ca, { isEmpty: !(j != null && j.length), typeList: "address", minifiedView: C }), ae] })] });
-}), ra = { entityType: "CUSTOMER_ADDRESS", isUnique: !1, options: [], multilineCount: 0, validateRules: [], defaultValue: !1, fieldType: $e.BOOLEAN, className: "", required: !1, orderNumber: 90, isHidden: !1 }, Gr = { entityType: "CUSTOMER_ADDRESS", isUnique: !1, options: [], multilineCount: 0, validateRules: [], defaultValue: "", fieldType: $e.TEXT, className: "", required: !1, orderNumber: 50, isHidden: !1 }, Wr = { ...ra, label: "Set as default shipping address", name: "default_shipping", id: "default_shipping", code: "default_shipping", customUpperCode: "defaultShipping" }, Jr = { ...ra, label: "Set as default billing address", name: "default_billing", id: "default_billing", code: "default_billing", customUpperCode: "defaultBilling" }, Yr = { ...ra, label: "Shipping Address", name: "address_type_shipping", id: "address_type_shipping", code: "address_type_shipping", customUpperCode: "addressTypeShipping", orderNumber: 90 }, Kr = { ...ra, label: "Billing Address", name: "address_type_billing", id: "address_type_billing", code: "address_type_billing", customUpperCode: "addressTypeBilling", orderNumber: 91 }, Xr = { ...ra, label: "Set as default address", name: "is_default", id: "is_default", code: "is_default", customUpperCode: "isDefault", orderNumber: 92 }, Qr = { ...Gr, label: "Nickname", name: "nickname", id: "nickname", code: "nickname", customUpperCode: "nickname" }, en = (e, t) => t == null ? void 0 : t.map((a) => {
+  return S("div", { children: [A ? n(Ue, { title: Ge, divider: !C, className: q(["account-addresses-header-title", ["account-addresses-header", C]]), level: l ?? (C ? 2 : 1) }) : null, S("div", { className: q(["account-addresses-wrapper", B]), "data-testid": "addressesIdWrapper", children: [n(xr, { minifiedView: C, addressData: j == null ? void 0 : j.find((W) => W.id === ge), keysSortOrder: U, submitLoading: se, open: X, closeModal: _e, onRemoveAddress: de, isB2BFlow: qe, permissions: Ce }), n(tt, { message: Z ? F.loading : F.loaded }), Z ? n(ia, { testId: "addressSkeletonLoader", withCard: !1 }) : le ? n(Oe, { "data-testid": "companyAddressBookErrorAlert", type: "error", variant: "secondary", heading: F.loadError, additionalActions: Se ? [{ label: F.retry, onClick: Se }] : void 0 }) : f ? Re ? n(pa, { isEmpty: !(j != null && j.length), typeList: "address", minifiedView: C }) : n(ea, { slots: i, hideActionFormButtons: t, fieldIdPrefix: h, formName: a, isOpen: !(j != null && j.length), forwardFormRef: p, showSaveCheckBox: _, saveCheckBoxValue: g, shippingCheckBoxValue: T, billingCheckBoxValue: O, inputsDefaultValueSet: d, showShippingCheckBox: L, showBillingCheckBox: x, hasDefaultShippingAddress: je, hasDefaultBillingAddress: G, onChange: c, onCloseBtnClick: ve, onError: P, onSubmit: z, onSuccess: ke, isB2BFlow: M, enforceB2BPermissions: pe, permissions: Ce }) : n(pa, { isEmpty: !(j != null && j.length), typeList: "address", minifiedView: C }), me] })] });
+}), sa = { entityType: "CUSTOMER_ADDRESS", isUnique: !1, options: [], multilineCount: 0, validateRules: [], defaultValue: !1, fieldType: Fe.BOOLEAN, className: "", required: !1, orderNumber: 90, isHidden: !1 }, Kr = { entityType: "CUSTOMER_ADDRESS", isUnique: !1, options: [], multilineCount: 0, validateRules: [], defaultValue: "", fieldType: Fe.TEXT, className: "", required: !1, orderNumber: 50, isHidden: !1 }, Xr = { ...sa, label: "Set as default shipping address", name: "default_shipping", id: "default_shipping", code: "default_shipping", customUpperCode: "defaultShipping" }, Qr = { ...sa, label: "Set as default billing address", name: "default_billing", id: "default_billing", code: "default_billing", customUpperCode: "defaultBilling" }, en = { ...sa, label: "Shipping Address", name: "address_type_shipping", id: "address_type_shipping", code: "address_type_shipping", customUpperCode: "addressTypeShipping", orderNumber: 90 }, an = { ...sa, label: "Billing Address", name: "address_type_billing", id: "address_type_billing", code: "address_type_billing", customUpperCode: "addressTypeBilling", orderNumber: 91 }, tn = { ...sa, label: "Set as default address", name: "is_default", id: "is_default", code: "is_default", customUpperCode: "isDefault", orderNumber: 92 }, rn = { ...Kr, label: "Nickname", name: "nickname", id: "nickname", code: "nickname", customUpperCode: "nickname" }, nn = (e, t) => t == null ? void 0 : t.map((a) => {
   const r = { ...e, firstName: e.firstname ?? e.firstName, lastName: e.lastname ?? e.lastName, middleName: e.middlename ?? e.middleName }, i = JSON.parse(JSON.stringify(a));
   if (Object.hasOwn(r, a.customUpperCode)) {
     const s = r[a.customUpperCode];
     a.customUpperCode === "region" && typeof s == "object" ? i.defaultValue = s.regionCode && s.regionId ? `${s.regionCode},${s.regionId}` : s.region ?? s.regionCode : i.defaultValue = s;
   }
   return i;
-}), Pa = (e) => {
+}), Na = (e) => {
   if (!e) return null;
   const t = new FormData(e);
   if (e.querySelectorAll('input[type="checkbox"]').forEach((a) => {
@@ -500,20 +509,20 @@ const Rr = (e) => {
     if (a && typeof a[Symbol.iterator] == "function") return JSON.parse(JSON.stringify(Object.fromEntries(a))) || {};
   }
   return {};
-}, an = ({ fields: e, addressId: t, countryOptions: a, disableField: r, regionOptions: i, isRequiredRegion: s, isRequiredPostCode: l, keepDefaultCheckBoxesOnEdit: o }) => e.filter((u) => !(t && !o && (u.customUpperCode === "defaultShipping" || u.customUpperCode === "defaultBilling") && u.defaultValue)).map((u) => u.customUpperCode === "countryCode" ? { ...u, options: a, disabled: r } : u.customUpperCode === "postcode" ? { ...u, required: l } : u.customUpperCode === "region" ? { ...u, options: i, required: s, disabled: r } : u), ka = (e, t = "address") => {
+}, sn = ({ fields: e, addressId: t, countryOptions: a, disableField: r, regionOptions: i, isRequiredRegion: s, isRequiredPostCode: l, keepDefaultCheckBoxesOnEdit: o }) => e.filter((u) => !(t && !o && (u.customUpperCode === "defaultShipping" || u.customUpperCode === "defaultBilling") && u.defaultValue)).map((u) => u.customUpperCode === "countryCode" ? { ...u, options: a, disabled: r } : u.customUpperCode === "postcode" ? { ...u, required: l } : u.customUpperCode === "region" ? { ...u, options: i, required: s, disabled: r } : u), Ea = (e, t = "address") => {
   const a = t === "address" ? ["region", "city", "company", "countryCode", "countryId", "addressType", "addressTypeShipping", "addressTypeBilling", "isDefault", "defaultBilling", "defaultShipping", "fax", "firstName", "lastName", "nickname", "middleName", "postcode", "prefix", "street", "suffix", "telephone", "vatId", "addressId"] : ["email", "firstName", "lastName", "middleName", "gender", "dob", "prefix", "suffix", "fax"], r = {}, i = [];
   return Object.keys(e).forEach((s) => {
-    a.includes(s) ? r[s] = e[s] : i.push({ attribute_code: it(s), value: e[s] });
+    a.includes(s) ? r[s] = e[s] : i.push({ attribute_code: ot(s), value: e[s] });
   }), i.length > 0 && (r.custom_attributesV2 = i), r;
-}, Ga = (e) => {
+}, Ja = (e) => {
   const t = ["street", "streetMultiline_1", "streetMultiline_2"], a = ["on", "off", "true", "false"], r = [], i = {};
-  for (const y in e) {
-    const g = e[y];
-    a.includes(g) && (i[y] = dt(g)), t.includes(y) && r.push(g);
+  for (const _ in e) {
+    const g = e[_];
+    a.includes(g) && (i[_] = ct(g)), t.includes(_) && r.push(g);
   }
   const { street: s, streetMultiline_2: l, streetMultiline_1: o, region: u, ...m } = e, [c, p] = u ? u.split(",") : [void 0, void 0], B = p && c ? { regionId: +p, regionCode: c } : { region: c };
-  return ka({ ...m, ...i, region: { ...B }, street: r });
-}, tn = (e, t) => {
+  return Ea({ ...m, ...i, region: { ...B }, street: r });
+}, on = (e, t) => {
   const a = {};
   for (const r in e) if (Object.prototype.hasOwnProperty.call(e, r)) {
     const i = e[r];
@@ -525,132 +534,132 @@ const Rr = (e) => {
     })) : a[r] = i;
   }
   return a;
-}, rn = (e, t) => !!e && t !== !1, nn = ({ isB2BFlow: e, shouldEnforceB2BPermissions: t, permissions: a }) => !!e && !t && (a == null ? void 0 : a.loading) === !1 && (a == null ? void 0 : a.canCreateAddress) === !1, ut = (e, t) => {
+}, dn = (e, t) => !!e && t !== !1, ln = ({ isB2BFlow: e, shouldEnforceB2BPermissions: t, permissions: a }) => !!e && !t && (a == null ? void 0 : a.loading) === !1 && (a == null ? void 0 : a.canCreateAddress) === !1, mt = (e, t) => {
   const a = !!t.addressTypeShipping && !!t.addressTypeBilling;
   return !!e && (a || !!t.defaultShipping && !!t.defaultBilling);
-}, sn = (e, t) => e && !t, Wa = ({ requestPayload: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => (typeof e.isDefault == "boolean" ? e.isDefault : !!e.defaultShipping || !!e.defaultBilling) && (!t || !!a), on = ({ isTemporaryCheckoutAddressMode: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => !e && (!t || !!a), Ja = ({ requestPayload: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => {
-  if (!sn(t, a)) return e;
+}, cn = (e, t) => e && !t, Ya = ({ requestPayload: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => (typeof e.isDefault == "boolean" ? e.isDefault : !!e.defaultShipping || !!e.defaultBilling) && (!t || !!a), un = ({ isTemporaryCheckoutAddressMode: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => !e && (!t || !!a), Ka = ({ requestPayload: e, shouldEnforceB2BPermissions: t, canSetDefaultAddress: a }) => {
+  if (!cn(t, a)) return e;
   const r = { ...e };
   return delete r.defaultShipping, delete r.defaultBilling, delete r.isDefault, r;
-}, dn = ({ shouldEnforceB2BPermissions: e, canEditAddress: t, isB2BFlow: a, requestPayload: r }) => {
+}, pn = ({ shouldEnforceB2BPermissions: e, canEditAddress: t, isB2BFlow: a, requestPayload: r }) => {
   if (e && !t) return "noPermissionEditAddresses";
-  if (ut(a, r)) return "companyAddressSingleDefaultType";
-}, ln = ({ shouldEnforceB2BPermissions: e, canCreateAddress: t, isB2BFlow: a, requestPayload: r }) => {
+  if (mt(a, r)) return "companyAddressSingleDefaultType";
+}, mn = ({ shouldEnforceB2BPermissions: e, canCreateAddress: t, isB2BFlow: a, requestPayload: r }) => {
   if (e && !t) return "noPermissionCreateAddresses";
-  if (ut(a, r)) return "companyAddressSingleDefaultType";
-}, wa = (e) => e instanceof Error && e.message ? e.message : typeof e == "string" && e.trim() ? e : "Unknown error", cn = ({ showShippingCheckBox: e, showBillingCheckBox: t, shippingCheckBoxValue: a, billingCheckBoxValue: r }) => ({ showShipping: !!e, showBilling: !!t, shippingDefaultValue: a ?? !1, billingDefaultValue: r ?? !1 }), un = { none: { showShipping: !0, showBilling: !0, shippingDefaultValue: !1, billingDefaultValue: !1 }, shippingOnly: { showShipping: !1, showBilling: !0, shippingDefaultValue: !1, billingDefaultValue: !0 }, billingOnly: { showShipping: !0, showBilling: !1, shippingDefaultValue: !0, billingDefaultValue: !1 }, both: { showShipping: !1, showBilling: !1, shippingDefaultValue: !1, billingDefaultValue: !1 } }, pn = ({ hasDefaultShippingAddress: e, hasDefaultBillingAddress: t }) => {
+  if (mt(a, r)) return "companyAddressSingleDefaultType";
+}, ya = (e) => e instanceof Error && e.message ? e.message : typeof e == "string" && e.trim() ? e : "Unknown error", gn = ({ showShippingCheckBox: e, showBillingCheckBox: t, shippingCheckBoxValue: a, billingCheckBoxValue: r }) => ({ showShipping: !!e, showBilling: !!t, shippingDefaultValue: a ?? !1, billingDefaultValue: r ?? !1 }), hn = { none: { showShipping: !0, showBilling: !0, shippingDefaultValue: !1, billingDefaultValue: !1 }, shippingOnly: { showShipping: !1, showBilling: !0, shippingDefaultValue: !1, billingDefaultValue: !0 }, billingOnly: { showShipping: !0, showBilling: !1, shippingDefaultValue: !0, billingDefaultValue: !1 }, both: { showShipping: !1, showBilling: !1, shippingDefaultValue: !1, billingDefaultValue: !1 } }, fn = ({ hasDefaultShippingAddress: e, hasDefaultBillingAddress: t }) => {
   const a = !!e, r = !!t;
   let i = "none";
-  return a && r ? i = "both" : a ? i = "shippingOnly" : r && (i = "billingOnly"), un[i];
-}, mn = ({ isB2BFlow: e, showShippingCheckBox: t, showBillingCheckBox: a, shippingCheckBoxValue: r, billingCheckBoxValue: i, addressId: s, hasDefaultShippingAddress: l, hasDefaultBillingAddress: o }) => {
-  const u = cn({ showShippingCheckBox: t, showBillingCheckBox: a, shippingCheckBoxValue: r, billingCheckBoxValue: i });
-  return !e || !!s ? u : pn({ hasDefaultShippingAddress: l, hasDefaultBillingAddress: o });
-}, gn = (e, t) => e && Object.keys(e).length > 0 ? e : t && Object.keys(t).length > 0 ? t : {}, Ya = (e) => (e == null ? void 0 : e.name) === "nickname" || (e == null ? void 0 : e.code) === "nickname" || (e == null ? void 0 : e.customUpperCode) === "nickname", hn = ({ showFormLoader: e, showSaveCheckBox: t, saveCheckBoxValue: a, addressFormId: r, billingCheckBoxValue: i, shippingCheckBoxValue: s, showShippingCheckBox: l, showBillingCheckBox: o, hasDefaultShippingAddress: u, hasDefaultBillingAddress: m, inputsDefaultValueSet: c, onCloseBtnClick: p, onSuccess: B, onError: y, formName: g, isB2BFlow: w, enforceB2BPermissions: v, permissions: f }) => {
-  const A = J({ noPermissionEditAddresses: "Account.AddressForm.notifications.noPermissionEditAddresses", noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses", companyAddressSingleDefaultType: "Account.AddressForm.notifications.companyAddressSingleDefaultType", b2bShippingTypeLabel: "Account.AddressForm.formText.b2bShippingTypeLabel", b2bBillingTypeLabel: "Account.AddressForm.formText.b2bBillingTypeLabel", b2bIsDefaultLabel: "Account.AddressForm.formText.b2bIsDefaultLabel", b2bIsDefaultShippingLabel: "Account.AddressForm.formText.b2bIsDefaultShippingLabel", b2bIsDefaultBillingLabel: "Account.AddressForm.formText.b2bIsDefaultBillingLabel" }), C = rn(w, v), b = nn({ isB2BFlow: w, shouldEnforceB2BPermissions: C, permissions: f }), [V, d] = _({ text: "", type: "success" }), [L, x] = _(e ?? !1), [T, O] = _(r || ""), [k, Z] = _([]), [I, P] = _(null), [h, N] = _(() => {
-    var E, Q;
-    const q = sessionStorage.getItem(`${g}_addressData`);
+  return a && r ? i = "both" : a ? i = "shippingOnly" : r && (i = "billingOnly"), hn[i];
+}, vn = ({ isB2BFlow: e, showShippingCheckBox: t, showBillingCheckBox: a, shippingCheckBoxValue: r, billingCheckBoxValue: i, addressId: s, hasDefaultShippingAddress: l, hasDefaultBillingAddress: o }) => {
+  const u = gn({ showShippingCheckBox: t, showBillingCheckBox: a, shippingCheckBoxValue: r, billingCheckBoxValue: i });
+  return !e || !!s ? u : fn({ hasDefaultShippingAddress: l, hasDefaultBillingAddress: o });
+}, wn = (e, t) => e && Object.keys(e).length > 0 ? e : t && Object.keys(t).length > 0 ? t : {}, Xa = (e) => (e == null ? void 0 : e.name) === "nickname" || (e == null ? void 0 : e.code) === "nickname" || (e == null ? void 0 : e.customUpperCode) === "nickname", bn = ({ showFormLoader: e, showSaveCheckBox: t, saveCheckBoxValue: a, addressFormId: r, billingCheckBoxValue: i, shippingCheckBoxValue: s, showShippingCheckBox: l, showBillingCheckBox: o, hasDefaultShippingAddress: u, hasDefaultBillingAddress: m, inputsDefaultValueSet: c, onCloseBtnClick: p, onSuccess: B, onError: _, formName: g, isB2BFlow: w, enforceB2BPermissions: v, permissions: f }) => {
+  const A = K({ noPermissionEditAddresses: "Account.AddressForm.notifications.noPermissionEditAddresses", noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses", companyAddressSingleDefaultType: "Account.AddressForm.notifications.companyAddressSingleDefaultType", b2bShippingTypeLabel: "Account.AddressForm.formText.b2bShippingTypeLabel", b2bBillingTypeLabel: "Account.AddressForm.formText.b2bBillingTypeLabel", b2bIsDefaultLabel: "Account.AddressForm.formText.b2bIsDefaultLabel", b2bIsDefaultShippingLabel: "Account.AddressForm.formText.b2bIsDefaultShippingLabel", b2bIsDefaultBillingLabel: "Account.AddressForm.formText.b2bIsDefaultBillingLabel" }), C = dn(w, v), b = ln({ isB2BFlow: w, shouldEnforceB2BPermissions: C, permissions: f }), [I, d] = y({ text: "", type: "success" }), [L, x] = y(e ?? !1), [T, O] = y(r || ""), [k, z] = y([]), [N, P] = y(null), [h, E] = y(() => {
+    var M, ne;
+    const R = sessionStorage.getItem(`${g}_addressData`);
     try {
-      return q ? { countryCode: (Q = (E = JSON.parse(q)) == null ? void 0 : E.data) == null ? void 0 : Q.countryCode } : c;
+      return R ? { countryCode: (ne = (M = JSON.parse(R)) == null ? void 0 : M.data) == null ? void 0 : ne.countryCode } : c;
     } catch {
       return sessionStorage.removeItem(`${g}_addressData`), c;
     }
-  }), [$, F] = _(!1), [z, oe] = _(() => {
-    var E, Q;
-    const q = sessionStorage.getItem(`${g}_addressData`);
-    return q ? (Q = (E = JSON.parse(q)) == null ? void 0 : E.data) == null ? void 0 : Q.saveAddressBook : a;
-  }), Y = !C || !!(f != null && f.canEditAddress), D = !C || !!(f != null && f.canSetDefaultAddress), H = !!(w && T), K = H && C && !Y && D, j = H && C && Y && !D, he = M((E) => {
-    oe(E.target.checked);
+  }), [$, F] = y(!1), [U, se] = y(() => {
+    var M, ne;
+    const R = sessionStorage.getItem(`${g}_addressData`);
+    return R ? (ne = (M = JSON.parse(R)) == null ? void 0 : M.data) == null ? void 0 : ne.saveAddressBook : a;
+  }), X = !C || !!(f != null && f.canEditAddress), V = !C || !!(f != null && f.canSetDefaultAddress), Z = !!(w && T), Q = Z && C && !X && V, j = Z && C && X && !V, ge = D((M) => {
+    se(M.target.checked);
   }, []);
-  W(() => {
+  J(() => {
     typeof e > "u" || x(e);
-  }, [e]), W(() => {
-    oa(T ? "customer_address_edit" : "customer_register_address").then((E) => {
-      Z(E);
+  }, [e]), J(() => {
+    la(T ? "customer_address_edit" : "customer_register_address").then((M) => {
+      z(M);
     });
-  }, [T]), W(() => {
-    F(!0), Vt().then(({ availableCountries: E, countriesWithRequiredRegion: Q, optionalZipCountries: q }) => {
-      P({ availableCountries: E, countriesWithRequiredRegion: Q, optionalZipCountries: q }), F(!1);
+  }, [T]), J(() => {
+    F(!0), Ft().then(({ availableCountries: M, countriesWithRequiredRegion: ne, optionalZipCountries: R }) => {
+      P({ availableCountries: M, countriesWithRequiredRegion: ne, optionalZipCountries: R }), F(!1);
     });
   }, []);
-  const Ae = _e(() => (I == null ? void 0 : I.availableCountries) || [], [I]), Ne = _e(() => !(h != null && h.countryCode) || !I ? !1 : I.countriesWithRequiredRegion.includes(h.countryCode), [h == null ? void 0 : h.countryCode, I]), ue = _e(() => !(h != null && h.countryCode) || !I ? !0 : !I.optionalZipCountries.includes(h.countryCode), [h == null ? void 0 : h.countryCode, I]), Ce = _e(() => {
-    var E;
-    if (!(h != null && h.countryCode) || !I) return [];
-    const Q = I.availableCountries.find((q) => q.value === h.countryCode);
-    return ((E = Q == null ? void 0 : Q.availableRegions) == null ? void 0 : E.map((q) => ({ text: q.name, value: `${q.code},${q.id}` }))) || [];
-  }, [h == null ? void 0 : h.countryCode, I]), Pe = M(() => {
+  const be = ye(() => (N == null ? void 0 : N.availableCountries) || [], [N]), Ee = ye(() => !(h != null && h.countryCode) || !N ? !1 : N.countriesWithRequiredRegion.includes(h.countryCode), [h == null ? void 0 : h.countryCode, N]), de = ye(() => !(h != null && h.countryCode) || !N ? !0 : !N.optionalZipCountries.includes(h.countryCode), [h == null ? void 0 : h.countryCode, N]), _e = ye(() => {
+    var M;
+    if (!(h != null && h.countryCode) || !N) return [];
+    const ne = N.availableCountries.find((R) => R.value === h.countryCode);
+    return ((M = ne == null ? void 0 : ne.availableRegions) == null ? void 0 : M.map((R) => ({ text: R.name, value: `${R.code},${R.id}` }))) || [];
+  }, [h == null ? void 0 : h.countryCode, N]), ke = D(() => {
     d({ text: "", type: "success" }), p == null || p();
-  }, [p]), Me = M((E) => E.addressType === "BILLING" ? "BILLING" : E.addressType === "SHIPPING" ? "SHIPPING" : E.addressTypeBilling && !E.addressTypeShipping ? "BILLING" : E.addressTypeShipping && !E.addressTypeBilling ? "SHIPPING" : E.defaultBilling && !E.defaultShipping ? "BILLING" : E.defaultShipping && !E.defaultBilling ? "SHIPPING" : (c == null ? void 0 : c.addressType) ?? "SHIPPING", [c == null ? void 0 : c.addressType]), ve = M((E) => typeof E.isDefault == "boolean" ? E.isDefault : typeof E.defaultShipping == "boolean" || typeof E.defaultBilling == "boolean" ? !!(E.defaultShipping || E.defaultBilling) : !!(c != null && c.defaultShipping || c != null && c.defaultBilling), [c == null ? void 0 : c.defaultBilling, c == null ? void 0 : c.defaultShipping]), Ee = M(async (E, Q) => {
-    var q, ye;
-    if (!Q) return null;
-    const Oe = Pa(E.target), ee = { ...Ga(Oe) }, ie = c == null ? void 0 : c.addressType;
+  }, [p]), Te = D((M) => M.addressType === "BILLING" ? "BILLING" : M.addressType === "SHIPPING" ? "SHIPPING" : M.addressTypeBilling && !M.addressTypeShipping ? "BILLING" : M.addressTypeShipping && !M.addressTypeBilling ? "SHIPPING" : M.defaultBilling && !M.defaultShipping ? "BILLING" : M.defaultShipping && !M.defaultBilling ? "SHIPPING" : (c == null ? void 0 : c.addressType) ?? "SHIPPING", [c == null ? void 0 : c.addressType]), ve = D((M) => typeof M.isDefault == "boolean" ? M.isDefault : typeof M.defaultShipping == "boolean" || typeof M.defaultBilling == "boolean" ? !!(M.defaultShipping || M.defaultBilling) : !!(c != null && c.defaultShipping || c != null && c.defaultBilling), [c == null ? void 0 : c.defaultBilling, c == null ? void 0 : c.defaultShipping]), $e = D(async (M, ne) => {
+    var R, ie;
+    if (!ne) return null;
+    const Ne = Na(M.target), Y = { ...Ja(Ne) }, le = c == null ? void 0 : c.addressType;
     if (w) {
-      const X = Me(ee), pe = ve(ee), be = H && ie ? ie : X;
-      ee.addressType = be, ee.addressTypeShipping = be === "SHIPPING", ee.addressTypeBilling = be === "BILLING", ee.isDefault = pe, ee.defaultShipping = be === "SHIPPING" ? pe : !1, ee.defaultBilling = be === "BILLING" ? pe : !1;
+      const ae = Te(Y), he = ve(Y), pe = Z && le ? le : ae;
+      Y.addressType = pe, Y.addressTypeShipping = pe === "SHIPPING", Y.addressTypeBilling = pe === "BILLING", Y.isDefault = he, Y.defaultShipping = pe === "SHIPPING" ? he : !1, Y.defaultBilling = pe === "BILLING" ? he : !1;
     }
-    if (w && K) {
+    if (w && Q) {
       x(!0);
       try {
-        ee.isDefault && await fa(T), B == null || B(), p == null || p(), (q = E == null ? void 0 : E.target) == null || q.reset();
-      } catch (X) {
-        const pe = wa(X);
-        d((be) => ({ ...be, text: pe, type: "error" })), y == null || y(pe);
+        Y.isDefault && await wa(T), B == null || B(), p == null || p(), (R = M == null ? void 0 : M.target) == null || R.reset();
+      } catch (ae) {
+        const he = ya(ae);
+        d((pe) => ({ ...pe, text: he, type: "error" })), _ == null || _(he);
       } finally {
         x(!1);
       }
       return null;
     }
-    const ke = dn({ shouldEnforceB2BPermissions: C, canEditAddress: f == null ? void 0 : f.canEditAddress, isB2BFlow: w, requestPayload: ee });
-    if (ke) return d((X) => ({ ...X, text: A[ke], type: "warning" })), null;
+    const Se = pn({ shouldEnforceB2BPermissions: C, canEditAddress: f == null ? void 0 : f.canEditAddress, isB2BFlow: w, requestPayload: Y });
+    if (Se) return d((ae) => ({ ...ae, text: A[Se], type: "warning" })), null;
     x(!0);
-    const we = Ja({ requestPayload: ee, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }), se = w ? { ...we, isDefault: ve(ee) } : we;
+    const Be = Ka({ requestPayload: Y, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }), te = w ? { ...Be, isDefault: ve(Y) } : Be;
     try {
       if (w) {
-        const X = Wa({ requestPayload: ee, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress });
-        await Dt(T, se), X && await fa(T);
+        const ae = Ya({ requestPayload: Y, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress });
+        await Ot(T, te), ae && await wa(T);
       } else {
-        const X = { ...we, addressId: Number(T) };
-        await Aa(X);
+        const ae = { ...Be, addressId: Number(T) };
+        await Ba(ae);
       }
-      B == null || B(), p == null || p(), (ye = E == null ? void 0 : E.target) == null || ye.reset();
-    } catch (X) {
-      const pe = wa(X);
-      d((be) => ({ ...be, text: pe, type: "error" })), y == null || y(pe);
+      B == null || B(), p == null || p(), (ie = M == null ? void 0 : M.target) == null || ie.reset();
+    } catch (ae) {
+      const he = ya(ae);
+      d((pe) => ({ ...pe, text: he, type: "error" })), _ == null || _(he);
     } finally {
       x(!1);
     }
-  }, [p, y, B, w, C, A, T, c, f == null ? void 0 : f.canEditAddress, f == null ? void 0 : f.canSetDefaultAddress, Me, ve, H, K]), Fe = M(async (E, Q) => {
-    var q, ye;
-    if (!Q) return;
-    const { saveAddressBook: Oe, ...ee } = Pa(E.target), ie = { ...Ga(ee) };
+  }, [p, _, B, w, C, A, T, c, f == null ? void 0 : f.canEditAddress, f == null ? void 0 : f.canSetDefaultAddress, Te, ve, Z, Q]), De = D(async (M, ne) => {
+    var R, ie;
+    if (!ne) return;
+    const { saveAddressBook: Ne, ...Y } = Na(M.target), le = { ...Ja(Y) };
     if (w) {
-      const se = Me(ie), X = ve(ie);
-      ie.addressType = se, ie.addressTypeShipping = se === "SHIPPING", ie.addressTypeBilling = se === "BILLING", ie.isDefault = X, ie.defaultShipping = se === "SHIPPING" ? X : !1, ie.defaultBilling = se === "BILLING" ? X : !1;
+      const te = Te(le), ae = ve(le);
+      le.addressType = te, le.addressTypeShipping = te === "SHIPPING", le.addressTypeBilling = te === "BILLING", le.isDefault = ae, le.defaultShipping = te === "SHIPPING" ? ae : !1, le.defaultBilling = te === "BILLING" ? ae : !1;
     }
-    if (x(!0), b) return B == null || B(), p == null || p(), (q = E == null ? void 0 : E.target) == null || q.reset(), O(""), x(!1), null;
-    const ke = ln({ shouldEnforceB2BPermissions: C, canCreateAddress: f == null ? void 0 : f.canCreateAddress, isB2BFlow: w, requestPayload: ie });
-    if (ke) return d((se) => ({ ...se, text: A[ke], type: "warning" })), x(!1), null;
-    const we = Ja({ requestPayload: ie, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress });
+    if (x(!0), b) return B == null || B(), p == null || p(), (R = M == null ? void 0 : M.target) == null || R.reset(), O(""), x(!1), null;
+    const Se = mn({ shouldEnforceB2BPermissions: C, canCreateAddress: f == null ? void 0 : f.canCreateAddress, isB2BFlow: w, requestPayload: le });
+    if (Se) return d((te) => ({ ...te, text: A[Se], type: "warning" })), x(!1), null;
+    const Be = Ka({ requestPayload: le, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress });
     try {
       if (w) {
-        const se = await Tt(we);
-        Wa({ requestPayload: we, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }) && await fa(String((se == null ? void 0 : se.id) ?? ""));
-      } else await Mt(we);
-      B == null || B(), p == null || p(), (ye = E == null ? void 0 : E.target) == null || ye.reset();
-    } catch (se) {
-      const X = wa(se);
-      d((pe) => ({ ...pe, text: X, type: "error" })), y == null || y(X);
+        const te = await $t(Be);
+        Ya({ requestPayload: Be, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }) && await wa(String((te == null ? void 0 : te.id) ?? ""));
+      } else await Rt(Be);
+      B == null || B(), p == null || p(), (ie = M == null ? void 0 : M.target) == null || ie.reset();
+    } catch (te) {
+      const ae = ya(te);
+      d((he) => ({ ...he, text: ae, type: "error" })), _ == null || _(ae);
     } finally {
       O(""), x(!1);
     }
-  }, [p, y, B, w, C, b, A, f == null ? void 0 : f.canCreateAddress, f == null ? void 0 : f.canSetDefaultAddress, Me, ve]), Be = _e(() => mn({ isB2BFlow: w, showShippingCheckBox: l, showBillingCheckBox: o, shippingCheckBoxValue: s, billingCheckBoxValue: i, addressId: T, hasDefaultShippingAddress: u, hasDefaultBillingAddress: m }), [w, l, o, s, i, T, u, m]), qe = _e(() => {
+  }, [p, _, B, w, C, b, A, f == null ? void 0 : f.canCreateAddress, f == null ? void 0 : f.canSetDefaultAddress, Te, ve]), Ae = ye(() => vn({ isB2BFlow: w, showShippingCheckBox: l, showBillingCheckBox: o, shippingCheckBoxValue: s, billingCheckBoxValue: i, addressId: T, hasDefaultShippingAddress: u, hasDefaultBillingAddress: m }), [w, l, o, s, i, T, u, m]), Re = ye(() => {
     if (!k.length) return [];
-    const E = k.some((de) => Ya(de) && de.fieldType === $e.TEXT && !de.isHidden), Q = w && !E ? [...k.filter((de) => !Ya(de)), Qr] : k, q = on({ isTemporaryCheckoutAddressMode: b, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }), ye = h == null ? void 0 : h.addressTypeBilling, Oe = h == null ? void 0 : h.addressTypeShipping, ee = typeof ye == "boolean" || typeof Oe == "boolean" ? ye ? "BILLING" : "SHIPPING" : (c == null ? void 0 : c.addressType) ?? "SHIPPING", ie = !!(c != null && c.defaultShipping || c != null && c.defaultBilling), ke = !!(w && T), we = !q || j || K && ie, se = !!(!C || b || t && !z), X = { ...Wr, defaultValue: Be.shippingDefaultValue, isHidden: !!(t && !z || !Be.showShipping || !q) }, pe = { ...Jr, defaultValue: Be.billingDefaultValue, isHidden: !!(t && !z || !Be.showBilling || !q) }, be = { ...Yr, label: A.b2bShippingTypeLabel, forceLabel: !0, defaultValue: ee === "SHIPPING", isHidden: se, disabled: ke }, G = { ...Kr, label: A.b2bBillingTypeLabel, forceLabel: !0, defaultValue: ee === "BILLING", isHidden: se, disabled: ke }, ge = ee === "BILLING" ? A.b2bIsDefaultBillingLabel : A.b2bIsDefaultShippingLabel, ae = { ...Xr, label: ge, forceLabel: !0, defaultValue: ie, isHidden: se, disabled: we }, te = w ? [...Q, be, G, ae] : [...Q, X, pe], re = sessionStorage.getItem(`${g}_addressData`), Ve = re ? tn(JSON.parse(re).data, Ce) : {}, Ie = gn(Ve, c), Le = w ? { ...Ie, addressTypeShipping: ee === "SHIPPING", addressTypeBilling: ee === "BILLING", isDefault: ie } : Ie, De = en(Le, te), ce = an({ fields: De, addressId: T, countryOptions: Ae, disableField: $, regionOptions: Ce, isRequiredRegion: Ne, isRequiredPostCode: ue, keepDefaultCheckBoxesOnEdit: !!(w && T) });
-    return K ? ce.map((de) => de.customUpperCode === "addressTypeShipping" || de.customUpperCode === "addressTypeBilling" || de.customUpperCode === "isDefault" ? { ...de, disabled: de.customUpperCode === "isDefault" ? we : !0 } : { ...de, disabled: !0 }) : ce;
-  }, [k, w, t, z, Be, b, C, f == null ? void 0 : f.canSetDefaultAddress, g, Ce, c, T, Ae, $, Ne, ue, K, j, h == null ? void 0 : h.addressTypeShipping, h == null ? void 0 : h.addressTypeBilling, A.b2bShippingTypeLabel, A.b2bBillingTypeLabel, A.b2bIsDefaultShippingLabel, A.b2bIsDefaultBillingLabel]), ne = M((E) => {
-    N((Q) => ({ ...Q, ...E }));
+    const M = k.some((ce) => Xa(ce) && ce.fieldType === Fe.TEXT && !ce.isHidden), ne = w && !M ? [...k.filter((ce) => !Xa(ce)), rn] : k, R = un({ isTemporaryCheckoutAddressMode: b, shouldEnforceB2BPermissions: C, canSetDefaultAddress: f == null ? void 0 : f.canSetDefaultAddress }), ie = h == null ? void 0 : h.addressTypeBilling, Ne = h == null ? void 0 : h.addressTypeShipping, Y = typeof ie == "boolean" || typeof Ne == "boolean" ? ie ? "BILLING" : "SHIPPING" : (c == null ? void 0 : c.addressType) ?? "SHIPPING", le = !!(c != null && c.defaultShipping || c != null && c.defaultBilling), Se = !!(w && T), Be = !R || j || Q && le, te = !!(!C || b || t && !U), ae = { ...Xr, defaultValue: Ae.shippingDefaultValue, isHidden: !!(t && !U || !Ae.showShipping || !R) }, he = { ...Qr, defaultValue: Ae.billingDefaultValue, isHidden: !!(t && !U || !Ae.showBilling || !R) }, pe = { ...en, label: A.b2bShippingTypeLabel, forceLabel: !0, defaultValue: Y === "SHIPPING", isHidden: te, disabled: Se }, qe = { ...an, label: A.b2bBillingTypeLabel, forceLabel: !0, defaultValue: Y === "BILLING", isHidden: te, disabled: Se }, Ge = Y === "BILLING" ? A.b2bIsDefaultBillingLabel : A.b2bIsDefaultShippingLabel, je = { ...tn, label: Ge, forceLabel: !0, defaultValue: le, isHidden: te, disabled: Be }, G = w ? [...ne, pe, qe, je] : [...ne, ae, he], me = sessionStorage.getItem(`${g}_addressData`), W = me ? on(JSON.parse(me).data, _e) : {}, ee = wn(W, c), Le = w ? { ...ee, addressTypeShipping: Y === "SHIPPING", addressTypeBilling: Y === "BILLING", isDefault: le } : ee, He = nn(Le, G), we = sn({ fields: He, addressId: T, countryOptions: be, disableField: $, regionOptions: _e, isRequiredRegion: Ee, isRequiredPostCode: de, keepDefaultCheckBoxesOnEdit: !!(w && T) });
+    return Q ? we.map((ce) => ce.customUpperCode === "addressTypeShipping" || ce.customUpperCode === "addressTypeBilling" || ce.customUpperCode === "isDefault" ? { ...ce, disabled: ce.customUpperCode === "isDefault" ? Be : !0 } : { ...ce, disabled: !0 }) : we;
+  }, [k, w, t, U, Ae, b, C, f == null ? void 0 : f.canSetDefaultAddress, g, _e, c, T, be, $, Ee, de, Q, j, h == null ? void 0 : h.addressTypeShipping, h == null ? void 0 : h.addressTypeBilling, A.b2bShippingTypeLabel, A.b2bBillingTypeLabel, A.b2bIsDefaultShippingLabel, A.b2bIsDefaultBillingLabel]), Ce = D((M) => {
+    E((ne) => ({ ...ne, ...M }));
   }, []);
-  return { regionOptions: Ce, saveCheckBoxAddress: z, inLineAlert: V, addressId: T, submitLoading: L, normalizeFieldsConfig: qe, handleSaveCheckBoxAddress: he, handleUpdateAddress: Ee, handleCreateAddress: Fe, handleOnCloseForm: Pe, handleInputChange: ne };
-}, fn = (e) => {
+  return { regionOptions: _e, saveCheckBoxAddress: U, inLineAlert: I, addressId: T, submitLoading: L, normalizeFieldsConfig: Re, handleSaveCheckBoxAddress: ge, handleUpdateAddress: $e, handleCreateAddress: De, handleOnCloseForm: ke, handleInputChange: Ce };
+}, yn = (e) => {
   var t;
   if (!e || !Array.isArray(e.customAttributes)) return e ?? {};
   const a = {};
@@ -658,16 +667,16 @@ const Rr = (e) => {
     s.code && Object.hasOwn(s, "value") && (a[s.code] = s.value);
   });
   const { customAttributes: r, ...i } = e;
-  return { ...i, ...nt(a, "camelCase", {}) };
-}, vn = ({ hideActionFormButtons: e, formName: t = "", showFormLoader: a = !1, showSaveCheckBox: r = !1, saveCheckBoxValue: i = !1, forwardFormRef: s, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, showShippingCheckBox: p = !0, showBillingCheckBox: B = !0, hasDefaultShippingAddress: y = !1, hasDefaultBillingAddress: g = !1, shippingCheckBoxValue: w = !0, billingCheckBoxValue: v = !0, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: V, onError: d, onChange: L, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) => {
-  const k = J({ secondaryButton: "Account.AddressForm.formText.secondaryButton", primaryButton: "Account.AddressForm.formText.primaryButton", saveAddressBook: "Account.AddressForm.formText.saveAddressBook", noPermissionEditAddresses: "Account.AddressForm.notifications.noPermissionEditAddresses", noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses" }), Z = !!x && T !== !1, I = !!r && !(x && !Z), { inLineAlert: P, addressId: h, submitLoading: N, normalizeFieldsConfig: $, handleUpdateAddress: F, handleCreateAddress: z, handleOnCloseForm: oe, handleSaveCheckBoxAddress: Y, saveCheckBoxAddress: D, handleInputChange: H, regionOptions: K } = hn({ showFormLoader: a, addressFormId: m, inputsDefaultValueSet: fn(c), shippingCheckBoxValue: w, billingCheckBoxValue: v, showShippingCheckBox: p, showBillingCheckBox: B, hasDefaultShippingAddress: y, hasDefaultBillingAddress: g, saveCheckBoxValue: i, showSaveCheckBox: I, onSuccess: V, onError: d, onCloseBtnClick: b, formName: t, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }), j = !!m, he = !Z || !!(O != null && O.canEditAddress), Ae = !Z || !!(O != null && O.canSetDefaultAddress), Ne = !Z || !!(O != null && O.canCreateAddress), ue = j ? !he && !Ae : !Ne, Ce = j ? k.noPermissionEditAddresses : k.noPermissionCreateAddresses, [Pe, Me] = _(0), ve = Re(null);
-  return W(() => {
-    const Ee = JSON.stringify(c ?? null);
-    if (ve.current === Ee) return;
-    const Fe = ve.current === null;
-    ve.current = Ee, !Fe && Me((Be) => Be + 1);
-  }, [c]), f ? ue ? S("div", { className: U(["account-address-form-wrapper", u]), children: [o ? n("div", { className: "account-address-form-wrapper__title", "data-testid": "addressesFormTitle", children: o }) : null, n(ze, { "data-testid": "noPermissionAlert", className: "account-address-form-wrapper__notification", type: "warning", variant: "secondary", heading: Ce })] }) : S("div", { className: U(["account-address-form-wrapper", u]), children: [o ? n("div", { className: "account-address-form-wrapper__title", "data-testid": "addressesFormTitle", children: o }) : null, P.text ? n(ze, { "data-testid": "inLineAlert", className: "account-address-form-wrapper__notification", type: P.type, variant: "secondary", heading: P.text, icon: P.icon }) : null, S(lt, { regionOptions: K, forwardFormRef: s, slots: l, className: "account-address-form", name: t || "addressesForm", fieldsConfig: $, onSubmit: C || (h ? F : z), setInputChange: H, loading: N, showFormLoader: a, showSaveCheckBox: I, handleSaveCheckBoxAddress: Y, saveCheckBoxAddress: D, onChange: L, fieldIdPrefix: A, children: [h ? n("input", { type: "hidden", name: "addressId", value: h, "data-testid": "hidden_test_id" }) : null, e ? null : n("div", { className: U(["dropin-field account-address-form-wrapper__buttons", ["account-address-form-wrapper__buttons--empty", I]]), children: l != null && l.AddressFormActions ? n(Te, { "data-testid": "addressFormActions", name: "AddressFormActions", slot: l.AddressFormActions, context: { handleUpdateAddress: F, handleCreateAddress: z, addressId: h } }) : n(me, { children: I ? null : S(me, { children: [n(fe, { type: "button", onClick: oe, variant: "secondary", disabled: N || ue, children: k.secondaryButton }), n(fe, { disabled: N || ue, children: k.primaryButton })] }) }) })] }, Pe)] }) : null;
-}, wn = () => {
+  return { ...i, ...st(a, "camelCase", {}) };
+}, _n = ({ hideActionFormButtons: e, formName: t = "", showFormLoader: a = !1, showSaveCheckBox: r = !1, saveCheckBoxValue: i = !1, forwardFormRef: s, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, showShippingCheckBox: p = !0, showBillingCheckBox: B = !0, hasDefaultShippingAddress: _ = !1, hasDefaultBillingAddress: g = !1, shippingCheckBoxValue: w = !0, billingCheckBoxValue: v = !0, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: I, onError: d, onChange: L, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) => {
+  const k = K({ secondaryButton: "Account.AddressForm.formText.secondaryButton", primaryButton: "Account.AddressForm.formText.primaryButton", saveAddressBook: "Account.AddressForm.formText.saveAddressBook", noPermissionEditAddresses: "Account.AddressForm.notifications.noPermissionEditAddresses", noPermissionCreateAddresses: "Account.AddressForm.notifications.noPermissionCreateAddresses" }), z = !!x && T !== !1, N = !!r && !(x && !z), { inLineAlert: P, addressId: h, submitLoading: E, normalizeFieldsConfig: $, handleUpdateAddress: F, handleCreateAddress: U, handleOnCloseForm: se, handleSaveCheckBoxAddress: X, saveCheckBoxAddress: V, handleInputChange: Z, regionOptions: Q } = bn({ showFormLoader: a, addressFormId: m, inputsDefaultValueSet: yn(c), shippingCheckBoxValue: w, billingCheckBoxValue: v, showShippingCheckBox: p, showBillingCheckBox: B, hasDefaultShippingAddress: _, hasDefaultBillingAddress: g, saveCheckBoxValue: i, showSaveCheckBox: N, onSuccess: I, onError: d, onCloseBtnClick: b, formName: t, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }), j = !!m, ge = !z || !!(O != null && O.canEditAddress), be = !z || !!(O != null && O.canSetDefaultAddress), Ee = !z || !!(O != null && O.canCreateAddress), de = j ? !ge && !be : !Ee, _e = j ? k.noPermissionEditAddresses : k.noPermissionCreateAddresses, [ke, Te] = y(0), ve = Ve(null);
+  return J(() => {
+    const $e = JSON.stringify(c ?? null);
+    if (ve.current === $e) return;
+    const De = ve.current === null;
+    ve.current = $e, !De && Te((Ae) => Ae + 1);
+  }, [c]), f ? de ? S("div", { className: q(["account-address-form-wrapper", u]), children: [o ? n("div", { className: "account-address-form-wrapper__title", "data-testid": "addressesFormTitle", children: o }) : null, n(Oe, { "data-testid": "noPermissionAlert", className: "account-address-form-wrapper__notification", type: "warning", variant: "secondary", heading: _e })] }) : S("div", { className: q(["account-address-form-wrapper", u]), children: [o ? n("div", { className: "account-address-form-wrapper__title", "data-testid": "addressesFormTitle", children: o }) : null, P.text ? n(Oe, { "data-testid": "inLineAlert", className: "account-address-form-wrapper__notification", type: P.type, variant: "secondary", heading: P.text, icon: P.icon }) : null, S(ut, { regionOptions: Q, forwardFormRef: s, slots: l, className: "account-address-form", name: t || "addressesForm", fieldsConfig: $, onSubmit: C || (h ? F : U), setInputChange: Z, loading: E, showFormLoader: a, showSaveCheckBox: N, handleSaveCheckBoxAddress: X, saveCheckBoxAddress: V, onChange: L, fieldIdPrefix: A, children: [h ? n("input", { type: "hidden", name: "addressId", value: h, "data-testid": "hidden_test_id" }) : null, e ? null : n("div", { className: q(["dropin-field account-address-form-wrapper__buttons", ["account-address-form-wrapper__buttons--empty", N]]), children: l != null && l.AddressFormActions ? n(Ie, { "data-testid": "addressFormActions", name: "AddressFormActions", slot: l.AddressFormActions, context: { handleUpdateAddress: F, handleCreateAddress: U, addressId: h } }) : n(ue, { children: N ? null : S(ue, { children: [n(fe, { type: "button", onClick: se, variant: "secondary", disabled: E || de, children: k.secondaryButton }), n(fe, { disabled: E || de, children: k.primaryButton })] }) }) })] }, ke)] }) : null;
+}, An = () => {
   const e = sessionStorage.getItem("accountStoreConfig");
   if (!e) return null;
   try {
@@ -675,18 +684,18 @@ const Rr = (e) => {
   } catch (t) {
     return console.error("Failed to parse cached store config:", t), sessionStorage.removeItem("accountStoreConfig"), null;
   }
-}, Da = () => {
-  const [e, t] = _(!0), [a, r] = _(null), [i, s] = _(null), l = (o) => {
+}, Ma = () => {
+  const [e, t] = y(!0), [a, r] = y(null), [i, s] = y(null), l = (o) => {
     const { minLength: u, requiredCharacterClasses: m, shoppingAssistanceEnabled: c, shoppingAssistanceCheckboxTitle: p, shoppingAssistanceCheckboxTooltip: B } = o;
     r({ minLength: u, requiredCharacterClasses: m }), s({ shoppingAssistanceEnabled: c, shoppingAssistanceCheckboxTitle: p, shoppingAssistanceCheckboxTooltip: B });
   };
-  return W(() => {
-    const o = wn();
+  return J(() => {
+    const o = An();
     if (o) {
       l(o), t(!1);
       return;
     }
-    st().then((u) => {
+    dt().then((u) => {
       u && (sessionStorage.setItem("accountStoreConfig", JSON.stringify(u)), l(u));
     }).catch((u) => {
       console.error("Failed to load store config:", u);
@@ -694,81 +703,81 @@ const Rr = (e) => {
       t(!1);
     });
   }, []), { loading: e, passwordConfigs: a, remoteShoppingAssistanceConfigs: i };
-}, bn = ({ currentPassword: e, newPassword: t, confirmPassword: a, translations: r }) => {
+}, Cn = ({ currentPassword: e, newPassword: t, confirmPassword: a, translations: r }) => {
   let i = { ...Ia };
   const s = !e.length && !t.length && !a.length, l = e.length && t !== a;
   return s ? (i = { ...i, currentPassword: r.requiredFieldError, newPassword: r.requiredFieldError, confirmPassword: r.requiredFieldError }, { isValid: !1, errors: i }) : e.length ? t.length ? a.length ? l ? (i = { ...i, currentPassword: "", newPassword: "", confirmPassword: r.passwordMismatch }, { isValid: !1, errors: i }) : { isValid: !0, errors: i } : (i = { ...i, confirmPassword: r.requiredFieldError }, { isValid: !1, errors: i }) : (i = { ...i, newPassword: r.requiredFieldError }, { isValid: !1, errors: i }) : (i = { ...i, currentPassword: r.requiredFieldError }, { isValid: !1, errors: i });
-}, pt = (e, t) => {
+}, gt = (e, t) => {
   if (t <= 1) return !0;
   const a = /[0-9]/.test(e) ? 1 : 0, r = /[a-z]/.test(e) ? 1 : 0, i = /[A-Z]/.test(e) ? 1 : 0, s = /[^a-zA-Z0-9\s]/.test(e) ? 1 : 0;
   return a + r + i + s >= t;
-}, Ia = { currentPassword: "", newPassword: "", confirmPassword: "" }, yn = ({ passwordConfigs: e, handleSetInLineAlert: t, handleHideChangePassword: a }) => {
-  const r = J({ requiredFieldError: "Account.FormText.requiredFieldError", passwordMismatch: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.passwordMismatch", incorrectCurrentPassword: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.incorrectCurrentPassword", passwordUpdateMessage: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.passwordUpdateMessage" }), [i, s] = _(!1), [l, o] = _(!1), [u, m] = _(""), [c, p] = _(""), [B, y] = _(""), [g, w] = _({ currentPassword: "", newPassword: "", confirmPassword: "" }), v = M(() => {
+}, Ia = { currentPassword: "", newPassword: "", confirmPassword: "" }, Bn = ({ passwordConfigs: e, handleSetInLineAlert: t, handleHideChangePassword: a }) => {
+  const r = K({ requiredFieldError: "Account.FormText.requiredFieldError", passwordMismatch: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.passwordMismatch", incorrectCurrentPassword: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.incorrectCurrentPassword", passwordUpdateMessage: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.passwordUpdateMessage" }), [i, s] = y(!1), [l, o] = y(!1), [u, m] = y(""), [c, p] = y(""), [B, _] = y(""), [g, w] = y({ currentPassword: "", newPassword: "", confirmPassword: "" }), v = D(() => {
     a(() => {
       t({}), w(Ia);
     });
-  }, [a, t]), f = M((L) => {
+  }, [a, t]), f = D((L) => {
     m(L), w((x) => ({ ...x, currentPassword: L ? "" : r.requiredFieldError }));
-  }, [r]), A = M((L) => {
+  }, [r]), A = D((L) => {
     p(L), w((x) => ({ ...x, newPassword: L ? "" : r.requiredFieldError }));
-  }, [r]), C = M((L) => {
-    y(L), w((x) => ({ ...x, confirmPassword: L ? "" : r.requiredFieldError }));
-  }, [r]), b = M((L) => {
+  }, [r]), C = D((L) => {
+    _(L), w((x) => ({ ...x, confirmPassword: L ? "" : r.requiredFieldError }));
+  }, [r]), b = D((L) => {
     const { name: x, value: T } = L == null ? void 0 : L.target;
     w((O) => ({ ...O, [x]: T ? "" : r.requiredFieldError }));
-  }, [r]), V = M(() => {
-    const { isValid: L, errors: x } = bn({ currentPassword: u, newPassword: c, confirmPassword: B, translations: r });
+  }, [r]), I = D(() => {
+    const { isValid: L, errors: x } = Cn({ currentPassword: u, newPassword: c, confirmPassword: B, translations: r });
     return w(x), L;
-  }, [u, c, B, r]), d = M((L) => {
+  }, [u, c, B, r]), d = D((L) => {
     L.preventDefault(), o(!0);
     const x = (e == null ? void 0 : e.requiredCharacterClasses) ?? 0, T = (e == null ? void 0 : e.minLength) ?? 1;
-    if (!V()) {
+    if (!I()) {
       s(!0), o(!1);
       return;
     }
-    if (!pt(c, x) || T > (c == null ? void 0 : c.length)) {
+    if (!gt(c, x) || T > (c == null ? void 0 : c.length)) {
       s(!0), o(!1);
       return;
     }
-    Ft({ currentPassword: u, newPassword: c }).then((O) => {
+    Ht({ currentPassword: u, newPassword: c }).then((O) => {
       if (!(O != null && O.length)) {
         o(!1);
         return;
       }
-      m(""), p(""), y(""), w(Ia), s(!1), t({ type: "success", text: r.passwordUpdateMessage });
+      m(""), p(""), _(""), w(Ia), s(!1), t({ type: "success", text: r.passwordUpdateMessage });
     }).catch((O) => {
       O.message === "Invalid login or password." && t({ type: "error", text: r.incorrectCurrentPassword }), O.message === "The account is locked." && t({ type: "error", text: O.message });
     }), o(!1);
-  }, [e, V, c, u, t, r]);
+  }, [e, I, c, u, t, r]);
   return { hideChangePassword: v, handleOnBlurPassword: b, handleConfirmPasswordChange: C, handleNewPasswordChange: A, handleCurrentPasswordChange: f, mutationChangePassword: d, currentPassword: u, newPassword: c, confirmPassword: B, passwordErrors: g, submitLoading: l, isClickSubmit: i };
-}, _n = ({ passwordConfigs: e, isClickSubmit: t, password: a }) => {
-  const r = J({ messageLengthPassword: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.messageLengthPassword" }), [i, s] = _("pending");
-  W(() => {
+}, Ln = ({ passwordConfigs: e, isClickSubmit: t, password: a }) => {
+  const r = K({ messageLengthPassword: "Account.minifiedView.CustomerInformation.changePassword.passwordValidationMessage.messageLengthPassword" }), [i, s] = y("pending");
+  J(() => {
     if (!e) return;
-    const o = pt(a, e.requiredCharacterClasses);
+    const o = gt(a, e.requiredCharacterClasses);
     t && a.length > 0 ? s(o ? "success" : "error") : t && a.length === 0 ? s("pending") : s(o ? "success" : "pending");
   }, [t, e, a]);
-  const l = _e(() => {
+  const l = ye(() => {
     var o;
     if (!e) return;
     const u = { status: "pending", icon: "pending", message: (o = r.messageLengthPassword) == null ? void 0 : o.replace("{minLength}", `${e.minLength}`) };
     return a.length && a.length >= e.minLength ? { ...u, icon: "success", status: "success" } : a.length && a.length < e.minLength ? t ? { ...u, icon: "error", status: "error" } : { ...u, icon: "pending", status: "pending" } : u;
   }, [e, r.messageLengthPassword, a == null ? void 0 : a.length, t]);
   return { isValidUniqueSymbols: i, defaultLengthMessage: l };
-}, An = (e, t, a, r, i) => e === "error" || (t == null ? void 0 : t.status) === "error" || a && r.trim().length === 0 ? i.newPassword : void 0, Cn = ({ handleHideChangePassword: e, handleSetInLineAlert: t, inLineAlertProps: a }) => {
-  const { passwordConfigs: r } = Da(), { hideChangePassword: i, handleOnBlurPassword: s, handleConfirmPasswordChange: l, handleNewPasswordChange: o, handleCurrentPasswordChange: u, mutationChangePassword: m, currentPassword: c, newPassword: p, confirmPassword: B, passwordErrors: y, submitLoading: g, isClickSubmit: w } = yn({ passwordConfigs: r, handleSetInLineAlert: t, handleHideChangePassword: e }), { isValidUniqueSymbols: v, defaultLengthMessage: f } = _n({ password: p, isClickSubmit: w, passwordConfigs: r }), A = J({ containerTitle: "Account.minifiedView.CustomerInformation.changePassword.containerTitle", currentPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.currentPassword.placeholder", currentPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.currentPassword.floatingLabel", newPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.newPassword.placeholder", newPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.newPassword.floatingLabel", confirmPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.confirmPassword.placeholder", confirmPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.confirmPassword.floatingLabel", buttonSecondary: "Account.minifiedView.CustomerInformation.changePassword.buttonSecondary", buttonPrimary: "Account.minifiedView.CustomerInformation.changePassword.buttonPrimary" });
-  return S(xe, { className: "account-change-password", variant: "secondary", children: [n(Ze, { title: A.containerTitle, divider: !1, className: "account-change-password__title", level: 3 }), a.text ? n(ze, { className: "account-change-password__notification", type: a.type, variant: "secondary", heading: a.text, icon: a.icon, "data-testid": "changePasswordInLineAlert" }) : null, S("div", { className: "account-change-password__fields", children: [n(ia, { className: "account-change-password__fields-item", autoComplete: "current-password", name: "currentPassword", placeholder: A.currentPasswordPlaceholder, floatingLabel: A.currentPasswordFloatingLabel, errorMessage: y.currentPassword, defaultValue: c, onValue: u, onBlur: s }), n(ia, { className: "account-change-password__fields-item", autoComplete: "new-password", name: "newPassword", placeholder: A.newPasswordPlaceholder, floatingLabel: A.newPasswordFloatingLabel, minLength: r == null ? void 0 : r.minLength, validateLengthConfig: f, uniqueSymbolsStatus: v, requiredCharacterClasses: r == null ? void 0 : r.requiredCharacterClasses, errorMessage: An(v, f, w, p, y), defaultValue: p, onValue: o, onBlur: s }), n(ia, { className: "account-change-password__fields-item", autoComplete: "new-password", name: "confirmPassword", placeholder: A.confirmPasswordPlaceholder, floatingLabel: A.confirmPasswordFloatingLabel, errorMessage: y.confirmPassword, defaultValue: B, onValue: l, onBlur: s })] }), S("div", { className: "account-change-password__actions", children: [n(fe, { type: "button", disabled: g, onClick: i, variant: "secondary", children: A.buttonSecondary }), n(fe, { variant: "primary", type: "button", disabled: g, onClick: m, children: A.buttonPrimary })] })] });
-}, Bn = ({ inLineAlertProps: e, errorPasswordEmpty: t, passwordValue: a, showPasswordOnEmailChange: r, submitLoading: i, formFieldsList: s, handleHideEditForm: l, handleUpdateCustomerInformation: o, handleInputChange: u, handleSetPassword: m, handleOnBlurPassword: c }) => {
-  const p = J({ buttonSecondary: "Account.minifiedView.CustomerInformation.editCustomerInformation.buttonSecondary", buttonPrimary: "Account.minifiedView.CustomerInformation.editCustomerInformation.buttonPrimary", placeholder: "Account.minifiedView.CustomerInformation.editCustomerInformation.passwordField.placeholder", floatingLabel: "Account.minifiedView.CustomerInformation.editCustomerInformation.passwordField.floatingLabel", containerTitle: "Account.minifiedView.CustomerInformation.editCustomerInformation.containerTitle", requiredFieldError: "Account.FormText.requiredFieldError" });
-  return S(xe, { variant: "secondary", className: "account-edit-customer-information", children: [n(Ze, { title: p.containerTitle, divider: !1, className: "account-edit-customer-information__title", level: 3 }), e.text ? n(ze, { className: "account-edit-customer-information__notification", type: e.type, variant: "secondary", heading: e.text, icon: e.icon, "data-testid": "editCustomerInLineAlert" }) : null, S(lt, { loading: i, fieldsConfig: s || [], name: "editCustomerInformation", className: "account-edit-customer-information-form", onSubmit: o, setInputChange: u, children: [r ? n("div", { className: "account-edit-customer-information__password", children: n(ia, { autoComplete: "current-password", name: "password", placeholder: p.placeholder, floatingLabel: p.floatingLabel, errorMessage: t ? p.requiredFieldError : void 0, defaultValue: a, onValue: m, onBlur: c }) }) : null, S("div", { className: "account-edit-customer-information__actions", children: [n(fe, { disabled: i, type: "button", variant: "secondary", onClick: () => l(), children: p.buttonSecondary }), n(fe, { disabled: i, type: "submit", variant: "primary", children: p.buttonPrimary })] })] })] });
-}, Ln = ({ createdAt: e, slots: t, orderedCustomerData: a, showEditForm: r, showChangePassword: i, handleShowChangePassword: s, handleShowEditForm: l }) => {
-  const o = J({ buttonSecondary: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonSecondary", buttonSecondaryAriaLabel: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonSecondaryAriaLabel", buttonPrimary: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonPrimary", buttonPrimaryAriaLabel: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonPrimaryAriaLabel", accountCreation: "Account.minifiedView.CustomerInformation.customerInformationCard.accountCreation" });
-  return n(xe, { variant: "secondary", className: U(["account-customer-information-card", ["account-customer-information-card-short", i || r]]), children: S("div", { className: "account-customer-information-card__wrapper", children: [S("div", { className: "account-customer-information-card__actions", children: [n(fe, { type: "button", variant: "tertiary", "aria-label": o.buttonSecondaryAriaLabel, onClick: s, children: o.buttonSecondary }), n(fe, { type: "button", variant: "tertiary", "aria-label": o.buttonPrimaryAriaLabel, onClick: l, children: o.buttonPrimary })] }), n("div", { className: "account-customer-information-card__content", children: t != null && t.CustomerData ? n(Te, { name: "CustomerData", slot: t == null ? void 0 : t.CustomerData, context: { customerData: a } }) : S(me, { children: [a == null ? void 0 : a.map((u, m) => {
+}, xn = (e, t, a, r, i) => e === "error" || (t == null ? void 0 : t.status) === "error" || a && r.trim().length === 0 ? i.newPassword : void 0, Sn = ({ handleHideChangePassword: e, handleSetInLineAlert: t, inLineAlertProps: a }) => {
+  const { passwordConfigs: r } = Ma(), { hideChangePassword: i, handleOnBlurPassword: s, handleConfirmPasswordChange: l, handleNewPasswordChange: o, handleCurrentPasswordChange: u, mutationChangePassword: m, currentPassword: c, newPassword: p, confirmPassword: B, passwordErrors: _, submitLoading: g, isClickSubmit: w } = Bn({ passwordConfigs: r, handleSetInLineAlert: t, handleHideChangePassword: e }), { isValidUniqueSymbols: v, defaultLengthMessage: f } = Ln({ password: p, isClickSubmit: w, passwordConfigs: r }), A = K({ containerTitle: "Account.minifiedView.CustomerInformation.changePassword.containerTitle", currentPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.currentPassword.placeholder", currentPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.currentPassword.floatingLabel", newPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.newPassword.placeholder", newPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.newPassword.floatingLabel", confirmPasswordPlaceholder: "Account.minifiedView.CustomerInformation.changePassword.confirmPassword.placeholder", confirmPasswordFloatingLabel: "Account.minifiedView.CustomerInformation.changePassword.confirmPassword.floatingLabel", buttonSecondary: "Account.minifiedView.CustomerInformation.changePassword.buttonSecondary", buttonPrimary: "Account.minifiedView.CustomerInformation.changePassword.buttonPrimary" });
+  return S(xe, { className: "account-change-password", variant: "secondary", children: [n(Ue, { title: A.containerTitle, divider: !1, className: "account-change-password__title", level: 3 }), a.text ? n(Oe, { className: "account-change-password__notification", type: a.type, variant: "secondary", heading: a.text, icon: a.icon, "data-testid": "changePasswordInLineAlert" }) : null, S("div", { className: "account-change-password__fields", children: [n(oa, { className: "account-change-password__fields-item", autoComplete: "current-password", name: "currentPassword", placeholder: A.currentPasswordPlaceholder, floatingLabel: A.currentPasswordFloatingLabel, errorMessage: _.currentPassword, defaultValue: c, onValue: u, onBlur: s }), n(oa, { className: "account-change-password__fields-item", autoComplete: "new-password", name: "newPassword", placeholder: A.newPasswordPlaceholder, floatingLabel: A.newPasswordFloatingLabel, minLength: r == null ? void 0 : r.minLength, validateLengthConfig: f, uniqueSymbolsStatus: v, requiredCharacterClasses: r == null ? void 0 : r.requiredCharacterClasses, errorMessage: xn(v, f, w, p, _), defaultValue: p, onValue: o, onBlur: s }), n(oa, { className: "account-change-password__fields-item", autoComplete: "new-password", name: "confirmPassword", placeholder: A.confirmPasswordPlaceholder, floatingLabel: A.confirmPasswordFloatingLabel, errorMessage: _.confirmPassword, defaultValue: B, onValue: l, onBlur: s })] }), S("div", { className: "account-change-password__actions", children: [n(fe, { type: "button", disabled: g, onClick: i, variant: "secondary", children: A.buttonSecondary }), n(fe, { variant: "primary", type: "button", disabled: g, onClick: m, children: A.buttonPrimary })] })] });
+}, Pn = ({ inLineAlertProps: e, errorPasswordEmpty: t, passwordValue: a, showPasswordOnEmailChange: r, submitLoading: i, formFieldsList: s, handleHideEditForm: l, handleUpdateCustomerInformation: o, handleInputChange: u, handleSetPassword: m, handleOnBlurPassword: c }) => {
+  const p = K({ buttonSecondary: "Account.minifiedView.CustomerInformation.editCustomerInformation.buttonSecondary", buttonPrimary: "Account.minifiedView.CustomerInformation.editCustomerInformation.buttonPrimary", placeholder: "Account.minifiedView.CustomerInformation.editCustomerInformation.passwordField.placeholder", floatingLabel: "Account.minifiedView.CustomerInformation.editCustomerInformation.passwordField.floatingLabel", containerTitle: "Account.minifiedView.CustomerInformation.editCustomerInformation.containerTitle", requiredFieldError: "Account.FormText.requiredFieldError" });
+  return S(xe, { variant: "secondary", className: "account-edit-customer-information", children: [n(Ue, { title: p.containerTitle, divider: !1, className: "account-edit-customer-information__title", level: 3 }), e.text ? n(Oe, { className: "account-edit-customer-information__notification", type: e.type, variant: "secondary", heading: e.text, icon: e.icon, "data-testid": "editCustomerInLineAlert" }) : null, S(ut, { loading: i, fieldsConfig: s || [], name: "editCustomerInformation", className: "account-edit-customer-information-form", onSubmit: o, setInputChange: u, children: [r ? n("div", { className: "account-edit-customer-information__password", children: n(oa, { autoComplete: "current-password", name: "password", placeholder: p.placeholder, floatingLabel: p.floatingLabel, errorMessage: t ? p.requiredFieldError : void 0, defaultValue: a, onValue: m, onBlur: c }) }) : null, S("div", { className: "account-edit-customer-information__actions", children: [n(fe, { disabled: i, type: "button", variant: "secondary", onClick: () => l(), children: p.buttonSecondary }), n(fe, { disabled: i, type: "submit", variant: "primary", children: p.buttonPrimary })] })] })] });
+}, kn = ({ createdAt: e, slots: t, orderedCustomerData: a, showEditForm: r, showChangePassword: i, handleShowChangePassword: s, handleShowEditForm: l }) => {
+  const o = K({ buttonSecondary: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonSecondary", buttonSecondaryAriaLabel: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonSecondaryAriaLabel", buttonPrimary: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonPrimary", buttonPrimaryAriaLabel: "Account.minifiedView.CustomerInformation.customerInformationCard.buttonPrimaryAriaLabel", accountCreation: "Account.minifiedView.CustomerInformation.customerInformationCard.accountCreation" });
+  return n(xe, { variant: "secondary", className: q(["account-customer-information-card", ["account-customer-information-card-short", i || r]]), children: S("div", { className: "account-customer-information-card__wrapper", children: [S("div", { className: "account-customer-information-card__actions", children: [n(fe, { type: "button", variant: "tertiary", "aria-label": o.buttonSecondaryAriaLabel, onClick: s, children: o.buttonSecondary }), n(fe, { type: "button", variant: "tertiary", "aria-label": o.buttonPrimaryAriaLabel, onClick: l, children: o.buttonPrimary })] }), n("div", { className: "account-customer-information-card__content", children: t != null && t.CustomerData ? n(Ie, { name: "CustomerData", slot: t == null ? void 0 : t.CustomerData, context: { customerData: a } }) : S(ue, { children: [a == null ? void 0 : a.map((u, m) => {
     const c = u != null && u.label ? `${u.label}: ${u == null ? void 0 : u.value}` : u == null ? void 0 : u.value;
     return n("p", { "data-testid": `${u.name}_${m}`, children: c }, `${u.name}_${m}`);
   }), S("p", { children: [o.accountCreation, ": ", e] })] }) })] }) });
 };
-function xn(e) {
+function Nn(e) {
   if (!e) return [];
   const t = `${e.firstName} ${e.lastName}`.trim(), a = e.street ?? "", r = e.city ?? "", i = e.region || void 0, s = e.postcode ?? "", l = e.countryCode ?? "";
   let o = "";
@@ -778,33 +787,33 @@ function xn(e) {
   let m = u;
   return l && (m = u ? `${u}, ${l}` : l), [t, a, m];
 }
-const Ka = ({ title: e, address: t, selected: a, busy: r, onChange: i }) => {
-  const [s, l, o] = xn(t);
-  return n("div", { className: "account-address-validation__option", children: n(Ct, { busy: r, className: "account-address-validation__radio", label: S("div", { children: [n("div", { className: "account-address-validation__option-title", children: n("strong", { children: e }) }), s && n("div", { children: s }), l && n("div", { children: l }), o && n("div", { children: o })] }), name: "address-validation-choice", selected: a, value: e, onChange: i }) });
-}, Sn = ({ busy: e = !1, className: t, originalAddress: a, onSelectionChange: r, selection: i, suggestedAddress: s }) => {
-  const l = !!s, o = J({ title: "Account.AddressValidation.title", subtitle: "Account.AddressValidation.subtitle", suggestedAddress: "Account.AddressValidation.suggestedAddress", originalAddress: "Account.AddressValidation.originalAddress" });
-  return S("div", { className: U(["account-address-validation", t]), children: [n(Ze, { className: "account-address-validation__title", divider: !1, title: o.title, level: 1 }), n("div", { className: "account-address-validation__subtitle", children: o.subtitle }), S("div", { className: U(["account-address-validation__options", e && "account-address-validation__options--busy"]), children: [l && n(Ka, { address: s, busy: e, selected: i === "suggested", title: o.suggestedAddress, onChange: () => r("suggested") }), n(Ka, { address: a, busy: e, selected: i === "original", title: o.originalAddress, onChange: () => r("original") })] })] });
-}, Pn = ({ loading: e, isRemoteShoppingAssistanceAvailable: t, isRemoteShoppingAssistanceEnabled: a, showAlert: r, checkboxLabel: i, checkboxTooltip: s, alertMessage: l, featureDisabledMessage: o, handleCheckboxChange: u, handleDismissAlert: m }) => {
-  const [c, p] = _(!1);
-  return e ? n(We, { children: n(le, { variant: "row" }) }) : !e && !t ? n("div", { className: "account-seller-assisted-buying-settings-control__alert", children: n(Qe, { heading: o }) }) : S("div", { className: "account-seller-assisted-buying-settings-control", children: [!a && r && n("div", { className: "account-seller-assisted-buying-settings-control__alert", children: n(ze, { variant: "secondary", type: "warning", heading: l, onDismiss: m }) }), S("div", { className: "account-seller-assisted-buying-settings-control__checkbox-row", children: [n(He, { children: n(Ea, { name: "allowRemoteShoppingAssistance", value: "true", placeholder: i, label: i, checked: a, onChange: (B) => u(B.currentTarget.checked) }) }), s ? S("div", { className: "account-seller-assisted-buying-settings-control__info-container", children: [n("button", { type: "button", className: "account-seller-assisted-buying-settings-control__info-icon", onMouseEnter: () => p(!0), onMouseLeave: () => p(!1), onFocusCapture: () => p(!0), onBlurCapture: () => p(!1), "aria-label": s, children: "?" }), c ? S("span", { className: "account-seller-assisted-buying-settings-control__tooltip", role: "tooltip", children: [s, n("span", { className: "account-seller-assisted-buying-settings-control__tooltip-arrow" })] }) : null] }) : null] })] });
-}, kn = ({ loading: e, adminAssistanceActions: t, tableHeaders: a, actionTypesMap: r, emptyStateMessage: i, featureDisabledMessage: s, isRemoteShoppingAssistanceAvailable: l = !0, errorMessage: o, currentPage: u, onPageChange: m, withWrapper: c = !0 }) => {
+const Qa = ({ title: e, address: t, selected: a, busy: r, onChange: i }) => {
+  const [s, l, o] = Nn(t);
+  return n("div", { className: "account-address-validation__option", children: n(xt, { busy: r, className: "account-address-validation__radio", label: S("div", { children: [n("div", { className: "account-address-validation__option-title", children: n("strong", { children: e }) }), s && n("div", { children: s }), l && n("div", { children: l }), o && n("div", { children: o })] }), name: "address-validation-choice", selected: a, value: e, onChange: i }) });
+}, En = ({ busy: e = !1, className: t, originalAddress: a, onSelectionChange: r, selection: i, suggestedAddress: s }) => {
+  const l = !!s, o = K({ title: "Account.AddressValidation.title", subtitle: "Account.AddressValidation.subtitle", suggestedAddress: "Account.AddressValidation.suggestedAddress", originalAddress: "Account.AddressValidation.originalAddress" });
+  return S("div", { className: q(["account-address-validation", t]), children: [n(Ue, { className: "account-address-validation__title", divider: !1, title: o.title, level: 1 }), n("div", { className: "account-address-validation__subtitle", children: o.subtitle }), S("div", { className: q(["account-address-validation__options", e && "account-address-validation__options--busy"]), children: [l && n(Qa, { address: s, busy: e, selected: i === "suggested", title: o.suggestedAddress, onChange: () => r("suggested") }), n(Qa, { address: a, busy: e, selected: i === "original", title: o.originalAddress, onChange: () => r("original") })] })] });
+}, In = ({ loading: e, isRemoteShoppingAssistanceAvailable: t, isRemoteShoppingAssistanceEnabled: a, showAlert: r, checkboxLabel: i, checkboxTooltip: s, alertMessage: l, featureDisabledMessage: o, handleCheckboxChange: u, handleDismissAlert: m }) => {
+  const [c, p] = y(!1);
+  return e ? n(Ke, { children: n(oe, { variant: "row" }) }) : !e && !t ? n("div", { className: "account-seller-assisted-buying-settings-control__alert", children: n(ta, { heading: o }) }) : S("div", { className: "account-seller-assisted-buying-settings-control", children: [!a && r && n("div", { className: "account-seller-assisted-buying-settings-control__alert", children: n(Oe, { variant: "secondary", type: "warning", heading: l, onDismiss: m }) }), S("div", { className: "account-seller-assisted-buying-settings-control__checkbox-row", children: [n(ze, { children: n(Ta, { name: "allowRemoteShoppingAssistance", value: "true", placeholder: i, label: i, checked: a, onChange: (B) => u(B.currentTarget.checked) }) }), s ? S("div", { className: "account-seller-assisted-buying-settings-control__info-container", children: [n("button", { type: "button", className: "account-seller-assisted-buying-settings-control__info-icon", onMouseEnter: () => p(!0), onMouseLeave: () => p(!1), onFocusCapture: () => p(!0), onBlurCapture: () => p(!1), "aria-label": s, children: "?" }), c ? S("span", { className: "account-seller-assisted-buying-settings-control__tooltip", role: "tooltip", children: [s, n("span", { className: "account-seller-assisted-buying-settings-control__tooltip-arrow" })] }) : null] }) : null] })] });
+}, Vn = ({ loading: e, adminAssistanceActions: t, tableHeaders: a, actionTypesMap: r, emptyStateMessage: i, featureDisabledMessage: s, isRemoteShoppingAssistanceAvailable: l = !0, errorMessage: o, currentPage: u, onPageChange: m, withWrapper: c = !0 }) => {
   var p;
-  if (e) return S(We, { children: [n(le, { variant: "row", fullWidth: !0 }), n(le, { variant: "row", fullWidth: !0 }), n(le, { variant: "row", fullWidth: !0 })] });
-  if (!l) return n("div", { className: "account-seller-assisted-buying-activity-table__alert", children: n(Qe, { heading: s }) });
-  if (o) return n("div", { className: "account-seller-assisted-buying-activity-table__error", children: n(Qe, { heading: o }) });
-  if (!((p = t == null ? void 0 : t.items) != null && p.length)) return n("div", { className: "account-seller-assisted-buying-activity-table__empty", children: n(Qe, { heading: i }) });
-  const B = [{ label: a.action, key: "action", ariaLabel: a.action }, { label: a.date, key: "date", ariaLabel: a.date }, { label: a.details, key: "details", ariaLabel: a.details }], y = t.items.map((f) => ({ action: r[f.action] || f.action, date: f.date, details: f.details })), g = t.pageInfo.totalPages, w = g > 1, v = n("div", { className: "account-seller-assisted-buying-activity-table", children: n("div", { className: "account-seller-assisted-buying-activity-table__table-wrapper", children: n(At, { columns: B, rowData: y, mobileLayout: "stacked", className: "account-seller-assisted-buying-activity-table__table" }) }) });
-  return S(me, { children: [c ? n(xe, { variant: "secondary", className: U(["account-seller-assisted-buying-activity-table-card"]), children: v }) : v, w && n("div", { className: "account-seller-assisted-buying-activity-table__pagination", children: n(ea, { currentPage: u, totalPages: g, onChange: m }) })] });
-}, mt = ({ cardBrand: e, lastFourDigits: t, expired: a = !1, onRemove: r, variant: i = "secondary", minifiedView: s = !1 }) => {
-  const l = ua(), o = J({ actionRemove: "Account.Payments.paymentCard.actionRemove", cardEndingIn: "Account.Payments.paymentCard.cardEndingIn", expiredLabel: "Account.Payments.paymentCard.expiredLabel" }), u = M(() => {
+  if (e) return S(Ke, { children: [n(oe, { variant: "row", fullWidth: !0 }), n(oe, { variant: "row", fullWidth: !0 }), n(oe, { variant: "row", fullWidth: !0 })] });
+  if (!l) return n("div", { className: "account-seller-assisted-buying-activity-table__alert", children: n(ta, { heading: s }) });
+  if (o) return n("div", { className: "account-seller-assisted-buying-activity-table__error", children: n(ta, { heading: o }) });
+  if (!((p = t == null ? void 0 : t.items) != null && p.length)) return n("div", { className: "account-seller-assisted-buying-activity-table__empty", children: n(ta, { heading: i }) });
+  const B = [{ label: a.action, key: "action", ariaLabel: a.action }, { label: a.date, key: "date", ariaLabel: a.date }, { label: a.details, key: "details", ariaLabel: a.details }], _ = t.items.map((f) => ({ action: r[f.action] || f.action, date: f.date, details: f.details })), g = t.pageInfo.totalPages, w = g > 1, v = n("div", { className: "account-seller-assisted-buying-activity-table", children: n("div", { className: "account-seller-assisted-buying-activity-table__table-wrapper", children: n(Lt, { columns: B, rowData: _, mobileLayout: "stacked", className: "account-seller-assisted-buying-activity-table__table" }) }) });
+  return S(ue, { children: [c ? n(xe, { variant: "secondary", className: q(["account-seller-assisted-buying-activity-table-card"]), children: v }) : v, w && n("div", { className: "account-seller-assisted-buying-activity-table__pagination", children: n(ra, { currentPage: u, totalPages: g, onChange: m }) })] });
+}, ht = ({ cardBrand: e, lastFourDigits: t, expired: a = !1, onRemove: r, variant: i = "secondary", minifiedView: s = !1 }) => {
+  const l = ma(), o = K({ actionRemove: "Account.Payments.paymentCard.actionRemove", cardEndingIn: "Account.Payments.paymentCard.cardEndingIn", expiredLabel: "Account.Payments.paymentCard.expiredLabel" }), u = D(() => {
     r == null || r();
   }, [r]), m = `•••• ${t}`, c = `${o.cardEndingIn} ${m}`;
-  return S(xe, { variant: i, className: U(["account-payment-card", s && "account-payment-card--minified"]), "data-testid": "paymentCard", children: [n("div", { className: "account-payment-card__action", children: r ? n(fe, { type: "button", variant: "tertiary", onClick: u, "data-testid": "removeButton", "aria-label": `${o.actionRemove} ${e} ${c}`, "aria-describedby": l, children: o.actionRemove }) : null }), S("div", { className: "account-payment-card__description", id: l, children: [n("p", { className: "account-payment-card__card-brand", "data-testid": "cardBrand", children: e }), n("p", { className: "account-payment-card__card-number", "data-testid": "cardNumber", children: c })] }), a ? n("div", { className: "account-payment-card__labels", "data-testid": "expiredTag", children: n(Ye, { label: (o.expiredLabel ?? "Expired").toLocaleUpperCase() }) }) : null] });
-}, Xa = "account/customerPaymentTokens", gt = "__REMOVE_FAILED__", In = (e) => {
-  const t = Re("api"), a = Re(void 0), [r, i] = _([]), [s, l] = _(!0), [o, u] = _(null), [m, c] = _(null), [p, B] = _(null), y = M(async () => {
+  return S(xe, { variant: i, className: q(["account-payment-card", s && "account-payment-card--minified"]), "data-testid": "paymentCard", children: [n("div", { className: "account-payment-card__action", children: r ? n(fe, { type: "button", variant: "tertiary", onClick: u, "data-testid": "removeButton", "aria-label": `${o.actionRemove} ${e} ${c}`, "aria-describedby": l, children: o.actionRemove }) : null }), S("div", { className: "account-payment-card__description", id: l, children: [n("p", { className: "account-payment-card__card-brand", "data-testid": "cardBrand", children: e }), n("p", { className: "account-payment-card__card-number", "data-testid": "cardNumber", children: c })] }), a ? n("div", { className: "account-payment-card__labels", "data-testid": "expiredTag", children: n(Qe, { label: (o.expiredLabel ?? "Expired").toLocaleUpperCase() }) }) : null] });
+}, et = "account/customerPaymentTokens", ft = "__REMOVE_FAILED__", Tn = (e) => {
+  const t = Ve("api"), a = Ve(void 0), [r, i] = y([]), [s, l] = y(!0), [o, u] = y(null), [m, c] = y(null), [p, B] = y(null), _ = D(async () => {
     l(!0), u(null), c(null);
     try {
-      const f = await Rt(e);
+      const f = await Ut(e);
       t.current = "api", i(f);
     } catch (f) {
       i([]), u(f instanceof Error ? f.message : String(f));
@@ -812,127 +821,127 @@ const Ka = ({ title: e, address: t, selected: a, busy: r, onChange: i }) => {
       l(!1);
     }
   }, [e]);
-  W(() => {
+  J(() => {
     let f = !1, A = !1;
-    const C = _a.on(Xa, (b) => {
+    const C = Ca.on(et, (b) => {
       f || (A = !0, t.current = "event", i(Array.isArray(b) ? b : []), u(null), l(!1));
     }, { eager: !0 });
-    return (!C || !A) && y(), () => {
+    return (!C || !A) && _(), () => {
       f = !0, C == null || C.off();
     };
-  }, [y]);
+  }, [_]);
   const g = (e == null ? void 0 : e.join(",")) ?? "";
-  W(() => {
+  J(() => {
     if (t.current === "api") {
       if (a.current === void 0) {
         a.current = g;
         return;
       }
-      a.current !== g && (a.current = g, y());
+      a.current !== g && (a.current = g, _());
     }
-  }, [g, y]);
-  const w = M(async (f) => {
+  }, [g, _]);
+  const w = D(async (f) => {
     c(null), B(f);
     try {
-      await Ht(f) ? i((A) => A.filter((C) => C.publicHash !== f)) : c(gt);
+      await qt(f) ? i((A) => A.filter((C) => C.publicHash !== f)) : c(ft);
     } catch (A) {
       c(A instanceof Error ? A.message : String(A));
     } finally {
       B(null);
     }
-  }, []), v = M(async () => {
+  }, []), v = D(async () => {
     if (t.current === "event") {
-      const f = _a.lastPayload(Xa);
+      const f = Ca.lastPayload(et);
       if (f === void 0) return;
       i(Array.isArray(f) ? f : []), u(null), c(null);
       return;
     }
-    await y();
-  }, [y]);
+    await _();
+  }, [_]);
   return { items: r, loading: s, loadError: o, actionError: m, removingHash: p, removeToken: w, refetch: v };
-}, Nn = ({ className: e, withHeader: t = !0, minifiedView: a = !1, filterPaymentMethodCodes: r }) => {
-  const i = J({ containerTitle: "Account.Payments.containerTitle", loadError: "Account.Payments.loadError", removeError: "Account.Payments.removeError" }), { items: s, loading: l, loadError: o, actionError: u, removingHash: m, removeToken: c } = In(r), [p, B] = _(null), y = M(() => {
+}, Dn = ({ className: e, withHeader: t = !0, minifiedView: a = !1, filterPaymentMethodCodes: r }) => {
+  const i = K({ containerTitle: "Account.Payments.containerTitle", loadError: "Account.Payments.loadError", removeError: "Account.Payments.removeError" }), { items: s, loading: l, loadError: o, actionError: u, removingHash: m, removeToken: c } = Tn(r), [p, B] = y(null), _ = D(() => {
     B(null);
-  }, []), g = M(async () => {
+  }, []), g = D(async () => {
     p && (await c(p.publicHash), B(null));
-  }, [p, c]), w = u === gt ? i.removeError : u ?? "", v = s.length > 0 ? s.map((A) => {
+  }, [p, c]), w = u === ft ? i.removeError : u ?? "", v = s.length > 0 ? s.map((A) => {
     const { publicHash: C, ...b } = A;
-    return n(mt, { ...b, minifiedView: a, onRemove: m !== null ? void 0 : () => B(A) }, C);
-  }) : null, f = s.length === 0 && !o ? n("div", { className: "account-payment-methods__empty", "data-testid": "paymentMethodsEmpty", children: n(ca, { isEmpty: !0, typeList: "payments", minifiedView: a }) }) : null;
-  return S("div", { className: U(["account-payment-methods", e]), "data-testid": "paymentMethods", children: [t ? n(Ze, { "aria-label": i.containerTitle, role: "region", title: i.containerTitle, divider: !a, className: U(["account-payment-methods-header-title", ["account-payment-methods-header", a]]), level: a ? 2 : 1 }) : null, o ? n(ze, { className: "account-payment-methods__alert", type: "error", variant: "secondary", heading: i.loadError, description: o, icon: n(La, {}), "data-testid": "paymentMethodsLoadError" }) : null, u && !o ? n(ze, { className: "account-payment-methods__alert", type: "error", variant: "secondary", heading: w, icon: n(La, {}), "data-testid": "paymentMethodsActionError" }) : null, n(En, { open: p !== null, submitLoading: p !== null && m === p.publicHash, onRemoveToken: () => {
+    return n(ht, { ...b, minifiedView: a, onRemove: m !== null ? void 0 : () => B(A) }, C);
+  }) : null, f = s.length === 0 && !o ? n("div", { className: "account-payment-methods__empty", "data-testid": "paymentMethodsEmpty", children: n(pa, { isEmpty: !0, typeList: "payments", minifiedView: a }) }) : null;
+  return S("div", { className: q(["account-payment-methods", e]), "data-testid": "paymentMethods", children: [t ? n(Ue, { "aria-label": i.containerTitle, role: "region", title: i.containerTitle, divider: !a, className: q(["account-payment-methods-header-title", ["account-payment-methods-header", a]]), level: a ? 2 : 1 }) : null, o ? n(Oe, { className: "account-payment-methods__alert", type: "error", variant: "secondary", heading: i.loadError, description: o, icon: n(Sa, {}), "data-testid": "paymentMethodsLoadError" }) : null, u && !o ? n(Oe, { className: "account-payment-methods__alert", type: "error", variant: "secondary", heading: w, icon: n(Sa, {}), "data-testid": "paymentMethodsActionError" }) : null, n(Mn, { open: p !== null, submitLoading: p !== null && m === p.publicHash, onRemoveToken: () => {
     g();
-  }, closeModal: y, cardBrand: p == null ? void 0 : p.cardBrand, lastFourDigits: p == null ? void 0 : p.lastFourDigits, expired: p == null ? void 0 : p.expired, variant: p == null ? void 0 : p.variant, minifiedView: a }), l ? n(ta, { testId: "paymentMethodsLoader" }) : n("div", { className: "account-payment-methods__list", children: v ?? f })] });
-}, En = ({ open: e, submitLoading: t, onRemoveToken: a, closeModal: r, cardBrand: i, lastFourDigits: s, expired: l, variant: o, minifiedView: u }) => {
-  const m = J({ title: "Account.Payments.removePaymentModal.title", description: "Account.Payments.removePaymentModal.description", actionCancel: "Account.Payments.removePaymentModal.actionCancel", actionConfirm: "Account.Payments.removePaymentModal.actionConfirm" });
-  return e ? n(tt, { className: "account-payment-modal--overlay", title: n("h3", { children: m.title }), size: "full", "data-testid": "paymentModal", showCloseButton: !0, onClose: r, children: S("div", { className: "account-payment-modal", children: [t ? n("div", { className: "account-payment-modal__spinner", "data-testid": "progressSpinner", children: n(rt, { stroke: "4", size: "large" }) }) : null, n("p", { children: m.description }), i && s ? n(mt, { cardBrand: i, lastFourDigits: s, expired: l, variant: o, minifiedView: u }) : null, S("div", { className: "account-payment-modal__buttons", children: [n(fe, { type: "button", onClick: r, variant: "secondary", disabled: t, children: m.actionCancel }), n(fe, { disabled: t, onClick: a, children: m.actionConfirm })] })] }) }) : null;
-}, Vn = ({ review: e, productUrl: t, formattedDate: a, headingLevel: r = 2 }) => {
+  }, closeModal: _, cardBrand: p == null ? void 0 : p.cardBrand, lastFourDigits: p == null ? void 0 : p.lastFourDigits, expired: p == null ? void 0 : p.expired, variant: p == null ? void 0 : p.variant, minifiedView: a }), l ? n(ia, { testId: "paymentMethodsLoader" }) : n("div", { className: "account-payment-methods__list", children: v ?? f })] });
+}, Mn = ({ open: e, submitLoading: t, onRemoveToken: a, closeModal: r, cardBrand: i, lastFourDigits: s, expired: l, variant: o, minifiedView: u }) => {
+  const m = K({ title: "Account.Payments.removePaymentModal.title", description: "Account.Payments.removePaymentModal.description", actionCancel: "Account.Payments.removePaymentModal.actionCancel", actionConfirm: "Account.Payments.removePaymentModal.actionConfirm" });
+  return e ? n(nt, { className: "account-payment-modal--overlay", title: n("h3", { children: m.title }), size: "full", "data-testid": "paymentModal", showCloseButton: !0, onClose: r, children: S("div", { className: "account-payment-modal", children: [t ? n("div", { className: "account-payment-modal__spinner", "data-testid": "progressSpinner", children: n(it, { stroke: "4", size: "large" }) }) : null, n("p", { children: m.description }), i && s ? n(ht, { cardBrand: i, lastFourDigits: s, expired: l, variant: o, minifiedView: u }) : null, S("div", { className: "account-payment-modal__buttons", children: [n(fe, { type: "button", onClick: r, variant: "secondary", disabled: t, children: m.actionCancel }), n(fe, { disabled: t, onClick: a, children: m.actionConfirm })] })] }) }) : null;
+}, Fn = ({ review: e, productUrl: t, formattedDate: a, headingLevel: r = 2 }) => {
   var i, s;
-  const l = J({ productUnavailable: "Account.ProductReviews.productUnavailable", unrated: "Account.ProductReviews.unrated", averageRating: "Account.ProductReviews.averageRating" }), o = r === 2 ? "h2" : "h3";
-  return n("article", { className: "account-product-review-details", children: S(xe, { variant: "secondary", children: [S("div", { className: "account-product-review-details__product", children: [((i = e.product) == null ? void 0 : i.thumbnail) && n("img", { src: e.product.thumbnail.url, alt: e.product.thumbnail.label, width: 180, height: 180, loading: "lazy" }), e.product && t ? n("a", { href: t, children: e.product.name }) : n("p", { children: ((s = e.product) == null ? void 0 : s.name) ?? l.productUnavailable })] }), S("div", { className: "account-product-review-details__content", children: [n(o, { className: "account-product-review-details__summary", children: e.summary }), S("div", { className: "account-product-review-details__average-rating", role: "group", "aria-label": l.averageRating, children: [n("span", { children: l.averageRating }), e.rating === null ? n("span", { children: l.unrated }) : n(ya, { rating: e.rating, valueDisplay: "value" })] }), n("p", { className: "account-product-review-details__text", children: e.text }), n("time", { dateTime: e.createdAt.slice(0, 10), children: n(Ma, { id: "Account.ProductReviews.submittedOn", fields: { date: a } }) }), e.ratingsBreakdown.length > 0 && n("dl", { className: "account-product-review-details__criteria", children: e.ratingsBreakdown.map((u, m) => S("div", { children: [n("dt", { children: n(Ma, { id: "Account.ProductReviews.criterionRating", fields: { name: u.name } }) }), n("dd", { children: n(ya, { rating: u.value, valueDisplay: "value" }) })] }, m)) })] })] }) });
-}, Dn = { ProductReviews: { title: "My Product Reviews", detailsTitle: "Review Details", error: "Unable to load your reviews.", retry: "Try again", dateUnavailable: "Date unavailable" } }, Je = { Account: Dn }, Tn = ({ initialPageSize: e, page: t, pageSize: a, currentPage: r, selected: i, loading: s, failed: l, changePage: o, selectReview: u, clearSelection: m, retry: c, enabled: p = !0, authenticated: B = !0, withHeader: y = !0, minifiedView: g = !1, routeReviewsList: w, routeProduct: v, slots: f, className: A, ...C }) => {
-  const b = J({ title: "Account.ProductReviews.title", minifiedTitle: "Account.ProductReviews.minifiedTitle", viewAll: "Account.ProductReviews.viewAll", detailsTitle: "Account.ProductReviews.detailsTitle", created: "Account.ProductReviews.created", product: "Account.ProductReviews.product", productUnavailable: "Account.ProductReviews.productUnavailable", rating: "Account.ProductReviews.rating", review: "Account.ProductReviews.review", seeDetails: "Account.ProductReviews.seeDetails", back: "Account.ProductReviews.back", loading: "Account.ProductReviews.loading", empty: "Account.ProductReviews.empty", error: "Account.ProductReviews.error", retry: "Account.ProductReviews.retry", disabled: "Account.ProductReviews.disabled", signIn: "Account.ProductReviews.signIn", dateUnavailable: "Account.ProductReviews.dateUnavailable", pageSize: "Account.ProductReviews.pageSize", pagination: "Account.ProductReviews.pagination", firstPage: "Account.ProductReviews.firstPage", selectionUnavailable: "Account.ProductReviews.selectionUnavailable", unrated: "Account.ProductReviews.unrated" }), V = Re(null), d = Re(/* @__PURE__ */ new Map()), L = `account-reviews-${ua()}`, x = `${L}-details`, T = g ? b.minifiedTitle : b.title, O = b.dateUnavailable ?? Je.Account.ProductReviews.dateUnavailable;
-  W(() => {
+  const l = K({ productUnavailable: "Account.ProductReviews.productUnavailable", unrated: "Account.ProductReviews.unrated", averageRating: "Account.ProductReviews.averageRating" }), o = r === 2 ? "h2" : "h3";
+  return n("article", { className: "account-product-review-details", children: S(xe, { variant: "secondary", children: [S("div", { className: "account-product-review-details__product", children: [((i = e.product) == null ? void 0 : i.thumbnail) && n("img", { src: e.product.thumbnail.url, alt: e.product.thumbnail.label, width: 180, height: 180, loading: "lazy" }), e.product && t ? n("a", { href: t, children: e.product.name }) : n("p", { children: ((s = e.product) == null ? void 0 : s.name) ?? l.productUnavailable })] }), S("div", { className: "account-product-review-details__content", children: [n(o, { className: "account-product-review-details__summary", children: e.summary }), S("div", { className: "account-product-review-details__average-rating", role: "group", "aria-label": l.averageRating, children: [n("span", { children: l.averageRating }), e.rating === null ? n("span", { children: l.unrated }) : n(Aa, { rating: e.rating, valueDisplay: "value" })] }), n("p", { className: "account-product-review-details__text", children: e.text }), n("time", { dateTime: e.createdAt.slice(0, 10), children: n(Oa, { id: "Account.ProductReviews.submittedOn", fields: { date: a } }) }), e.ratingsBreakdown.length > 0 && n("dl", { className: "account-product-review-details__criteria", children: e.ratingsBreakdown.map((u, m) => S("div", { children: [n("dt", { children: n(Oa, { id: "Account.ProductReviews.criterionRating", fields: { name: u.name } }) }), n("dd", { children: n(Aa, { rating: u.value, valueDisplay: "value" }) })] }, m)) })] })] }) });
+}, On = { ProductReviews: { title: "My Product Reviews", detailsTitle: "Review Details", error: "Unable to load your reviews.", retry: "Try again", dateUnavailable: "Date unavailable" } }, Xe = { Account: On }, $n = ({ initialPageSize: e, page: t, pageSize: a, currentPage: r, selected: i, loading: s, failed: l, changePage: o, selectReview: u, clearSelection: m, retry: c, enabled: p = !0, authenticated: B = !0, withHeader: _ = !0, minifiedView: g = !1, routeReviewsList: w, routeProduct: v, slots: f, className: A, ...C }) => {
+  const b = K({ title: "Account.ProductReviews.title", minifiedTitle: "Account.ProductReviews.minifiedTitle", viewAll: "Account.ProductReviews.viewAll", detailsTitle: "Account.ProductReviews.detailsTitle", created: "Account.ProductReviews.created", product: "Account.ProductReviews.product", productUnavailable: "Account.ProductReviews.productUnavailable", rating: "Account.ProductReviews.rating", review: "Account.ProductReviews.review", seeDetails: "Account.ProductReviews.seeDetails", back: "Account.ProductReviews.back", loading: "Account.ProductReviews.loading", empty: "Account.ProductReviews.empty", error: "Account.ProductReviews.error", retry: "Account.ProductReviews.retry", disabled: "Account.ProductReviews.disabled", signIn: "Account.ProductReviews.signIn", dateUnavailable: "Account.ProductReviews.dateUnavailable", pageSize: "Account.ProductReviews.pageSize", pagination: "Account.ProductReviews.pagination", firstPage: "Account.ProductReviews.firstPage", selectionUnavailable: "Account.ProductReviews.selectionUnavailable", unrated: "Account.ProductReviews.unrated" }), I = Ve(null), d = Ve(/* @__PURE__ */ new Map()), L = `account-reviews-${ma()}`, x = `${L}-details`, T = g ? b.minifiedTitle : b.title, O = b.dateUnavailable ?? Xe.Account.ProductReviews.dateUnavailable;
+  J(() => {
     var h;
-    i && ((h = V.current) == null || h.focus());
+    i && ((h = I.current) == null || h.focus());
   }, [i]);
   const k = () => {
     const h = i == null ? void 0 : i.index;
     m(), requestAnimationFrame(() => {
-      var N;
-      h !== void 0 && ((N = d.current.get(h)) == null || N.focus());
+      var E;
+      h !== void 0 && ((E = d.current.get(h)) == null || E.focus());
     });
-  }, Z = !i && window.location.hash.endsWith("-details"), I = (h) => {
+  }, z = !i && window.location.hash.endsWith("-details"), N = (h) => {
     if (!h.product) return b.productUnavailable;
-    const N = v == null ? void 0 : v(h.product);
-    return N ? n("a", { href: N, children: h.product.name }) : h.product.name;
+    const E = v == null ? void 0 : v(h.product);
+    return E ? n("a", { href: E, children: h.product.name }) : h.product.name;
   }, P = (h) => {
-    const N = h.rating === null ? b.unrated : n(ya, { rating: h.rating });
-    return f != null && f.Rating ? n(Te, { name: "Rating", slot: f.Rating, context: { review: h }, children: N }) : N;
+    const E = h.rating === null ? b.unrated : n(Aa, { rating: h.rating });
+    return f != null && f.Rating ? n(Ie, { name: "Rating", slot: f.Rating, context: { review: h }, children: E }) : E;
   };
-  return n("div", { ...C, className: U(["account-product-reviews", ["account-product-reviews--minified", g], A]), "aria-busy": p && B && s, children: p ? B ? i ? S("section", { id: x, "aria-labelledby": `${x}-heading`, children: [n("div", { ref: V, id: `${x}-heading`, tabIndex: -1, children: n(Ze, { className: "account-product-reviews__header", title: b.detailsTitle ?? Je.Account.ProductReviews.detailsTitle, level: y ? 1 : 2 }) }), f != null && f.ReviewDetails ? n(Te, { name: "ReviewDetails", slot: f.ReviewDetails, context: { review: i.review, productUrl: i.review.product ? v == null ? void 0 : v(i.review.product) : void 0 } }) : n(Vn, { review: i.review, productUrl: i.review.product ? v == null ? void 0 : v(i.review.product) : void 0, formattedDate: i.review.createdDate ?? O, headingLevel: y ? 2 : 3 }), n("a", { className: "account-product-reviews__back", href: `#${L}`, onClick: (h) => {
+  return n("div", { ...C, className: q(["account-product-reviews", ["account-product-reviews--minified", g], A]), "aria-busy": p && B && s, children: p ? B ? i ? S("section", { id: x, "aria-labelledby": `${x}-heading`, children: [n("div", { ref: I, id: `${x}-heading`, tabIndex: -1, children: n(Ue, { className: "account-product-reviews__header", title: b.detailsTitle ?? Xe.Account.ProductReviews.detailsTitle, level: _ ? 1 : 2 }) }), f != null && f.ReviewDetails ? n(Ie, { name: "ReviewDetails", slot: f.ReviewDetails, context: { review: i.review, productUrl: i.review.product ? v == null ? void 0 : v(i.review.product) : void 0 } }) : n(Fn, { review: i.review, productUrl: i.review.product ? v == null ? void 0 : v(i.review.product) : void 0, formattedDate: i.review.createdDate ?? O, headingLevel: _ ? 2 : 3 }), n("a", { className: "account-product-reviews__back", href: `#${L}`, onClick: (h) => {
     h.preventDefault(), k();
-  }, children: b.back })] }) : S("section", { id: L, children: [y && n(Ze, { className: "account-product-reviews__header", title: T ?? Je.Account.ProductReviews.title, level: g ? 2 : 1, divider: !g }), Z && n("p", { role: "status", children: b.selectionUnavailable }), s ? S(me, { children: [n("p", { role: "status", children: b.loading }), n(We, { "aria-hidden": "true", children: n(le, { variant: "row", size: "xsmall", fullWidth: !0, lines: 3 }) })] }) : l ? n(ze, { type: "error", variant: "secondary", heading: b.error ?? Je.Account.ProductReviews.error, additionalActions: [{ label: b.retry ?? Je.Account.ProductReviews.retry, onClick: c }] }) : t && !t.items.length ? n("p", { role: "status", children: b.empty }) : null, g && t && t.items.length > 0 && n("ul", { className: "account-product-reviews__summary", "aria-label": T, children: t.items.map((h, N) => n("li", { children: S(xe, { variant: "secondary", children: [n("div", { className: "account-product-reviews__summary-product", children: I(h) }), n("div", { className: "account-product-reviews__rating", children: P(h) }), n("p", { className: "account-product-reviews__summary-text", children: h.summary }), n("span", { className: "account-product-reviews__summary-date", children: h.createdDate ?? O })] }) }, N)) }), !g && t && t.items.length > 0 && n("div", { className: "account-product-reviews__table", role: "region", "aria-label": T, tabIndex: 0, children: S("table", { children: [n("thead", { children: S("tr", { children: [n("th", { scope: "col", children: b.created }), n("th", { scope: "col", children: b.product }), n("th", { scope: "col", children: b.rating }), n("th", { scope: "col", children: b.review }), n("th", { scope: "col", children: n("span", { className: "account-product-reviews__sr-only", children: b.seeDetails }) })] }) }), n("tbody", { children: t.items.map((h, N) => S("tr", { children: [n("td", { className: "account-product-reviews__date", children: h.createdDate ?? O }), n("td", { children: I(h) }), n("td", { className: "account-product-reviews__rating", children: P(h) }), n("td", { children: h.summary }), n("td", { className: "account-product-reviews__action", children: n("a", { href: `#${x}`, ref: ($) => {
-    $ ? d.current.set(N, $) : d.current.delete(N);
+  }, children: b.back })] }) : S("section", { id: L, children: [_ && n(Ue, { className: "account-product-reviews__header", title: T ?? Xe.Account.ProductReviews.title, level: g ? 2 : 1, divider: !g }), z && n("p", { role: "status", children: b.selectionUnavailable }), s ? S(ue, { children: [n("p", { role: "status", children: b.loading }), n(Ke, { "aria-hidden": "true", children: n(oe, { variant: "row", size: "xsmall", fullWidth: !0, lines: 3 }) })] }) : l ? n(Oe, { type: "error", variant: "secondary", heading: b.error ?? Xe.Account.ProductReviews.error, additionalActions: [{ label: b.retry ?? Xe.Account.ProductReviews.retry, onClick: c }] }) : t && !t.items.length ? n("p", { role: "status", children: b.empty }) : null, g && t && t.items.length > 0 && n("ul", { className: "account-product-reviews__summary", "aria-label": T, children: t.items.map((h, E) => n("li", { children: S(xe, { variant: "secondary", children: [n("div", { className: "account-product-reviews__summary-product", children: N(h) }), n("div", { className: "account-product-reviews__rating", children: P(h) }), n("p", { className: "account-product-reviews__summary-text", children: h.summary }), n("span", { className: "account-product-reviews__summary-date", children: h.createdDate ?? O })] }) }, E)) }), !g && t && t.items.length > 0 && n("div", { className: "account-product-reviews__table", role: "region", "aria-label": T, tabIndex: 0, children: S("table", { children: [n("thead", { children: S("tr", { children: [n("th", { scope: "col", children: b.created }), n("th", { scope: "col", children: b.product }), n("th", { scope: "col", children: b.rating }), n("th", { scope: "col", children: b.review }), n("th", { scope: "col", children: n("span", { className: "account-product-reviews__sr-only", children: b.seeDetails }) })] }) }), n("tbody", { children: t.items.map((h, E) => S("tr", { children: [n("td", { className: "account-product-reviews__date", children: h.createdDate ?? O }), n("td", { children: N(h) }), n("td", { className: "account-product-reviews__rating", children: P(h) }), n("td", { children: h.summary }), n("td", { className: "account-product-reviews__action", children: n("a", { href: `#${x}`, ref: ($) => {
+    $ ? d.current.set(E, $) : d.current.delete(E);
   }, onClick: ($) => {
-    $.preventDefault(), u(h, N);
-  }, children: b.seeDetails }) })] }, N)) })] }) }), g && w && n("a", { className: "account-product-reviews__view-all", href: w(), children: S(xe, { variant: "secondary", children: [n("span", { children: b.viewAll }), n(aa, { source: la, size: "32", stroke: "2" })] }) }), t && !g && S("div", { className: "account-product-reviews__paging", children: [t.pageInfo.currentPage > t.pageInfo.totalPages && t.pageInfo.currentPage > 1 ? n(fe, { onClick: () => o(1), children: b.firstPage }) : null, t.pageInfo.totalPages > 1 && n("nav", { "aria-label": b.pagination, children: n(ea, { currentPage: r, totalPages: t.pageInfo.totalPages, onChange: (h) => o(h) }) }), n(He, { className: "account-product-reviews__page-size", label: b.pageSize, disabled: s, children: n(Va, { id: `${L}-page-size`, name: "reviewPageSize", "aria-label": b.pageSize, value: String(a), disabled: s, options: Array.from(/* @__PURE__ */ new Set([e, 10, 20, 50])).sort((h, N) => h - N).map((h) => ({ value: String(h), text: String(h) })), handleSelect: (h) => {
+    $.preventDefault(), u(h, E);
+  }, children: b.seeDetails }) })] }, E)) })] }) }), g && w && n("a", { className: "account-product-reviews__view-all", href: w(), children: S(xe, { variant: "secondary", children: [n("span", { children: b.viewAll }), n(na, { source: ua, size: "32", stroke: "2" })] }) }), t && !g && S("div", { className: "account-product-reviews__paging", children: [t.pageInfo.currentPage > t.pageInfo.totalPages && t.pageInfo.currentPage > 1 ? n(fe, { onClick: () => o(1), children: b.firstPage }) : null, t.pageInfo.totalPages > 1 && n("nav", { "aria-label": b.pagination, children: n(ra, { currentPage: r, totalPages: t.pageInfo.totalPages, onChange: (h) => o(h) }) }), n(ze, { className: "account-product-reviews__page-size", label: b.pageSize, disabled: s, children: n(Da, { id: `${L}-page-size`, name: "reviewPageSize", "aria-label": b.pageSize, value: String(a), disabled: s, options: Array.from(/* @__PURE__ */ new Set([e, 10, 20, 50])).sort((h, E) => h - E).map((h) => ({ value: String(h), text: String(h) })), handleSelect: (h) => {
     if (!(h.target instanceof HTMLSelectElement)) throw new TypeError("Expected a review page-size selection.");
     o(1, Number(h.target.value));
   } }) })] })] }) : n("p", { role: "status", children: b.signIn }) : n("p", { role: "status", children: b.disabled }) });
-}, Ke = ({ hideActionFormButtons: e, formName: t, showFormLoader: a, showSaveCheckBox: r, saveCheckBoxValue: i, forwardFormRef: s, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, billingCheckBoxValue: p, shippingCheckBoxValue: B, showBillingCheckBox: y, showShippingCheckBox: g, hasDefaultShippingAddress: w, hasDefaultBillingAddress: v, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: V, onError: d, onChange: L, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) => n("div", { className: U(["account-address-form"]), children: n(vn, { hideActionFormButtons: e, formName: t, showFormLoader: a, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, shippingCheckBoxValue: B, billingCheckBoxValue: p, showShippingCheckBox: g, showBillingCheckBox: y, hasDefaultShippingAddress: w, hasDefaultBillingAddress: v, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: V, onError: d, onChange: L, forwardFormRef: s, showSaveCheckBox: r, saveCheckBoxValue: i, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) });
-Ke.displayName = "AddressForm";
-const Mn = { success: n(vr, {}), warning: n(_r, {}), error: n(La, {}) }, ht = () => {
-  const [e, t] = _({}), a = M((r) => {
+}, ea = ({ hideActionFormButtons: e, formName: t, showFormLoader: a, showSaveCheckBox: r, saveCheckBoxValue: i, forwardFormRef: s, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, billingCheckBoxValue: p, shippingCheckBoxValue: B, showBillingCheckBox: _, showShippingCheckBox: g, hasDefaultShippingAddress: w, hasDefaultBillingAddress: v, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: I, onError: d, onChange: L, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) => n("div", { className: q(["account-address-form"]), children: n(_n, { hideActionFormButtons: e, formName: t, showFormLoader: a, slots: l, addressesFormTitle: o, className: u, addressFormId: m, inputsDefaultValueSet: c, shippingCheckBoxValue: B, billingCheckBoxValue: p, showShippingCheckBox: g, showBillingCheckBox: _, hasDefaultShippingAddress: w, hasDefaultBillingAddress: v, isOpen: f, fieldIdPrefix: A, onSubmit: C, onCloseBtnClick: b, onSuccess: I, onError: d, onChange: L, forwardFormRef: s, showSaveCheckBox: r, saveCheckBoxValue: i, isB2BFlow: x, enforceB2BPermissions: T, permissions: O }) });
+ea.displayName = "AddressForm";
+const Rn = { success: n(_r, {}), warning: n(Lr, {}), error: n(Sa, {}) }, vt = () => {
+  const [e, t] = y({}), a = D((r) => {
     if (!(r != null && r.type)) {
       t({});
       return;
     }
-    const i = Mn[r.type];
+    const i = Rn[r.type];
     t({ ...r, icon: i });
   }, []);
   return { inLineAlertProps: e, handleSetInLineAlert: a };
-}, Fn = ({ ordersInMinifiedView: e, minifiedView: t, pageSize: a, selectedDate: r, selectedPage: i, searchText: s, handleSetFirstOrderDate: l, handleSetInLineAlert: o }) => {
-  const u = J({ searchError: "Account.fullSizeView.OrdersList.OrdersListSearch.error" }), [m, c] = _([]), [p, B] = _({ totalPages: 1, currentPage: 1, pageSize: 1 }), [y, g] = _(!1), [w, v] = _(""), [f, A] = _(0), C = M(() => {
+}, Hn = ({ ordersInMinifiedView: e, minifiedView: t, pageSize: a, selectedDate: r, selectedPage: i, searchText: s, handleSetFirstOrderDate: l, handleSetInLineAlert: o }) => {
+  const u = K({ searchError: "Account.fullSizeView.OrdersList.OrdersListSearch.error" }), [m, c] = y([]), [p, B] = y({ totalPages: 1, currentPage: 1, pageSize: 1 }), [_, g] = y(!1), [w, v] = y(""), [f, A] = y(0), C = D(() => {
     A((b) => b + 1);
   }, []);
-  return W(() => {
-    st().then((b) => {
+  return J(() => {
+    dt().then((b) => {
       v(b.baseMediaUrl);
     });
-  }, []), W(() => {
-    const b = _a.on("companyContext/changed", C);
+  }, []), J(() => {
+    const b = Ca.on("companyContext/changed", C);
     return () => {
       b == null || b.off();
     };
-  }, [C]), W(() => {
+  }, [C]), J(() => {
     const b = new AbortController();
-    return g(!0), o == null || o(), Ot(t ? e : a, r, i, s, b.signal).then((V) => {
+    return g(!0), o == null || o(), Zt(t ? e : a, r, i, s, b.signal).then((I) => {
       if (!b.signal.aborted) {
-        if (!(V != null && V.items)) {
+        if (!(I != null && I.items)) {
           c([]), o == null || o({ type: "error", text: u.searchError });
           return;
         }
-        B(V.pageInfo), c(V.items), l == null || l(V.dateOfFirstOrder);
+        B(I.pageInfo), c(I.items), l == null || l(I.dateOfFirstOrder);
       }
     }).catch(() => {
       b.signal.aborted || (c([]), o == null || o({ type: "error", text: u.searchError }));
@@ -941,8 +950,8 @@ const Mn = { success: n(vr, {}), warning: n(_r, {}), error: n(La, {}) }, ht = ()
     }), () => {
       b.abort();
     };
-  }, [l, o, t, e, a, r, i, s, f, u.searchError]), { loading: y, orderHistoryListItems: m, pageInfo: p, placeholderImage: w, refetchOrders: C };
-}, ba = (e, t = 1) => {
+  }, [l, o, t, e, a, r, i, s, f, u.searchError]), { loading: _, orderHistoryListItems: m, pageInfo: p, placeholderImage: w, refetchOrders: C };
+}, _a = (e, t = 1) => {
   const a = /* @__PURE__ */ new Date(), r = new Date(a);
   switch (e) {
     case "sixMonthsAgo": {
@@ -957,42 +966,42 @@ const Mn = { success: n(vr, {}), warning: n(_r, {}), error: n(La, {}) }, ht = ()
       return "";
   }
   return { from: r == null ? void 0 : r.toISOString().split("T")[0], to: `${a == null ? void 0 : a.toISOString().split("T")[0]} 23:59:59` };
-}, On = (e) => {
+}, Zn = (e) => {
   const t = [], a = (/* @__PURE__ */ new Date()).getFullYear();
   for (let r = e; r <= a - 1; r++) t.push({ value: `{"from":"${r}-01-01","to":"${r + 1}-01-01 23:59:59"}`, text: r.toString() });
   return t;
-}, $n = (e = "selectedDate") => {
-  const t = J({ pastSixMonths: "Account.fullSizeView.OrdersList.OrdersListSelectDate.pastSixMonths", currentYear: "Account.fullSizeView.OrdersList.OrdersListSelectDate.currentYear", viewAll: "Account.fullSizeView.OrdersList.OrdersListSelectDate.viewAll" }), [a, r] = _(), [i, s] = _(JSON.stringify(ba("sixMonthsAgo", 6))), [l, o] = _(1), [u, m] = _("");
-  W(() => {
+}, zn = (e = "selectedDate") => {
+  const t = K({ pastSixMonths: "Account.fullSizeView.OrdersList.OrdersListSelectDate.pastSixMonths", currentYear: "Account.fullSizeView.OrdersList.OrdersListSelectDate.currentYear", viewAll: "Account.fullSizeView.OrdersList.OrdersListSelectDate.viewAll" }), [a, r] = y(), [i, s] = y(JSON.stringify(_a("sixMonthsAgo", 6))), [l, o] = y(1), [u, m] = y("");
+  J(() => {
     window == null || window.scrollTo({ top: 100, behavior: "smooth" });
   }, [l]);
-  const c = _e(() => {
-    const g = [{ value: JSON.stringify(ba("sixMonthsAgo", 6)), text: t.pastSixMonths }, { value: JSON.stringify(ba("oneYearAgo", 1)), text: t.currentYear }, { value: "viewAll", text: t.viewAll }];
+  const c = ye(() => {
+    const g = [{ value: JSON.stringify(_a("sixMonthsAgo", 6)), text: t.pastSixMonths }, { value: JSON.stringify(_a("oneYearAgo", 1)), text: t.currentYear }, { value: "viewAll", text: t.viewAll }];
     if (a) {
       const w = new Date(a).getFullYear();
-      g == null || g.splice(2, 0, ...On(w));
+      g == null || g.splice(2, 0, ...Zn(w));
     }
     return g;
-  }, [t, a]), p = M((g) => {
+  }, [t, a]), p = D((g) => {
     r(g);
-  }, []), B = M((g) => {
+  }, []), B = D((g) => {
     const w = g.target.value;
     s(w), o(1);
-  }, []), y = M((g) => {
+  }, []), _ = D((g) => {
     m(g), g && e === "allOrders" && s("viewAll"), o(1);
   }, [e]);
-  return { selectableDateList: c, selectedDate: i, selectedPage: l, searchText: u, handleSelectDate: B, handleSearch: y, setSelectedPage: o, handleSetFirstOrderDate: p };
-}, Rn = ({ actionLabel: e, actionDisabled: t, clearLabel: a, onClear: r, error: i, ...s }) => S("div", { className: U(["account-orders-list__search-input", ["account-orders-list__search-input--has-clear", !t], ["account-orders-list__search-input--error", !!i]]), children: [n(at, { ...s, error: i, "aria-invalid": !!i }), S("div", { className: "account-orders-list__search-actions", children: [t ? null : n(fe, { className: "account-orders-list__search-clear", type: "button", variant: "tertiary", icon: n(wr, {}), "aria-label": a, onClick: r }), n(fe, { className: "account-orders-list__search-submit", type: "submit", variant: "tertiary", icon: n(yr, {}), "aria-label": e, disabled: t })] })] }), Hn = ({ handleSearch: e, refetchOrders: t, searchText: a }) => {
-  const r = J({ action: "Account.fullSizeView.OrdersList.OrdersListSearch.action", clear: "Account.fullSizeView.OrdersList.OrdersListSearch.clear", label: "Account.fullSizeView.OrdersList.OrdersListSearch.label", minimumLength: "Account.fullSizeView.OrdersList.OrdersListSearch.minimumLength", placeholder: "Account.fullSizeView.OrdersList.OrdersListSearch.placeholder" }), [i, s] = _(a), [l, o] = _(""), u = Re(null), m = `${ua()}-order-search`, c = !!(i.trim() || a), p = (g) => {
+  return { selectableDateList: c, selectedDate: i, selectedPage: l, searchText: u, handleSelectDate: B, handleSearch: _, setSelectedPage: o, handleSetFirstOrderDate: p };
+}, Un = ({ actionLabel: e, actionDisabled: t, clearLabel: a, onClear: r, error: i, ...s }) => S("div", { className: q(["account-orders-list__search-input", ["account-orders-list__search-input--has-clear", !t], ["account-orders-list__search-input--error", !!i]]), children: [n(rt, { ...s, error: i, "aria-invalid": !!i }), S("div", { className: "account-orders-list__search-actions", children: [t ? null : n(fe, { className: "account-orders-list__search-clear", type: "button", variant: "tertiary", icon: n(Ar, {}), "aria-label": a, onClick: r }), n(fe, { className: "account-orders-list__search-submit", type: "submit", variant: "tertiary", icon: n(Br, {}), "aria-label": e, disabled: t })] })] }), qn = ({ handleSearch: e, refetchOrders: t, searchText: a }) => {
+  const r = K({ action: "Account.fullSizeView.OrdersList.OrdersListSearch.action", clear: "Account.fullSizeView.OrdersList.OrdersListSearch.clear", label: "Account.fullSizeView.OrdersList.OrdersListSearch.label", minimumLength: "Account.fullSizeView.OrdersList.OrdersListSearch.minimumLength", placeholder: "Account.fullSizeView.OrdersList.OrdersListSearch.placeholder" }), [i, s] = y(a), [l, o] = y(""), u = Ve(null), m = `${ma()}-order-search`, c = !!(i.trim() || a), p = (g) => {
     o(""), s(g), g !== a ? e(g) : g && t();
   }, B = () => {
     const g = i.trim();
-    if (g.length > 0 && g.length < Zt) {
+    if (g.length > 0 && g.length < jt) {
       o(r.minimumLength);
       return;
     }
     p(g);
-  }, y = () => {
+  }, _ = () => {
     var g;
     p("");
     const w = (g = u.current) == null ? void 0 : g.elements.namedItem("orderSearch");
@@ -1000,17 +1009,17 @@ const Mn = { success: n(vr, {}), warning: n(_r, {}), error: n(La, {}) }, ht = ()
   };
   return n("form", { ref: u, className: "account-orders-list__search", role: "search", "aria-label": r.action, onSubmit: (g) => {
     g.preventDefault(), B();
-  }, children: n(He, { label: r.label, error: l || void 0, children: n(Rn, { id: m, name: "orderSearch", value: i, maxLength: $t, placeholder: r.placeholder, actionLabel: r.action, actionDisabled: !c, clearLabel: r.clear, onClear: y, onInput: (g) => {
+  }, children: n(ze, { label: r.label, error: l || void 0, children: n(Un, { id: m, name: "orderSearch", value: i, maxLength: zt, placeholder: r.placeholder, actionLabel: r.action, actionDisabled: !c, clearLabel: r.clear, onClear: _, onInput: (g) => {
     s(g.currentTarget.value), o("");
   } }) }) });
-}, Zn = ({ className: e, withHeader: t = !0, minifiedView: a = !1, withThumbnails: r = !0, withFilter: i = !0, withSearch: s = !1, searchScope: l = "selectedDate", ordersInMinifiedView: o = 1, pageSize: u = 10, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: y, slots: g }) => {
-  const w = a ? "minifiedView" : "fullSizeView", v = J({ containerTitle: `Account.${w}.OrdersList.containerTitle`, dateOrderPlaced: `Account.${w}.OrdersList.dateOrderPlaced`, loading: "Account.OrdersList.loading", loaded: "Account.OrdersList.loaded" }), { selectableDateList: f, selectedDate: A, handleSelectDate: C, selectedPage: b, searchText: V, handleSearch: d, setSelectedPage: L, handleSetFirstOrderDate: x } = $n(l), { inLineAlertProps: T, handleSetInLineAlert: O } = ht(), { pageInfo: k, loading: Z, orderHistoryListItems: I, placeholderImage: P, refetchOrders: h } = Fn({ minifiedView: a, pageSize: u, ordersInMinifiedView: o, selectedDate: A, selectedPage: b, searchText: V, handleSetFirstOrderDate: x, handleSetInLineAlert: O });
-  return S("div", { children: [t ? n(Ze, { "aria-label": v.containerTitle, role: "region", title: v.containerTitle, divider: !a, className: U(["account-orders-list-header-title", ["account-orders-list-header", a]]), level: a ? 2 : 1 }) : null, S("div", { className: U(["account-orders-list", e]), children: [n(et, { message: Z ? v.loading : v.loaded }), !a && (s || i) ? S("div", { className: "account-orders-list__controls", children: [i ? n(He, { className: "account-orders-list__date-select", label: v.dateOrderPlaced, children: n(Va, { id: "orderDatePicker", value: A, name: "orderDatePicker", "aria-label": v.dateOrderPlaced, options: f, handleSelect: C }) }) : null, s ? n(Hn, { handleSearch: d, refetchOrders: h, searchText: V }) : null] }) : null, T.text ? n(ze, { "data-testid": "ordersListInLineAlert", className: "account-orders-list__notification", type: T.type, variant: "secondary", heading: T.text, icon: T.icon }) : null, Z ? n(me, { children: Array.from(Array(k == null ? void 0 : k.pageSize).keys()).map((N) => n(ta, { testId: "orderSkeletonLoader", withCard: !1 }, N)) }) : n(me, { children: I.length ? n(me, { children: I.map((N, $) => n(Br, { placeholderImage: P, routeTracking: B, routeOrderProduct: y, routeReturnDetails: p, minifiedView: a, item: N, withThumbnails: r, slots: g, children: g != null && g.OrdersListAction ? n(Te, { "data-testid": `ordersListActionSlot_${$}`, name: "OrdersListAction", slot: g == null ? void 0 : g.OrdersListAction, context: { orderHistoryListItem: N } }) : n(qa, { minifiedView: a, orderNumber: N.number, orderToken: N.token, routeOrderDetails: c }) }, $)) }) : n(ca, { isEmpty: !I.length, typeList: "orders", minifiedView: a }) }), !a && (k == null ? void 0 : k.totalPages) > 1 ? n(ea, { totalPages: k == null ? void 0 : k.totalPages, currentPage: b, onChange: L }) : null, a ? n(qa, { minifiedView: a, routeOrdersList: m }) : null] })] });
+}, jn = ({ className: e, withHeader: t = !0, minifiedView: a = !1, withThumbnails: r = !0, withFilter: i = !0, withSearch: s = !1, searchScope: l = "selectedDate", ordersInMinifiedView: o = 1, pageSize: u = 10, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: _, slots: g }) => {
+  const w = a ? "minifiedView" : "fullSizeView", v = K({ containerTitle: `Account.${w}.OrdersList.containerTitle`, dateOrderPlaced: `Account.${w}.OrdersList.dateOrderPlaced`, loading: "Account.OrdersList.loading", loaded: "Account.OrdersList.loaded" }), { selectableDateList: f, selectedDate: A, handleSelectDate: C, selectedPage: b, searchText: I, handleSearch: d, setSelectedPage: L, handleSetFirstOrderDate: x } = zn(l), { inLineAlertProps: T, handleSetInLineAlert: O } = vt(), { pageInfo: k, loading: z, orderHistoryListItems: N, placeholderImage: P, refetchOrders: h } = Hn({ minifiedView: a, pageSize: u, ordersInMinifiedView: o, selectedDate: A, selectedPage: b, searchText: I, handleSetFirstOrderDate: x, handleSetInLineAlert: O });
+  return S("div", { children: [t ? n(Ue, { "aria-label": v.containerTitle, role: "region", title: v.containerTitle, divider: !a, className: q(["account-orders-list-header-title", ["account-orders-list-header", a]]), level: a ? 2 : 1 }) : null, S("div", { className: q(["account-orders-list", e]), children: [n(tt, { message: z ? v.loading : v.loaded }), !a && (s || i) ? S("div", { className: "account-orders-list__controls", children: [i ? n(ze, { className: "account-orders-list__date-select", label: v.dateOrderPlaced, children: n(Da, { id: "orderDatePicker", value: A, name: "orderDatePicker", "aria-label": v.dateOrderPlaced, options: f, handleSelect: C }) }) : null, s ? n(qn, { handleSearch: d, refetchOrders: h, searchText: I }) : null] }) : null, T.text ? n(Oe, { "data-testid": "ordersListInLineAlert", className: "account-orders-list__notification", type: T.type, variant: "secondary", heading: T.text, icon: T.icon }) : null, z ? n(ue, { children: Array.from(Array(k == null ? void 0 : k.pageSize).keys()).map((E) => n(ia, { testId: "orderSkeletonLoader", withCard: !1 }, E)) }) : n(ue, { children: N.length ? n(ue, { children: N.map((E, $) => n(Pr, { placeholderImage: P, routeTracking: B, routeOrderProduct: _, routeReturnDetails: p, minifiedView: a, item: E, withThumbnails: r, slots: g, children: g != null && g.OrdersListAction ? n(Ie, { "data-testid": `ordersListActionSlot_${$}`, name: "OrdersListAction", slot: g == null ? void 0 : g.OrdersListAction, context: { orderHistoryListItem: E } }) : n(Ga, { minifiedView: a, orderNumber: E.number, orderToken: E.token, routeOrderDetails: c }) }, $)) }) : n(pa, { isEmpty: !N.length, typeList: "orders", minifiedView: a }) }), !a && (k == null ? void 0 : k.totalPages) > 1 ? n(ra, { totalPages: k == null ? void 0 : k.totalPages, currentPage: b, onChange: L }) : null, a ? n(Ga, { minifiedView: a, routeOrdersList: m }) : null] })] });
 };
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const zn = ({ selectedAddress: e = null, suggestedAddress: t, originalAddress: a, handleSelectedAddress: r }) => {
-  const [i, s] = _(e), [l, o] = _(!1), u = _e(() => !t || !a ? null : { ...a, ...t }, [a, t]), m = M(async (c) => {
+const Gn = ({ selectedAddress: e = null, suggestedAddress: t, originalAddress: a, handleSelectedAddress: r }) => {
+  const [i, s] = y(e), [l, o] = y(!1), u = ye(() => !t || !a ? null : { ...a, ...t }, [a, t]), m = D(async (c) => {
     s(c);
     const p = c === "suggested" ? u : a;
     o(!0);
@@ -1020,173 +1029,173 @@ const zn = ({ selectedAddress: e = null, suggestedAddress: t, originalAddress: a
       o(!1);
     }
   }, [u, a, r]);
-  return W(() => {
+  return J(() => {
     i && m(i);
-  }, [i, m]), n(Sn, { busy: l, originalAddress: a, selection: i, suggestedAddress: u, onSelectionChange: m });
+  }, [i, m]), n(En, { busy: l, originalAddress: a, selection: i, suggestedAddress: u, onSelectionChange: m });
 };
-zn.displayName = "AddressValidation";
+Gn.displayName = "AddressValidation";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const Un = (e, t) => e && t ? "selectedAddress" : e ? "selectedShippingAddress" : t ? "selectedBillingAddress" : "default", qn = ({ hideActionFormButtons: e, fieldIdPrefix: t, b2bEnabled: a, formName: r, slots: i, title: s, headerLevel: l, addressFormTitle: o, defaultSelectAddressId: u, showFormLoader: m, forwardFormRef: c, showSaveCheckBox: p, saveCheckBoxValue: B, selectShipping: y, selectBilling: g, selectable: w, className: v, withHeader: f, minifiedView: A, withActionsInMinifiedView: C, withActionsInFullSizeView: b, inputsDefaultValueSet: V, showShippingCheckBox: d, showBillingCheckBox: L, shippingCheckBoxValue: x, billingCheckBoxValue: T, onAddressData: O, routeAddressesPage: k, onSubmit: Z, onSuccess: I, onError: P, contextMode: h, pageSize: N }) => {
-  const $ = A ? "minifiedView" : "fullSizeView", F = r ?? Un(y, g), z = h || (w ? "checkout" : "addressBook");
-  return n("div", { className: U(["account-addresses", v]), "data-testid": "addressesid", children: n(jr, { inputName: F, minifiedViewKey: $, hideActionFormButtons: e, fieldIdPrefix: t, b2bEnabled: a, slots: i, title: s, headerLevel: l, addressFormTitle: o, defaultSelectAddressId: u, showFormLoader: m, onAddressData: O, forwardFormRef: c, selectShipping: y, selectBilling: g, showSaveCheckBox: p, saveCheckBoxValue: B, selectable: w, className: v, withHeader: f, minifiedView: A, withActionsInMinifiedView: C, withActionsInFullSizeView: b, inputsDefaultValueSet: V, billingCheckBoxValue: T, shippingCheckBoxValue: x, showBillingCheckBox: L, showShippingCheckBox: d, routeAddressesPage: k, onSubmit: Z, onSuccess: I, onError: P, contextMode: z, pageSize: N }) });
+const Wn = (e, t) => e && t ? "selectedAddress" : e ? "selectedShippingAddress" : t ? "selectedBillingAddress" : "default", Jn = ({ hideActionFormButtons: e, fieldIdPrefix: t, b2bEnabled: a, formName: r, slots: i, title: s, headerLevel: l, addressFormTitle: o, defaultSelectAddressId: u, showFormLoader: m, forwardFormRef: c, showSaveCheckBox: p, saveCheckBoxValue: B, selectShipping: _, selectBilling: g, selectable: w, className: v, withHeader: f, minifiedView: A, withActionsInMinifiedView: C, withActionsInFullSizeView: b, inputsDefaultValueSet: I, showShippingCheckBox: d, showBillingCheckBox: L, shippingCheckBoxValue: x, billingCheckBoxValue: T, onAddressData: O, routeAddressesPage: k, onSubmit: z, onSuccess: N, onError: P, contextMode: h, pageSize: E }) => {
+  const $ = A ? "minifiedView" : "fullSizeView", F = r ?? Wn(_, g), U = h || (w ? "checkout" : "addressBook");
+  return n("div", { className: q(["account-addresses", v]), "data-testid": "addressesid", children: n(Yr, { inputName: F, minifiedViewKey: $, hideActionFormButtons: e, fieldIdPrefix: t, b2bEnabled: a, slots: i, title: s, headerLevel: l, addressFormTitle: o, defaultSelectAddressId: u, showFormLoader: m, onAddressData: O, forwardFormRef: c, selectShipping: _, selectBilling: g, showSaveCheckBox: p, saveCheckBoxValue: B, selectable: w, className: v, withHeader: f, minifiedView: A, withActionsInMinifiedView: C, withActionsInFullSizeView: b, inputsDefaultValueSet: I, billingCheckBoxValue: T, shippingCheckBoxValue: x, showBillingCheckBox: L, showShippingCheckBox: d, routeAddressesPage: k, onSubmit: z, onSuccess: N, onError: P, contextMode: U, pageSize: E }) });
 };
-qn.displayName = "Addresses";
+Jn.displayName = "Addresses";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const jn = ({ className: e, withHeader: t, minifiedView: a, withThumbnails: r, withFilter: i, withSearch: s, searchScope: l, ordersInMinifiedView: o, pageSize: u, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: y, slots: g }) => n("div", { className: U(["account-orders-list", e]), "data-testid": "ordersListId", children: n(Zn, { className: e, withHeader: t, minifiedView: a, withThumbnails: r, withFilter: i, withSearch: s, searchScope: l, ordersInMinifiedView: o, pageSize: u, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: y, slots: g }) });
-jn.displayName = "OrdersList";
+const Yn = ({ className: e, withHeader: t, minifiedView: a, withThumbnails: r, withFilter: i, withSearch: s, searchScope: l, ordersInMinifiedView: o, pageSize: u, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: _, slots: g }) => n("div", { className: q(["account-orders-list", e]), "data-testid": "ordersListId", children: n(jn, { className: e, withHeader: t, minifiedView: a, withThumbnails: r, withFilter: i, withSearch: s, searchScope: l, ordersInMinifiedView: o, pageSize: u, routeOrdersList: m, routeOrderDetails: c, routeReturnDetails: p, routeTracking: B, routeOrderProduct: _, slots: g }) });
+Yn.displayName = "OrdersList";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const Gn = ({ pageSize: e = 10, enabled: t = !0, authenticated: a = !0, contextKey: r = "" } = {}) => {
+const Kn = ({ pageSize: e = 10, enabled: t = !0, authenticated: a = !0, contextKey: r = "" } = {}) => {
   if (!Number.isSafeInteger(e) || e < 1) throw new RangeError("Customer review page size must be a positive integer.");
-  const [i, s] = _({ contextKey: r, initialPageSize: e, pageSize: e, currentPage: 1 }), l = i.contextKey === r && i.initialPageSize === e, o = l ? i.pageSize : e, u = l ? i.currentPage : 1, m = JSON.stringify([r, o, u, t, a]), [c, p] = _({ key: "", page: null, error: !1, loading: !0 }), [B, y] = _(0), [g, w] = _(null), v = (g == null ? void 0 : g.key) === m ? g : null, f = c.key === m ? c.page : null, A = c.key !== m || c.loading, C = c.key === m && c.error;
-  return W(() => {
+  const [i, s] = y({ contextKey: r, initialPageSize: e, pageSize: e, currentPage: 1 }), l = i.contextKey === r && i.initialPageSize === e, o = l ? i.pageSize : e, u = l ? i.currentPage : 1, m = JSON.stringify([r, o, u, t, a]), [c, p] = y({ key: "", page: null, error: !1, loading: !0 }), [B, _] = y(0), [g, w] = y(null), v = (g == null ? void 0 : g.key) === m ? g : null, f = c.key === m ? c.page : null, A = c.key !== m || c.loading, C = c.key === m && c.error;
+  return J(() => {
     const b = new AbortController();
-    return w(null), p({ key: m, page: null, error: !1, loading: !0 }), t && a && zt({ pageSize: o, currentPage: u, signal: b.signal }).then((V) => {
-      b.signal.aborted || p({ key: m, page: V, error: !1, loading: !1 });
-    }).catch((V) => {
-      b.signal.aborted || (console.error("[Account Reviews] Failed to load customer reviews.", V), p({ key: m, page: null, error: !0, loading: !1 }));
+    return w(null), p({ key: m, page: null, error: !1, loading: !0 }), t && a && Gt({ pageSize: o, currentPage: u, signal: b.signal }).then((I) => {
+      b.signal.aborted || p({ key: m, page: I, error: !1, loading: !1 });
+    }).catch((I) => {
+      b.signal.aborted || (console.error("[Account Reviews] Failed to load customer reviews.", I), p({ key: m, page: null, error: !0, loading: !1 }));
     }), () => b.abort();
-  }, [m, B, t, a, o, u]), { page: f, pageSize: o, currentPage: u, selected: v, loading: A, failed: C, changePage: (b, V = o) => {
-    !Number.isSafeInteger(b) || b < 1 || A || V === o && f && b > Math.max(1, f.pageInfo.totalPages) || s({ contextKey: r, initialPageSize: e, pageSize: V, currentPage: b });
-  }, selectReview: (b, V) => {
-    w({ key: m, review: b, index: V });
-  }, clearSelection: () => w(null), retry: () => y((b) => b + 1) };
-}, Wn = ({ minifiedView: e = !1, pageSize: t = e ? 3 : 10, enabled: a = !0, authenticated: r = !0, contextKey: i = "", ...s }) => {
-  const l = Gn({ pageSize: t, enabled: a, authenticated: r, contextKey: i });
-  return n(Tn, { ...s, ...l, initialPageSize: t, minifiedView: e, enabled: a, authenticated: r });
+  }, [m, B, t, a, o, u]), { page: f, pageSize: o, currentPage: u, selected: v, loading: A, failed: C, changePage: (b, I = o) => {
+    !Number.isSafeInteger(b) || b < 1 || A || I === o && f && b > Math.max(1, f.pageInfo.totalPages) || s({ contextKey: r, initialPageSize: e, pageSize: I, currentPage: b });
+  }, selectReview: (b, I) => {
+    w({ key: m, review: b, index: I });
+  }, clearSelection: () => w(null), retry: () => _((b) => b + 1) };
+}, Xn = ({ minifiedView: e = !1, pageSize: t = e ? 3 : 10, enabled: a = !0, authenticated: r = !0, contextKey: i = "", ...s }) => {
+  const l = Kn({ pageSize: t, enabled: a, authenticated: r, contextKey: i });
+  return n($n, { ...s, ...l, initialPageSize: t, minifiedView: e, enabled: a, authenticated: r });
 };
-Wn.displayName = "ProductReviews";
+Xn.displayName = "ProductReviews";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const Jn = (e) => {
+const Qn = (e) => {
   if (!(e != null && e.dateOfBirth)) return e;
   const { dateOfBirth: t, ...a } = e;
   return { ...a, dob: t };
-}, Yn = "accountContext";
-var Xe = ((e) => (e.EDIT_ACCOUNT_EVENT = "edit-account", e))(Xe || {});
-const Kn = { EDIT_ACCOUNT_EVENT: "edit-account" };
-function ft() {
+}, ei = "accountContext";
+var aa = ((e) => (e.EDIT_ACCOUNT_EVENT = "edit-account", e))(aa || {});
+const ai = { EDIT_ACCOUNT_EVENT: "edit-account" };
+function wt() {
   return window.adobeDataLayer = window.adobeDataLayer || [], window.adobeDataLayer;
 }
-function Xn(e, t) {
-  const a = ft();
+function ti(e, t) {
+  const a = wt();
   a.push({ [e]: null }), a.push({ [e]: t });
 }
-function Qn(e, t) {
-  ft().push((a) => {
+function ri(e, t) {
+  wt().push((a) => {
     const r = a.getState ? a.getState() : {};
     a.push({ event: e, eventInfo: { ...r, ...t } });
   });
 }
-function ei(e) {
-  const t = qt(e);
-  Xn(Yn, t), Qn(Kn.EDIT_ACCOUNT_EVENT);
+function ni(e) {
+  const t = Jt(e);
+  ti(ei, t), ri(ai.EDIT_ACCOUNT_EVENT);
 }
-const Qa = (e, t) => {
+const at = (e, t) => {
   const a = sessionStorage.getItem("accountStoreConfig"), r = { ...a ? JSON.parse(a) : {}, ...t };
   switch (e) {
     case "edit-account":
-      ei(r);
+      ni(r);
       break;
     default:
       return null;
   }
-}, ai = ({ handleSetInLineAlert: e }) => {
-  const t = J({ accountSuccess: "Account.minifiedView.CustomerInformation.editCustomerInformation.accountSuccess", accountError: "Account.minifiedView.CustomerInformation.editCustomerInformation.accountError", genderMale: "Account.minifiedView.CustomerInformation.genderMale", genderFemale: "Account.minifiedView.CustomerInformation.genderFemale" }), [a, r] = _(!0), [i, s] = _(!1), [l, o] = _(!1), [u, m] = _(!1), [c, p] = _(!1), [B, y] = _(!1), [g, w] = _([]), [v, f] = _(null), [A, C] = _([]), [b, V] = _({}), [d, L] = _(""), [x, T] = _(""), O = M((D) => {
-    const { value: H } = D == null ? void 0 : D.target;
-    H.length && p(!1), H.length || p(!0);
-  }, []), k = M((D) => {
-    L(D);
-  }, []), Z = M((D) => {
-    V(D);
-  }, []), I = M(() => {
+}, ii = ({ handleSetInLineAlert: e }) => {
+  const t = K({ accountSuccess: "Account.minifiedView.CustomerInformation.editCustomerInformation.accountSuccess", accountError: "Account.minifiedView.CustomerInformation.editCustomerInformation.accountError", genderMale: "Account.minifiedView.CustomerInformation.genderMale", genderFemale: "Account.minifiedView.CustomerInformation.genderFemale" }), [a, r] = y(!0), [i, s] = y(!1), [l, o] = y(!1), [u, m] = y(!1), [c, p] = y(!1), [B, _] = y(!1), [g, w] = y([]), [v, f] = y(null), [A, C] = y([]), [b, I] = y({}), [d, L] = y(""), [x, T] = y(""), O = D((V) => {
+    const { value: Z } = V == null ? void 0 : V.target;
+    Z.length && p(!1), Z.length || p(!0);
+  }, []), k = D((V) => {
+    L(V);
+  }, []), z = D((V) => {
+    I(V);
+  }, []), N = D(() => {
     o(!0), m(!1), e(), k("");
-  }, [e, k]), P = M((D) => {
-    D == null || D(), o(!1);
-  }, []), h = M(() => {
+  }, [e, k]), P = D((V) => {
+    V == null || V(), o(!1);
+  }, []), h = D(() => {
     m(!0), o(!1), e(), k("");
-  }, [e, k]), N = M((D) => {
-    D == null || D(), m(!1);
-  }, []), $ = M((D, H) => {
-    D === "success" ? e({ type: "success", text: H ?? t.accountSuccess }) : D === "error" ? e({ type: "error", text: H ?? t.accountError }) : e(), s(!1);
-  }, [e, t]), F = M(() => {
-    ot().then((D) => {
-      var H;
-      const K = (H = D == null ? void 0 : D.createdAt) == null ? void 0 : H.split(" ")[0], j = Jn({ ...D, gender: D.gender === 1 ? t.genderMale : t.genderFemale });
-      f(j), T(K);
+  }, [e, k]), E = D((V) => {
+    V == null || V(), m(!1);
+  }, []), $ = D((V, Z) => {
+    V === "success" ? e({ type: "success", text: Z ?? t.accountSuccess }) : V === "error" ? e({ type: "error", text: Z ?? t.accountError }) : e(), s(!1);
+  }, [e, t]), F = D(() => {
+    lt().then((V) => {
+      var Z;
+      const Q = (Z = V == null ? void 0 : V.createdAt) == null ? void 0 : Z.split(" ")[0], j = Qn({ ...V, gender: V.gender === 1 ? t.genderMale : t.genderFemale });
+      f(j), T(Q);
     });
   }, [t.genderFemale, t.genderMale]);
-  W(() => {
+  J(() => {
     F();
-  }, []), W(() => {
-    oa("customer_account_edit").then((D) => {
-      C(D);
-      const H = D.map(({ name: K, customUpperCode: j, orderNumber: he, label: Ae }) => ({ name: j, orderNumber: he, label: $r.includes(K) ? null : Ae }));
-      w(H);
+  }, []), J(() => {
+    la("customer_account_edit").then((V) => {
+      C(V);
+      const Z = V.map(({ name: Q, customUpperCode: j, orderNumber: ge, label: be }) => ({ name: j, orderNumber: ge, label: zr.includes(Q) ? null : be }));
+      w(Z);
     });
-  }, []), W(() => {
-    b.email && b.email !== (v == null ? void 0 : v.email) ? y(!0) : b.email && b.email === (v == null ? void 0 : v.email) && y(!1);
+  }, []), J(() => {
+    b.email && b.email !== (v == null ? void 0 : v.email) ? _(!0) : b.email && b.email === (v == null ? void 0 : v.email) && _(!1);
   }, [v == null ? void 0 : v.email, b]);
-  const z = _e(() => !g || !v ? [] : g.filter(({ name: D }) => D !== void 0 && v[D]).map((D) => ({ name: D.name, orderNumber: D.orderNumber, value: v[D.name], label: D.label })), [v, g]);
-  W(() => {
-    z != null && z.length && r(!1);
-  }, [z]);
-  const oe = _e(() => A == null ? void 0 : A.map((D) => ({ ...D, defaultValue: D != null && D.customUpperCode && v ? v[D.customUpperCode] ?? "" : "" })).map((D) => D.customUpperCode === "gender" ? { ...D, defaultValue: D.defaultValue === "Male" ? 1 : 2 } : D), [A, v]), Y = M(async (D, H) => {
-    const K = Pa(D.target), { email: j, password: he, ...Ae } = K, Ne = j !== (v == null ? void 0 : v.email) && he.length === 0;
-    if (!H) {
-      Ne && p(!0);
+  const U = ye(() => !g || !v ? [] : g.filter(({ name: V }) => V !== void 0 && v[V]).map((V) => ({ name: V.name, orderNumber: V.orderNumber, value: v[V.name], label: V.label })), [v, g]);
+  J(() => {
+    U != null && U.length && r(!1);
+  }, [U]);
+  const se = ye(() => A == null ? void 0 : A.map((V) => ({ ...V, defaultValue: V != null && V.customUpperCode && v ? v[V.customUpperCode] ?? "" : "" })).map((V) => V.customUpperCode === "gender" ? { ...V, defaultValue: V.defaultValue === "Male" ? 1 : 2 } : V), [A, v]), X = D(async (V, Z) => {
+    const Q = Na(V.target), { email: j, password: ge, ...be } = Q, Ee = j !== (v == null ? void 0 : v.email) && ge.length === 0;
+    if (!Z) {
+      Ee && p(!0);
       return;
     }
     if (p(!1), s(!0), j === (v == null ? void 0 : v.email)) {
-      k(""), Ca(ka(Ae, "account")).then((ue) => {
-        ue && (F(), $("success"), Qa(Xe == null ? void 0 : Xe.EDIT_ACCOUNT_EVENT, { ...K }));
-      }).catch((ue) => {
-        $("error", ue.message);
+      k(""), La(Ea(be, "account")).then((de) => {
+        de && (F(), $("success"), at(aa == null ? void 0 : aa.EDIT_ACCOUNT_EVENT, { ...Q }));
+      }).catch((de) => {
+        $("error", de.message);
       });
       return;
     }
-    if (Ne) {
+    if (Ee) {
       p(!0), s(!1);
       return;
     }
-    j != null && j.length && he != null && he.length && Ut({ email: j, password: he }).then((ue) => {
-      ue && Ca(ka(Ae, "account")).then((Ce) => {
-        Ce && (F(), $("success"), Qa(Xe == null ? void 0 : Xe.EDIT_ACCOUNT_EVENT, { ...K }));
-      }).catch((Ce) => {
-        $("error", Ce.message);
+    j != null && j.length && ge != null && ge.length && Wt({ email: j, password: ge }).then((de) => {
+      de && La(Ea(be, "account")).then((_e) => {
+        _e && (F(), $("success"), at(aa == null ? void 0 : aa.EDIT_ACCOUNT_EVENT, { ...Q }));
+      }).catch((_e) => {
+        $("error", _e.message);
       });
-    }).catch((ue) => {
-      $("error", ue.message);
+    }).catch((de) => {
+      $("error", de.message);
     });
   }, [v, k, F, $]);
-  return { createdAt: x, errorPasswordEmpty: c, passwordValue: d, showPasswordOnEmailChange: B, orderedCustomerData: z, loading: a, normalizeFieldsConfig: oe, submitLoading: i, showEditForm: u, showChangePassword: l, handleShowChangePassword: I, handleHideChangePassword: P, handleShowEditForm: h, handleHideEditForm: N, handleUpdateCustomerInformation: Y, handleInputChange: Z, handleSetPassword: k, handleOnBlurPassword: O, renderAlertMessage: $ };
-}, ti = ({ className: e, withHeader: t = !0, slots: a }) => {
-  const r = J({ containerTitle: "Account.minifiedView.CustomerInformation.containerTitle" }), { inLineAlertProps: i, handleSetInLineAlert: s } = ht(), { createdAt: l, errorPasswordEmpty: o, passwordValue: u, showPasswordOnEmailChange: m, orderedCustomerData: c, loading: p, normalizeFieldsConfig: B, submitLoading: y, showEditForm: g, showChangePassword: w, handleShowChangePassword: v, handleHideChangePassword: f, handleShowEditForm: A, handleHideEditForm: C, handleUpdateCustomerInformation: b, handleInputChange: V, handleSetPassword: d, handleOnBlurPassword: L } = ai({ handleSetInLineAlert: s });
-  return p ? n("div", { "data-testid": "customerInformationLoader", children: n(ta, { withCard: !0 }) }) : S("div", { className: U(["account-customer-information", e]), children: [t ? n(Ze, { title: r.containerTitle, divider: !1, className: "customer-information__title", level: 2 }) : null, n(Ln, { createdAt: l, slots: a, orderedCustomerData: c, showEditForm: g, showChangePassword: w, handleShowChangePassword: v, handleShowEditForm: A }), w ? n(Cn, { inLineAlertProps: i, handleSetInLineAlert: s, handleHideChangePassword: f }) : null, g ? n(Bn, { inLineAlertProps: i, submitLoading: y, formFieldsList: B, errorPasswordEmpty: o, passwordValue: u, showPasswordOnEmailChange: m, handleSetPassword: d, handleOnBlurPassword: L, handleUpdateCustomerInformation: b, handleHideEditForm: C, handleInputChange: V }) : null] });
+  return { createdAt: x, errorPasswordEmpty: c, passwordValue: d, showPasswordOnEmailChange: B, orderedCustomerData: U, loading: a, normalizeFieldsConfig: se, submitLoading: i, showEditForm: u, showChangePassword: l, handleShowChangePassword: N, handleHideChangePassword: P, handleShowEditForm: h, handleHideEditForm: E, handleUpdateCustomerInformation: X, handleInputChange: z, handleSetPassword: k, handleOnBlurPassword: O, renderAlertMessage: $ };
+}, si = ({ className: e, withHeader: t = !0, slots: a }) => {
+  const r = K({ containerTitle: "Account.minifiedView.CustomerInformation.containerTitle" }), { inLineAlertProps: i, handleSetInLineAlert: s } = vt(), { createdAt: l, errorPasswordEmpty: o, passwordValue: u, showPasswordOnEmailChange: m, orderedCustomerData: c, loading: p, normalizeFieldsConfig: B, submitLoading: _, showEditForm: g, showChangePassword: w, handleShowChangePassword: v, handleHideChangePassword: f, handleShowEditForm: A, handleHideEditForm: C, handleUpdateCustomerInformation: b, handleInputChange: I, handleSetPassword: d, handleOnBlurPassword: L } = ii({ handleSetInLineAlert: s });
+  return p ? n("div", { "data-testid": "customerInformationLoader", children: n(ia, { withCard: !0 }) }) : S("div", { className: q(["account-customer-information", e]), children: [t ? n(Ue, { title: r.containerTitle, divider: !1, className: "customer-information__title", level: 2 }) : null, n(kn, { createdAt: l, slots: a, orderedCustomerData: c, showEditForm: g, showChangePassword: w, handleShowChangePassword: v, handleShowEditForm: A }), w ? n(Sn, { inLineAlertProps: i, handleSetInLineAlert: s, handleHideChangePassword: f }) : null, g ? n(Pn, { inLineAlertProps: i, submitLoading: _, formFieldsList: B, errorPasswordEmpty: o, passwordValue: u, showPasswordOnEmailChange: m, handleSetPassword: d, handleOnBlurPassword: L, handleUpdateCustomerInformation: b, handleHideEditForm: C, handleInputChange: I }) : null] });
 };
-ti.displayName = "CustomerInformation";
+si.displayName = "CustomerInformation";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ri = (e) => {
-  const [t, a] = _(!0), [r, i] = _(!1), [s, l] = _(!1), [o, u] = _(!1), [m, c] = _(!1), p = Re(!1), B = Re(vt((v) => {
-    Ca({ allowRemoteShoppingAssistance: v }).catch((f) => {
+const oi = (e) => {
+  const [t, a] = y(!0), [r, i] = y(!1), [s, l] = y(!1), [o, u] = y(!1), [m, c] = y(!1), p = Ve(!1), B = Ve(yt((v) => {
+    La({ allowRemoteShoppingAssistance: v }).catch((f) => {
       console.error("Failed to update remote shopping assistance:", f), l(!v), u(!1);
     });
   }, 500)).current;
-  W(() => () => {
+  J(() => () => {
     var v;
     (v = B.cancel) == null || v.call(B);
-  }, [B]), W(() => {
+  }, [B]), J(() => {
     const v = (e == null ? void 0 : e.shoppingAssistanceEnabled) ?? !1;
     i(v);
-  }, [e]), W(() => {
+  }, [e]), J(() => {
     if (!e) {
       a(!1), c(!1);
       return;
     }
-    a(!0), ot().then((v) => {
+    a(!0), lt().then((v) => {
       const f = v.allowRemoteShoppingAssistance ?? !1;
       p.current || (l(f), u(!1)), c(!0);
     }).catch((v) => {
@@ -1195,25 +1204,25 @@ const ri = (e) => {
       a(!1);
     });
   }, [e]);
-  const y = M((v) => {
+  const _ = D((v) => {
     p.current = !0, c(!0), l(v), u(!1), B(v);
-  }, [B]), g = M(() => {
+  }, [B]), g = D(() => {
     u(!0);
   }, []), w = (!t || p.current) && m && r && !s && !o;
-  return { loading: t, isRemoteShoppingAssistanceAvailable: r, isRemoteShoppingAssistanceEnabled: s, showAlert: w, handleCheckboxChange: y, handleDismissAlert: g };
-}, ni = ({ className: e }) => {
-  const t = J({ checkboxLabel: "Account.sellerAssistedBuyingSettings.checkboxLabel", checkboxTooltip: "Account.sellerAssistedBuyingSettings.checkboxTooltip", alertMessage: "Account.sellerAssistedBuyingSettings.alertMessage", featureDisabledMessage: "Account.sellerAssistedBuyingSettings.featureDisabledMessage" }), { loading: a, remoteShoppingAssistanceConfigs: r } = Da(), { loading: i, isRemoteShoppingAssistanceAvailable: s, isRemoteShoppingAssistanceEnabled: l, showAlert: o, handleCheckboxChange: u, handleDismissAlert: m } = ri(r);
-  return n("div", { className: U(["account-seller-assisted-buying-settings", e]), "data-testid": "sellerAssistedBuyingSettingsId", children: n(Pn, { loading: a || i, isRemoteShoppingAssistanceEnabled: l, showAlert: o, checkboxLabel: (r == null ? void 0 : r.shoppingAssistanceCheckboxTitle) || t.checkboxLabel, checkboxTooltip: (r == null ? void 0 : r.shoppingAssistanceCheckboxTooltip) ?? t.checkboxTooltip, alertMessage: t.alertMessage, featureDisabledMessage: t.featureDisabledMessage, handleCheckboxChange: u, handleDismissAlert: m, isRemoteShoppingAssistanceAvailable: s }) });
+  return { loading: t, isRemoteShoppingAssistanceAvailable: r, isRemoteShoppingAssistanceEnabled: s, showAlert: w, handleCheckboxChange: _, handleDismissAlert: g };
+}, di = ({ className: e }) => {
+  const t = K({ checkboxLabel: "Account.sellerAssistedBuyingSettings.checkboxLabel", checkboxTooltip: "Account.sellerAssistedBuyingSettings.checkboxTooltip", alertMessage: "Account.sellerAssistedBuyingSettings.alertMessage", featureDisabledMessage: "Account.sellerAssistedBuyingSettings.featureDisabledMessage" }), { loading: a, remoteShoppingAssistanceConfigs: r } = Ma(), { loading: i, isRemoteShoppingAssistanceAvailable: s, isRemoteShoppingAssistanceEnabled: l, showAlert: o, handleCheckboxChange: u, handleDismissAlert: m } = oi(r);
+  return n("div", { className: q(["account-seller-assisted-buying-settings", e]), "data-testid": "sellerAssistedBuyingSettingsId", children: n(In, { loading: a || i, isRemoteShoppingAssistanceEnabled: l, showAlert: o, checkboxLabel: (r == null ? void 0 : r.shoppingAssistanceCheckboxTitle) || t.checkboxLabel, checkboxTooltip: (r == null ? void 0 : r.shoppingAssistanceCheckboxTooltip) ?? t.checkboxTooltip, alertMessage: t.alertMessage, featureDisabledMessage: t.featureDisabledMessage, handleCheckboxChange: u, handleDismissAlert: m, isRemoteShoppingAssistanceAvailable: s }) });
 };
-ni.displayName = "SellerAssistedBuyingSettings";
+di.displayName = "SellerAssistedBuyingSettings";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const ii = (e = {}) => {
-  const { pageSize: t = 10 } = e, [a, r] = _(!0), [i, s] = _(null), [l, o] = _(null), [u, m] = _(1);
-  W(() => {
+const li = (e = {}) => {
+  const { pageSize: t = 10 } = e, [a, r] = y(!0), [i, s] = y(null), [l, o] = y(null), [u, m] = y(1);
+  J(() => {
     m(1);
-  }, [t]), W(() => {
-    r(!0), o(null), jt(t, u).then((p) => {
+  }, [t]), J(() => {
+    r(!0), o(null), Yt(t, u).then((p) => {
       s(p);
     }).catch((p) => {
       console.error("Failed to fetch admin assistance actions:", p), o(p instanceof Error ? p.message : String(p));
@@ -1221,19 +1230,19 @@ const ii = (e = {}) => {
       r(!1);
     });
   }, [u, t]);
-  const c = M((p) => {
+  const c = D((p) => {
     m(p);
   }, []);
   return { loading: a, adminAssistanceActions: i, error: l, currentPage: u, handlePageChange: c };
-}, si = ({ className: e, pageSize: t = 10, withWrapper: a = !0 }) => {
-  const r = J({ actionHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.action", dateHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.date", detailsHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.details", emptyStateMessage: "Account.sellerAssistedBuyingActivity.emptyStateMessage", errorMessage: "Account.sellerAssistedBuyingActivity.errorMessage", featureDisabledMessage: "Account.sellerAssistedBuyingActivity.featureDisabledMessage", placeOrder: "Account.sellerAssistedBuyingActivity.actionTypes.place_order", addToCart: "Account.sellerAssistedBuyingActivity.actionTypes.add_to_cart", removeFromCart: "Account.sellerAssistedBuyingActivity.actionTypes.remove_from_cart", removeCartItem: "Account.sellerAssistedBuyingActivity.actionTypes.remove_cart_item", updateQty: "Account.sellerAssistedBuyingActivity.actionTypes.update_qty", applyCoupon: "Account.sellerAssistedBuyingActivity.actionTypes.apply_coupon", removeCoupon: "Account.sellerAssistedBuyingActivity.actionTypes.remove_coupon", updateAddress: "Account.sellerAssistedBuyingActivity.actionTypes.update_address", updatePayment: "Account.sellerAssistedBuyingActivity.actionTypes.update_payment", updateShipping: "Account.sellerAssistedBuyingActivity.actionTypes.update_shipping", addProductNote: "Account.sellerAssistedBuyingActivity.actionTypes.add_product_note", updateCustomerInfo: "Account.sellerAssistedBuyingActivity.actionTypes.update_customer_info", save: "Account.sellerAssistedBuyingActivity.actionTypes.save" }), { loading: i, adminAssistanceActions: s, error: l, currentPage: o, handlePageChange: u } = ii({ pageSize: t }), { loading: m, remoteShoppingAssistanceConfigs: c } = Da(), p = { action: r.actionHeader, date: r.dateHeader, details: r.detailsHeader }, B = { place_order: r.placeOrder, add_to_cart: r.addToCart, remove_from_cart: r.removeFromCart, remove_cart_item: r.removeCartItem, update_qty: r.updateQty, apply_coupon: r.applyCoupon, remove_coupon: r.removeCoupon, update_address: r.updateAddress, update_payment: r.updatePayment, update_shipping: r.updateShipping, add_product_note: r.addProductNote, update_customer_info: r.updateCustomerInfo, save: r.save };
-  return n("div", { className: U(["account-seller-assisted-buying-activity", e]), "data-testid": "sellerAssistedBuyingActivityId", children: n(kn, { loading: m || i, adminAssistanceActions: s, tableHeaders: p, actionTypesMap: B, emptyStateMessage: r.emptyStateMessage, featureDisabledMessage: r.featureDisabledMessage, isRemoteShoppingAssistanceAvailable: (c == null ? void 0 : c.shoppingAssistanceEnabled) ?? !1, errorMessage: l ? r.errorMessage : void 0, currentPage: o, onPageChange: u, withWrapper: a }) });
+}, ci = ({ className: e, pageSize: t = 10, withWrapper: a = !0 }) => {
+  const r = K({ actionHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.action", dateHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.date", detailsHeader: "Account.sellerAssistedBuyingActivity.tableHeaders.details", emptyStateMessage: "Account.sellerAssistedBuyingActivity.emptyStateMessage", errorMessage: "Account.sellerAssistedBuyingActivity.errorMessage", featureDisabledMessage: "Account.sellerAssistedBuyingActivity.featureDisabledMessage", placeOrder: "Account.sellerAssistedBuyingActivity.actionTypes.place_order", addToCart: "Account.sellerAssistedBuyingActivity.actionTypes.add_to_cart", removeFromCart: "Account.sellerAssistedBuyingActivity.actionTypes.remove_from_cart", removeCartItem: "Account.sellerAssistedBuyingActivity.actionTypes.remove_cart_item", updateQty: "Account.sellerAssistedBuyingActivity.actionTypes.update_qty", applyCoupon: "Account.sellerAssistedBuyingActivity.actionTypes.apply_coupon", removeCoupon: "Account.sellerAssistedBuyingActivity.actionTypes.remove_coupon", updateAddress: "Account.sellerAssistedBuyingActivity.actionTypes.update_address", updatePayment: "Account.sellerAssistedBuyingActivity.actionTypes.update_payment", updateShipping: "Account.sellerAssistedBuyingActivity.actionTypes.update_shipping", addProductNote: "Account.sellerAssistedBuyingActivity.actionTypes.add_product_note", updateCustomerInfo: "Account.sellerAssistedBuyingActivity.actionTypes.update_customer_info", save: "Account.sellerAssistedBuyingActivity.actionTypes.save" }), { loading: i, adminAssistanceActions: s, error: l, currentPage: o, handlePageChange: u } = li({ pageSize: t }), { loading: m, remoteShoppingAssistanceConfigs: c } = Ma(), p = { action: r.actionHeader, date: r.dateHeader, details: r.detailsHeader }, B = { place_order: r.placeOrder, add_to_cart: r.addToCart, remove_from_cart: r.removeFromCart, remove_cart_item: r.removeCartItem, update_qty: r.updateQty, apply_coupon: r.applyCoupon, remove_coupon: r.removeCoupon, update_address: r.updateAddress, update_payment: r.updatePayment, update_shipping: r.updateShipping, add_product_note: r.addProductNote, update_customer_info: r.updateCustomerInfo, save: r.save };
+  return n("div", { className: q(["account-seller-assisted-buying-activity", e]), "data-testid": "sellerAssistedBuyingActivityId", children: n(Vn, { loading: m || i, adminAssistanceActions: s, tableHeaders: p, actionTypesMap: B, emptyStateMessage: r.emptyStateMessage, featureDisabledMessage: r.featureDisabledMessage, isRemoteShoppingAssistanceAvailable: (c == null ? void 0 : c.shoppingAssistanceEnabled) ?? !1, errorMessage: l ? r.errorMessage : void 0, currentPage: o, onPageChange: u, withWrapper: a }) });
 };
-si.displayName = "SellerAssistedBuyingActivity";
+ci.displayName = "SellerAssistedBuyingActivity";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
-const oi = ({ className: e, ...t }) => n("div", { className: U(["account-payment-methods-root", e]), "data-testid": "paymentMethodsRoot", children: n(Nn, { ...t }) });
-oi.displayName = "PaymentMethods";
+const ui = ({ className: e, ...t }) => n("div", { className: q(["account-payment-methods-root", e]), "data-testid": "paymentMethodsRoot", children: n(Dn, { ...t }) });
+ui.displayName = "PaymentMethods";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
 (function(e, t) {
@@ -1256,14 +1265,14 @@ All Rights Reserved. */
   }
 })('.account-form{display:grid;flex-direction:column;gap:var(--spacing-medium)}@media (min-width: 768px){.account-form{display:grid;grid-template-columns:repeat(2,1fr)}.account-form>.dropin-field:nth-child(1),.account-form>.dropin-field:nth-child(2){grid-column:span 1}.account-form>.dropin-field:nth-child(3),.account-form>.dropin-field:nth-child(4),.account-form>.dropin-field:nth-child(5){grid-column:span 2}.account-form>.dropin-field:nth-child(6),.account-form>.dropin-field:nth-child(7){grid-column:span 1}.account-form>.dropin-field:nth-child(8),.account-form>.dropin-field:nth-child(9){grid-column:span 1}.account-form>.dropin-field:nth-child(n+10){grid-column:span 2}.account-form>.account-address-form--saveAddressBook{grid-column:span 2}}.account-form [class$=-hidden]{position:absolute;opacity:0;height:0;width:0;overflow:hidden;clip:rect(0,0,0,0);display:none}.account-form .dropin-input:focus-visible,.account-form .dropin-picker__select:focus-visible,.account-form button:focus-visible{scroll-margin:var(--spacing-medium)}.account-account-loaders--card-loader{margin-bottom:var(--spacing-small)}.account-account-loaders--picker-loader div:first-child{max-width:200px}.account-account-loaders--picker-loader div:nth-child(3){max-width:400px}.account-account-loaders--address-actions-loader{display:block;width:168px}.account-address-card{margin-bottom:var(--spacing-small)}.account-address-card .dropin-card__content{display:grid;grid-template-columns:1fr auto;gap:var(--spacing-small) 0px;grid-template-areas:"description action" "labels action"}.account-address-card .account-address-card__action{display:flex;justify-content:flex-end;align-items:baseline;cursor:pointer;grid-area:action}.account-address-card .account-address-card__action--editbutton{margin-left:var(--spacing-small)}.account-address-card .account-address-card__action button{padding:0}.account-address-card .account-address-card__action button:hover{text-decoration:underline}.account-address-card .account-address-card__description{grid-area:description;margin:0;padding:0}.account-address-card .account-address-card__labels{display:flex;gap:0 var(--spacing-xsmall);grid-area:labels}.account-address-card .account-address-card__description p{font:var(--type-body-1-default-font);letter-spacing:var(--type-body-1-default-letter-spacing);line-height:var(--spacing-xbig);color:var(--color-neutral-800);padding:0;margin:0 var(--spacing-xsmall) 0 0}.account-address-card .account-address-card__description p:nth-child(1),.account-address-card .account-address-card__description p:nth-child(2){margin:0 var(--spacing-xsmall) var(--spacing-xsmall) 0;color:var(--color-neutral-800);font:var(--type-button-2-font);font-weight:500;cursor:default}.account-address-card .account-address-card__description p:nth-child(1),.account-address-card .account-address-card__description p:nth-child(3),.account-address-card .account-address-card__description p:nth-child(4),.account-address-card .account-address-card__description p:nth-child(6){float:left}.account-actions-address{cursor:pointer;padding:var(--spacing-xsmall) var(--spacing-medium);border-radius:var(--shape-border-radius-2);border:var(--shape-border-width-2) solid var(--color-neutral-400);background-color:var(--color-neutral-50);width:100%;height:88px;display:flex;align-items:center;justify-content:space-between}.account-actions-address--selectable{max-width:100%;width:auto}.account-actions-address--no-permission,.account-actions-address--loading{box-sizing:border-box;width:100%;cursor:default;pointer-events:none}.account-actions-address__title{font:var(--type-button-2-font);letter-spacing:var(--type-button-2-letter-spacing);-moz-appearance:none;appearance:none;-webkit-appearance:none;color:var(--color-neutral-800)}.account-actions-address svg{stroke:var(--shape-icon-stroke-4);color:var(--color-neutral-800)}.account-actions-address:focus-visible{scroll-margin:var(--spacing-medium)}@supports (height: 100dvh){.account-address-modal .dropin-modal{height:100dvh}}.account-address-modal--overlay{position:relative;padding:var(--spacing-small) var(--spacing-small) var(--spacing-small) var(--spacing-small);width:100%;margin:auto;max-width:340px}@media (min-width: 768px){.account-address-modal--overlay{position:relative;padding:var(--spacing-xbig) var(--spacing-xxbig) var(--spacing-xxbig) var(--spacing-xxbig);width:100%;margin:auto;max-width:721px}.account-address-card .dropin-card__content{padding:var(--spacing-small)}}.dropin-modal__body--medium>.dropin-modal__header-title,.dropin-modal__body--full>.dropin-modal__header-title,.account-address-modal .dropin-modal__content{margin:0;align-items:center}.account-address-modal .dropin-modal__header-title-content h3{font:var(--type-headline-1-font);letter-spacing:var(--type-headline-1-letter-spacing);margin:0;padding:0}.account-address-modal .account-address-modal__spinner{position:absolute;top:0;left:0;background-color:var(--color-neutral-200);opacity:.8;width:100%;height:100%;display:flex;justify-content:center;align-items:center;z-index:1}.account-address-modal p{margin:var(--spacing-small) 0}@media (min-width: 768px){.account-address-modal p{color:var(--color-neutral-800);font:var(--type-body-2-strong-font);letter-spacing:var(--type-body-2-strong-letter-spacing);margin-bottom:var(--spacing-medium)}}.account-address-modal .account-address-modal__buttons{display:flex;align-items:center;justify-content:right;gap:0 var(--spacing-small)}.account-empty-list{margin-bottom:var(--spacing-small)}.account-empty-list.account-empty-list--minified,.account-empty-list .dropin-card{border:none}.account-empty-list .dropin-card__content{gap:0;padding:var(--spacing-xxbig)}.account-empty-list.account-empty-list--minified .dropin-card__content{flex-direction:row;align-items:center;padding:var(--spacing-big) var(--spacing-small)}.account-empty-list .dropin-card__content svg{width:64px;height:64px;margin-bottom:var(--spacing-medium);color:var(--color-neutral-800)}.account-empty-list.account-empty-list--minified .dropin-card__content svg{margin:0 var(--spacing-small) 0 0;width:32px;height:32px;color:var(--color-neutral-500)}.account-empty-list .dropin-card__content p{font:var(--type-headline-1-font);letter-spacing:var(--type-headline-1-letter-spacing);color:var(--color-neutral-800)}.account-empty-list.account-empty-list--minified .dropin-card__content p{font:var(--type-body-1-strong-font);color:var(--color-neutral-800)}.account-orders-list-action{margin:0;padding:0;border:none;background-color:transparent;cursor:pointer;text-decoration:none}a.account-orders-list-action:focus-visible{display:inline-block;scroll-margin:var(--spacing-medium)}.account-orders-list-action--minifiedView{width:100%;text-align:left;font:var(--type-body-1-default-font)}.account-orders-list-action.account-orders-list-action--minifiedView:hover{text-decoration:none}.account-orders-list-action--minifiedView .account-orders-list-action__card-wrapper{display:flex;justify-content:space-between;align-items:center;color:var(--color-neutral-800);height:calc(88px - var(--spacing-small) * 2)}.account-orders-list-action__card-wrapper>p{font:var(--type-button-2-font);letter-spacing:var(--type-button-2-letter-spacing)}.account-orders-list-action__card-wrapper svg,.account-orders-list-action svg{color:var(--color-neutral-800)}.account-orders-list-action--minifiedView .dropin-card__content{padding:var(--spacing-small) var(--spacing-medium)}.account-orders-list-action--minifiedView p{font:var(--type-body-1-strong-font)}.account-orders-list-card{height:100%;margin-bottom:var(--spacing-small);scroll-margin:var(--spacing-medium)}.account-orders-list-card .dropin-card__content{padding:var(--spacing-medium);display:grid;grid-template-areas:"content actions" "imageList actions";gap:0;max-height:100%}.account-orders-list-card .account-orders-list-card__content{grid-area:content;margin-bottom:var(--spacing-small)}.account-orders-list-card__content--quantity{font-weight:500;color:var(--color-neutral-800)}.account-orders-list-card__content--track_number,.account-orders-list-card__content--return_number{font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-orders-list-card .account-orders-list-card__content>div:first-child{font-weight:500}.account-orders-list-card .account-orders-list-card__content p,.account-orders-list-card .account-orders-list-card__content div{padding:0;text-align:left;font:var(--type-body-1-default-font);margin:0 0 var(--spacing-small) 0;color:var(--color-neutral-800)}.account-orders-list-card p.account-orders-list-card__content--product-name{margin:0}.account-orders-list-card .account-orders-list-card__product-list{list-style:none;margin:0;padding:0}.account-orders-list-card .account-orders-list-card__product-list .account-orders-list-card__content--product-name{padding:0;text-align:left;font:var(--type-body-1-default-font);margin:0;color:var(--color-neutral-800)}.account-orders-list-card .account-orders-list-card__content p:last-child{margin:0}.account-orders-list-card .account-orders-list-card__content div{font:var(--type-button-2-font);margin-bottom:var(--spacing-small)}.account-orders-list-card .account-orders-list-card__actions{grid-area:actions}.account-orders-list-card .account-orders-list-card__images{overflow:auto}.account-orders-list-card .account-orders-list-card__images .dropin-content-grid__content{grid-template-columns:repeat(6,max-content)!important}.account-orders-list-card .account-orders-list-card__images-3 .dropin-content-grid__content{grid-template-columns:repeat(3,max-content)!important}.account-orders-list-card .account-orders-list-card__images img{object-fit:contain;width:65px;height:65px}.account-orders-list-card .account-orders-list-card__actions{position:relative;align-self:center;margin-left:auto}.account-orders-list-card .account-orders-list-card__actions a:focus-visible{scroll-margin:var(--spacing-medium)}@media (min-width: 768px){.account-orders-list-card.account-orders-list-card--full .dropin-card__content{max-height:100%}}.account-addresses-header{margin-bottom:var(--spacing-medium)}.account-addresses-header-title .dropin-header-container__title{margin:0}.account-addresses-wrapper{box-sizing:border-box;position:relative}.account-addresses-wrapper--select-view{position:relative;margin:0;padding:0;border:none}.account-addresses-wrapper--select-view input[type=radio]{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden}.account-addresses-wrapper--select-view .account-addresses-wrapper__label{cursor:pointer;display:block;border-radius:0}.account-addresses-wrapper--select-view .account-addresses-wrapper__label .account-address-card{border-radius:0}.account-addresses-wrapper--select-view .account-addresses-wrapper__label:nth-child(2){border-radius:var(--shape-border-radius-1) var(--shape-border-radius-1) 0 0}.account-addresses-wrapper--select-view>.account-addresses-wrapper__label:nth-child(2)>.account-address-card{border-radius:var(--shape-border-radius-1) var(--shape-border-radius-1) 0 0}.account-addresses-wrapper--select-view>.account-addresses-wrapper__footer-section>.account-addresses-wrapper__label:last-child,.account-addresses-wrapper--select-view>.account-addresses-wrapper__footer-section>.account-addresses-wrapper__label:last-child>.account-actions-address.account-actions-address--address{border-radius:0 0 var(--shape-border-radius-1) var(--shape-border-radius-1)}.account-addresses-wrapper--select-view .account-addresses-wrapper__label .account-address-card,.account-addresses-wrapper--select-view .account-addresses-wrapper__label .account-actions-address.account-actions-address--address{background-color:var(--color-neutral-200)}.account-addresses-wrapper--select-view input[type=radio]:checked+.account-addresses-wrapper__label>.account-address-card{border:var(--shape-border-width-1) solid var(--color-neutral-900);position:relative}.account-addresses-wrapper--select-view input[type=radio]:focus+.account-addresses-wrapper__label>.account-address-card,.account-addresses-wrapper--select-view input[type=radio]:focus+.account-addresses-wrapper__label>.account-actions-address.account-actions-address--address{border:var(--shape-border-width-1) solid var(--color-neutral-900);outline:var(--spacing-xxsmall) solid var(--color-button-focus);position:relative}.account-addresses-wrapper--select-view input[type=radio]:checked+.account-addresses-wrapper__label>.account-addresses-form__footer__wrapper{border:var(--shape-border-width-1) solid var(--color-neutral-900);position:relative}.account-addresses-wrapper--select-view input[type=radio]:checked+.account-addresses-wrapper__label .account-address-card,.account-addresses-wrapper--select-view input[type=radio]:checked+.account-addresses-wrapper__label .account-actions-address.account-actions-address--address{background-color:var(--color-neutral-50)}.account-addresses-wrapper--select-view .account-address-card{margin:0}.account-addresses-wrapper--select-view .account-addresses-form__footer__wrapper{padding:var(--spacing-medium)}.account-addresses__pagination{margin:var(--spacing-medium) 0;display:flex;justify-content:center}.account-address-form-wrapper{box-sizing:border-box;background-color:var(--color-neutral-50)}.account-address-form-wrapper__notification{margin-bottom:var(--spacing-medium)}.account-address-form-wrapper__title{color:var(--color-neutral-800);font:var(--type-headline-2-strong-font);letter-spacing:var(--type-headline-2-strong-letter-spacing);margin-bottom:var(--spacing-medium)}.account-address-form-wrapper__buttons{display:flex;align-items:center;justify-content:end;gap:0 var(--spacing-medium);margin-top:var(--spacing-medium)}.account-address-form-wrapper__buttons--empty{gap:0;margin:0;padding:0;display:inline-block}.account-address-form-wrapper__buttons button{min-width:142px}.account-change-password .dropin-card__content{gap:0}.account-change-password__title{margin-bottom:var(--spacing-medium)}.account-change-password__title .dropin-header-container__title{margin:0}.account-change-password .account-change-password__notification,.account-change-password .account-change-password__fields .account-change-password__fields-item{margin-bottom:var(--spacing-medium)}.account-change-password .account-change-password__fields .account-change-password__fields-item:last-child{margin-bottom:0}.account-change-password .account-change-password__actions{display:flex;justify-content:right;align-items:center;gap:0 var(--grid-3-gutters)}.account-change-password .account-change-password__actions button{min-width:144px}.account-change-password .dropin-input-password__eye-icon:focus-visible,.account-change-password .dropin-input:focus-visible,.account-change-password .account-change-password__actions button:focus-visible{scroll-margin:var(--spacing-medium)}.account-edit-customer-information__title{margin-bottom:var(--spacing-medium)}.account-edit-customer-information__title .dropin-header-container__title{margin:0}.account-edit-customer-information .dropin-card__content{gap:0}.account-edit-customer-information .account-edit-customer-information__notification{margin-bottom:var(--spacing-medium)}.account-edit-customer-information .account-edit-customer-information-form__field:nth-child(n+3),.account-edit-customer-information .account-edit-customer-information__password{grid-column:span 2}.account-edit-customer-information .account-edit-customer-information__actions{display:flex;justify-content:end;align-items:center;gap:0 var(--grid-2-gutters);grid-column:span 2}.account-edit-customer-information .account-edit-customer-information__actions button{min-width:144px}.customer-information__title{margin-bottom:var(--spacing-medium)}.customer-information__title .dropin-header-container__title{margin:0}.account-customer-information-card-short{margin-bottom:var(--spacing-small)}.account-customer-information-card .dropin-card__content{gap:0}.account-customer-information-card__wrapper{display:grid;grid-template-columns:1fr;align-items:start;gap:var(--grid-1-gutters) 0}.account-customer-information-card .account-customer-information-card__actions{margin-left:auto;display:flex;justify-content:space-between;align-items:center;gap:0 var(--grid-2-gutters)}@media (max-width: 300px){.account-customer-information-card .account-customer-information-card__actions{align-items:self-end;flex-direction:column-reverse}}.account-customer-information-card .account-customer-information-card__actions button{cursor:pointer;margin:0;padding:0}.account-customer-information-card__content p{font:var(--type-body-1-default-font);margin:0 var(--spacing-xsmall) 0 0;line-height:var(--spacing-xbig);padding:0}.account-customer-information-card__content p:nth-child(1),.account-customer-information-card__content p:nth-child(2){font:var(--type-body-1-strong-font);font-weight:500;margin:0 var(--spacing-xsmall) var(--spacing-xsmall) 0}.account-customer-information-card__content p:nth-child(1){float:left}.account-address-validation{display:grid;gap:var(--spacing-medium)}.account-address-validation__options--busy{opacity:.4;pointer-events:none}.account-address-validation__title{margin-bottom:var(--spacing-small)}.account-address-validation__title .dropin-header-container__title{margin:0}.account-address-validation__subtitle{color:var(--color-neutral-700);font:var(--type-body-2-default-font);letter-spacing:var(--type-body-2-default-letter-spacing)}.account-address-validation__options{display:grid;gap:var(--spacing-xbig);grid-template-columns:1fr 1fr}.account-address-validation__option{margin:0}.account-address-validation__option-title{margin-bottom:var(--spacing-xsmall)}.account-seller-assisted-buying-settings-control{display:flex;flex-direction:column;gap:var(--spacing-small)}.account-seller-assisted-buying-settings-control__checkbox-row{display:flex;align-items:center}.account-seller-assisted-buying-settings-control__info-container{position:relative;display:inline-flex;margin-left:var(--spacing-xsmall)}.account-seller-assisted-buying-settings-control__info-icon{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;padding:0;border-radius:50%;border:1px solid var(--color-neutral-700);background:transparent;font-size:10px;font-weight:700;color:var(--color-neutral-700);cursor:help}.account-seller-assisted-buying-settings-control__tooltip{visibility:visible;opacity:1;background-color:var(--color-neutral-800);color:var(--color-neutral-50);text-align:left;width:300px;word-wrap:break-word;border-radius:4px;padding:var(--spacing-xsmall);position:absolute;z-index:2;bottom:125%;left:50%;transform:translate(-50%);white-space:normal;font:var(--type-details-caption-2-font);line-height:1.4;transition:opacity .3s,visibility .3s;pointer-events:none;box-shadow:0 2px 8px #00000026}.account-seller-assisted-buying-settings-control__tooltip-arrow{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border-width:4px;border-style:solid;border-color:var(--color-neutral-800) transparent transparent transparent}.account-seller-assisted-buying-activity-table{display:flex;flex-direction:column;gap:var(--spacing-medium);width:100%}.account-seller-assisted-buying-activity-table__table-wrapper{overflow-x:auto;width:100%}.account-seller-assisted-buying-activity-table__table{width:100%;min-width:600px}.account-seller-assisted-buying-activity-table__pagination{display:flex;justify-content:center;padding:var(--spacing-medium) 0}@media (max-width: 768px){.account-seller-assisted-buying-activity-table__table{min-width:unset}}.account-payment-card .dropin-card__content{display:grid;grid-template-columns:1fr auto;gap:var(--spacing-small) 0;grid-template-areas:"description action" "labels action"}.account-payment-card .account-payment-card__action{display:flex;justify-content:flex-end;align-items:baseline;cursor:pointer;grid-area:action}.account-payment-card .account-payment-card__action button{padding:0}.account-payment-card .account-payment-card__action button:hover{text-decoration:underline}.account-payment-card .account-payment-card__description{grid-area:description;margin:0;padding:0}.account-payment-card .account-payment-card__description p{font:var(--type-body-1-default-font);letter-spacing:var(--type-body-1-default-letter-spacing);line-height:var(--spacing-xbig);color:var(--color-neutral-800);padding:0;margin:0 var(--spacing-xsmall) 0 0}.account-payment-card .account-payment-card__description p:nth-child(1){margin:0 var(--spacing-xsmall) var(--spacing-xsmall) 0;color:var(--color-neutral-800);font:var(--type-button-2-font);font-weight:500;cursor:default}.account-payment-card .account-payment-card__card-brand{font:var(--type-button-2-font);font-weight:500;color:var(--color-neutral-800);margin:0 0 var(--spacing-xsmall) 0;padding:0}.account-payment-card .account-payment-card__card-number{font:var(--type-body-1-default-font);letter-spacing:var(--type-body-1-default-letter-spacing);line-height:var(--spacing-xbig);color:var(--color-neutral-800);margin:0;padding:0}.account-payment-card .account-payment-card__labels{display:flex;gap:0 var(--spacing-xsmall);grid-area:labels}.account-payment-card--minified .dropin-card__content{display:flex;flex-flow:row nowrap;align-items:center;gap:var(--spacing-small);grid-template-columns:unset;grid-template-areas:unset}.account-payment-card--minified .account-payment-card__description{display:flex;flex-flow:row nowrap;align-items:baseline;gap:var(--spacing-xsmall);flex:1 1 auto;min-width:0;order:1}.account-payment-card--minified .account-payment-card__description p{margin:0}.account-payment-card--minified .account-payment-card__card-brand{margin:0;flex-shrink:0}.account-payment-card--minified .account-payment-card__card-number{margin:0;white-space:nowrap}.account-payment-card--minified .account-payment-card__labels{grid-area:unset;flex-shrink:0;order:2}.account-payment-card--minified .account-payment-card__action{grid-area:unset;margin-left:auto;flex-shrink:0;order:3}.account-payment-methods-header{margin-bottom:var(--spacing-medium)}.account-payment-methods-header-title .dropin-header-container__title{margin:0}.account-payment-methods__list{display:flex;flex-direction:column;gap:var(--spacing-small, .75rem)}.account-payment-methods__empty{width:100%}.account-payment-methods__alert{margin-bottom:var(--spacing-medium, 1rem)}@supports (height: 100dvh){.dropin-modal:has(.account-payment-modal--overlay){height:100dvh}}.account-payment-modal--overlay{position:relative;box-sizing:border-box;justify-self:center;min-width:0;width:min(340px,calc(100% - 2 * var(--spacing-medium)));margin-inline:auto;padding:var(--spacing-small) var(--spacing-small) var(--spacing-small) var(--spacing-small)}@media (min-width: 768px){.account-payment-modal--overlay{width:min(721px,calc(100% - 2 * var(--spacing-xxbig)));padding:var(--spacing-xbig) var(--spacing-xxbig) var(--spacing-xxbig) var(--spacing-xxbig)}.account-payment-card .dropin-card__content{padding:var(--spacing-small)}}.dropin-modal__body--medium>.dropin-modal__header-title,.dropin-modal__body--full>.dropin-modal__header-title,.account-payment-modal--overlay .dropin-modal__content{margin:0;align-items:center}.account-payment-modal--overlay .dropin-modal__header-title-content h3{font:var(--type-headline-1-font);letter-spacing:var(--type-headline-1-letter-spacing);margin:0;padding:0}.account-payment-modal .account-payment-modal__spinner{position:absolute;top:0;left:0;background-color:var(--color-neutral-200);opacity:.8;width:100%;height:100%;display:flex;justify-content:center;align-items:center;z-index:1}.account-payment-modal p{margin:var(--spacing-small) 0;color:var(--color-neutral-800);font:var(--type-body-2-strong-font);letter-spacing:var(--type-body-2-strong-letter-spacing)}@media (min-width: 768px){.account-payment-modal p{margin-bottom:var(--spacing-medium)}}.account-payment-modal .account-payment-modal__buttons{display:flex;flex-direction:column;align-items:stretch;gap:var(--spacing-small);margin-top:var(--spacing-medium)}.account-payment-modal .account-payment-modal__buttons>.dropin-button{width:100%;justify-content:center}@media (min-width: 768px){.account-payment-modal .account-payment-modal__buttons{flex-direction:row;align-items:center;justify-content:flex-end;gap:0 var(--spacing-small);margin-top:var(--spacing-xbig)}.account-payment-modal .account-payment-modal__buttons>.dropin-button{width:auto;justify-content:center}}.account-product-review-details{color:var(--color-neutral-800);font:var(--type-body-1-default-font);letter-spacing:var(--type-body-1-default-letter-spacing)}.account-product-review-details .dropin-card__content{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-medium);padding:var(--spacing-medium)}.account-product-review-details__product{display:flex;flex-direction:column;gap:var(--spacing-small);align-items:flex-start;min-width:0;overflow-wrap:anywhere;font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-review-details__product p{margin:0}.account-product-review-details__product img{width:180px;height:180px;max-width:100%;object-fit:contain}.account-product-review-details__content{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-small);min-width:0;overflow-wrap:anywhere}.account-product-review-details__summary{margin:0;font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-review-details__text{margin:0;white-space:pre-wrap}.account-product-review-details time{color:var(--color-neutral-700);font:var(--type-body-2-default-font);letter-spacing:var(--type-body-2-default-letter-spacing)}.account-product-review-details__criteria{display:grid;gap:var(--spacing-small);width:100%;margin:var(--spacing-small) 0 0}.account-product-review-details__average-rating,.account-product-review-details__criteria>div{display:flex;align-items:center;gap:var(--spacing-small);width:100%;min-width:0}.account-product-review-details__average-rating>span:first-child,.account-product-review-details__criteria dt{min-width:0;font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-review-details__average-rating>:last-child,.account-product-review-details__criteria dd{flex-shrink:0;margin:0}@media (min-width: 600px){.account-product-review-details .dropin-card__content{grid-template-columns:180px minmax(0,1fr);gap:var(--spacing-big)}}.account-product-reviews{color:var(--color-neutral-800);font:var(--type-body-1-default-font);letter-spacing:var(--type-body-1-default-letter-spacing);min-width:0}.account-product-reviews__header .dropin-header-container__title{margin:0}.account-product-reviews--minified .account-product-reviews__header{margin-bottom:var(--spacing-medium)}.account-product-reviews__table{position:relative;overflow-x:auto}.account-product-reviews table{border-collapse:collapse;width:100%;min-width:640px}.account-product-reviews th,.account-product-reviews td{padding:var(--spacing-medium) var(--spacing-small);text-align:start;vertical-align:top;border-bottom:var(--shape-border-width-1) solid var(--color-neutral-400);overflow-wrap:anywhere}.account-product-reviews th{font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-reviews__date,.account-product-reviews__rating,.account-product-reviews__action{white-space:nowrap}.account-product-reviews__summary{display:grid;gap:var(--spacing-small);list-style:none;margin:0;padding:0}.account-product-reviews__summary .dropin-card__content{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-small);padding:var(--spacing-medium)}.account-product-reviews__summary-product{overflow-wrap:anywhere;font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-reviews__summary-text{margin:0;overflow-wrap:anywhere}.account-product-reviews__summary-date{color:var(--color-neutral-700);font:var(--type-body-2-default-font);letter-spacing:var(--type-body-2-default-letter-spacing)}.account-product-reviews__back{display:inline-block;margin-top:var(--spacing-medium);font:var(--type-button-2-font);letter-spacing:var(--type-button-2-letter-spacing)}.account-product-reviews__view-all{display:block;margin-top:var(--spacing-small);color:inherit;text-decoration:none}.account-product-reviews__view-all:hover{text-decoration:none}.account-product-reviews__view-all .dropin-card__content{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:var(--spacing-small);padding:var(--spacing-medium);font:var(--type-body-1-strong-font);letter-spacing:var(--type-body-1-strong-letter-spacing)}.account-product-reviews__paging{display:flex;flex-direction:column;gap:var(--spacing-medium);margin-block:var(--spacing-medium)}.account-product-reviews__page-size{min-width:160px}.account-product-reviews__sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media (min-width: 600px){.account-product-reviews__summary .dropin-card__content{grid-template-columns:minmax(0,1fr) auto}.account-product-reviews__summary-text,.account-product-reviews__summary-date{grid-column:1 / -1}.account-product-reviews__paging{flex-direction:row;align-items:start;justify-content:space-between}}.account-orders-list-header{margin-bottom:var(--spacing-medium)}.account-orders-list-header-title .dropin-header-container__title{margin:0}.account-orders-list ul{list-style:none;margin:0;padding:0}.account-orders-list__notification{margin-bottom:var(--spacing-medium)}.account-orders-list__controls{display:flex;align-items:flex-start;gap:var(--spacing-medium);flex-wrap:wrap;margin-bottom:var(--spacing-xbig)}.account-orders-list__date-select{flex:0 1 224px;min-width:0}.account-orders-list__date-select .dropin-picker{width:100%;max-width:100%}.account-orders-list__search{flex:1 1 100%;max-width:100%;min-width:0;margin:0}.account-orders-list__search-input{--search-actions-width: var(--spacing-xbig);position:relative}.account-orders-list__search-input--has-clear{--search-actions-width: calc(var(--spacing-xbig) * 2)}.account-orders-list__search-input .dropin-input{padding-inline-end:calc(var(--search-actions-width) + var(--spacing-xsmall))}.account-orders-list__search-input--error .dropin-input{padding-inline-end:calc(var(--search-actions-width) + (var(--spacing-small) * 2))}.account-orders-list__search-input--error .dropin-input__field-icon--right{right:auto;inset-inline-end:calc(var(--search-actions-width) + var(--spacing-xsmall))}.account-orders-list__search-actions{position:absolute;inset-block-start:50%;inset-inline-end:0;transform:translateY(-50%);display:flex;align-items:center;z-index:2}@media (min-width: 768px){.account-orders-list__search{flex-basis:320px;max-width:400px;margin-inline-start:auto}}', { styleId: "account" });
 export {
-  Ke as AddressForm,
-  zn as AddressValidation,
-  qn as Addresses,
-  ti as CustomerInformation,
-  jn as OrdersList,
-  oi as PaymentMethods,
-  Wn as ProductReviews,
-  si as SellerAssistedBuyingActivity,
-  ni as SellerAssistedBuyingSettings
+  ea as AddressForm,
+  Gn as AddressValidation,
+  Jn as Addresses,
+  si as CustomerInformation,
+  Yn as OrdersList,
+  ui as PaymentMethods,
+  Xn as ProductReviews,
+  ci as SellerAssistedBuyingActivity,
+  di as SellerAssistedBuyingSettings
 };
 //# sourceMappingURL=containers.js.map

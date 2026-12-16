@@ -44,6 +44,8 @@ export declare const useAddresses: ({ b2bEnabled, selectShipping, selectBilling,
     totalPages: number;
     handlePageChange: (page: number) => void;
     useClientSidePagination: boolean;
+    addressBookError: boolean;
+    retryGetAddressesList: () => Promise<void>;
     hasDefaultShippingAddress: boolean;
     hasDefaultBillingAddress: boolean;
 };

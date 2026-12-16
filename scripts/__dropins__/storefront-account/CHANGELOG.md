@@ -1,6 +1,6 @@
 # @dropins/storefront-account
 
-## 4.3.0-preview-20261214184936-035b4ba
+## 4.3.0-preview-20261216174329-e5247fa
 
 ### Minor Changes
 

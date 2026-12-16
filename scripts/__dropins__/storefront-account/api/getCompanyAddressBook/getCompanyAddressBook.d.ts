@@ -16,4 +16,10 @@
  *******************************************************************/
 import { CompanyAddressBookModel } from '../../data/models';
 import { GetCompanyAddressBookOptions } from '../../types';
+export interface CompanyAddressBookPageError extends Error {
+    isCompanyAddressBookPageError: true;
+    addressBookEnabled: boolean;
+    addressBookCustomShippingAddressEnabled: boolean;
+}
+export declare const isCompanyAddressBookPageError: (error: unknown) => error is CompanyAddressBookPageError;
 export declare const getCompanyAddressBook: (options?: GetCompanyAddressBookOptions) => Promise<CompanyAddressBookModel>;
