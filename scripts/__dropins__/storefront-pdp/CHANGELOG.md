@@ -1,6 +1,6 @@
 # @dropins/storefront-pdp
 
-## 4.0.0-alpha-20261126113627
+## 4.0.0-alpha-20261217123326
 
 ### Major Changes
 
@@ -22,6 +22,13 @@
   instead of each container's individual entry point. This replaces one request
   per container with a single request, which reduces request pressure on EDS.
   The per-container entry points remain available for backwards compatibility.
+- f1d047d: Support live dynamic bundle pricing for multi-select options,
+  per-selection quantities, and bundle-level percentage discounts (rounded per
+  selection to match Commerce cart totals), and expose optional `bundlePricing`
+  metadata on `ProductModel`. Dynamic bundle selections in `ProductOptions` now
+  update synchronously without an extra refetch when no custom transformer is
+  configured, and passing an explicit empty `optionsUIDs: []` to a bundle
+  preserves the empty selection instead of restoring defaults.
 - 4b7a9aa: Add a typed data model for the `ac_customizable_options` product
   attribute (Magento Customizable Options: priced selectable choices and
   shopper-input fields). Adds `getCustomizableOptionsAttribute()` in

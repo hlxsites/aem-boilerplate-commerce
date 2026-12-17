@@ -38,6 +38,7 @@ const e=`
     label
     is_required
     values {
+      customizable_option_value_uid
       label
       value
       price {
@@ -162,6 +163,14 @@ const e=`
         value
         currency
       }
+      catalog_discount {
+        percent_off
+        amount_off
+      }
+      row_catalog_discount {
+        percent_off
+        amount_off
+      }
     }
 
     product {
@@ -283,12 +292,16 @@ const e=`
       gift_wrapping {
         ...GIFT_WRAPPING_FRAGMENT
       }
+      customizable_options {
+        ...CUSTOMIZABLE_OPTIONS_FRAGMENT
+      }
       bundle_options {
         uid
         label
         values {
           uid
           label
+          quantity
         }
       }
     }

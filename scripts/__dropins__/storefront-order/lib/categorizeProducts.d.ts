@@ -72,6 +72,10 @@ export declare const categorizeProducts: (order: OrderDataModel) => {
             label: string;
             value: any;
         }>;
+        enteredOptions?: Array<{
+            label: string;
+            value: any;
+        }>;
         thumbnail?: {
             label: string;
             url: string;

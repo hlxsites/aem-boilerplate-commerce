@@ -34,6 +34,13 @@ export interface ProductModel {
     attributes?: Attribute[];
     options?: Option[];
     optionUIDs?: string[];
+    /**
+     * Serializable pricing metadata for dynamic bundles; survives event-bus cloning.
+     * `null` explicitly opts out fixed-price or custom-transformed bundles.
+     */
+    bundlePricing?: {
+        priceRatio: number;
+    } | null;
     url?: string;
     urlKey?: string;
     externalId?: string;
