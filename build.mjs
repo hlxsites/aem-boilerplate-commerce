@@ -12,6 +12,19 @@ overrideGQLOperations([
     skipFragments: ['DOWNLOADABLE_ORDER_ITEMS_FRAGMENT'],
     operations: [],
   },
+  // Requires SCP-B2B 1.0.14 or later
+  {
+    npm: '@dropins/storefront-quote-management',
+    operations: [
+      `
+      fragment NEGOTIABLE_QUOTE_FRAGMENT on NegotiableQuote {
+        order {
+          number
+        }
+      }
+      `,
+    ],
+  },
   // {
   //   npm: '@dropins/storefront-checkout',
   //   operations: [],
