@@ -282,6 +282,64 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
     });
   });
 
+  it('Company catalog invalid-token recovery retries queries, never mutations, and fails explicitly', () => {
+    let companyId;
+    let current;
+    let probe;
+    cy.intercept({ url: '**/*graphql*', middleware: true }, (request) => {
+      const body = typeof request.body === 'string' && request.body.length > 0
+        ? JSON.parse(request.body) : request.body;
+      const query = body?.query || new URL(request.url).searchParams.get('query') || '';
+      if (query.includes('generateCustomerToken')) {
+        const buyer = Cypress.env('testAdmin');
+        expect(body.variables?.email === buyer.email, 'submitted fixture buyer email').to.equal(true);
+        expect(body.variables?.password === buyer.password, 'submitted fixture buyer password')
+          .to.equal(true);
+        request.alias = 'recoveryBuyerLogin';
+      }
+      if (query.includes('GET_CUSTOMER_COMPANIES')) {
+        request.alias = 'recoveryBuyerCompany';
+      }
+    });
+    cy.setupAndLoginAsAdmin();
+    cy.wait('@recoveryBuyerLogin', { log: false }).then(({ response }) => {
+      expect(response.statusCode, 'real buyer sign-in HTTP status').to.equal(200);
+      expect(Boolean(response.body?.data?.generateCustomerToken?.token), 'real buyer signed in')
+        .to.equal(true);
+    });
+    cy.wait('@recoveryBuyerCompany').then(({ response }) => {
+      expect(response.body?.errors, 'real buyer company lookup').to.equal(undefined);
+      expect(response.body?.data?.company?.id, 'real buyer company before navigation')
+        .to.equal(btoa(String(Cypress.env('testCompany').id)));
+    });
+    cy.then(() => {
+      companyId = Cypress.env('testCompany').id;
+      current = createCatalogViewContextFixture('recovery', companyId);
+      probe = installCatalogViewRaceProbe();
+      probe.expectProtectedCatalogRequest(current, Cypress.env('poUrls').product);
+    });
+    ['GET', 'POST'].forEach((method) => {
+      cy.then(() => {
+        const next = {
+          ...current,
+          accessToken: createCatalogViewContextFixture(`recovery-${method}`, companyId).accessToken,
+        };
+        probe.expectInvalidTokenRecovery(current, next, Cypress.env('poUrls').product, method);
+        current = next;
+      });
+    });
+    cy.then(() => {
+      const next = {
+        ...current,
+        accessToken: createCatalogViewContextFixture('recovery-mutation', companyId).accessToken,
+      };
+      probe.expectInvalidMutation(current, next, Cypress.env('poUrls').product);
+      current = next;
+    });
+    cy.then(() => probe.expectInvalidTokenFailure(current, Cypress.env('poUrls').product));
+    cy.then(() => probe.expectLogout(Cypress.env('poUrls').product));
+  });
+
   it('Company catalog renewal protects expiry, failures, switches and resumed tabs', () => {
     const companies = [];
     let probe;
