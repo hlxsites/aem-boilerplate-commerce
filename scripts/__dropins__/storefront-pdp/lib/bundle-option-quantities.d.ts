@@ -15,6 +15,20 @@
  */
 import type { Option, ProductModel } from '../data/models/index.js';
 export type BundleOptionQuantities = Record<string, number>;
+/**
+ * Rounds a discounted bundle selection unit price to 2 decimals, matching
+ * Commerce's Bundle\Pricing\Price\DiscountCalculator::calculateDiscount.
+ */
+export declare function roundBundleDiscountedUnitPrice(unitPrice: number, priceRatio: number): number;
+/**
+ * Infers the bundle percentage price ratio from Catalog Service's priceRange.maximum.final.
+ * Snaps away 2-decimal rounding drift (e.g. 8.49 / 9.99 -> 0.85) only when a clean
+ * percentage reproduces finalMaximumPrice.
+ */
+export declare function resolveBundlePriceRatio(maxSumFinal: number, finalMaximumPrice: number | undefined, maxFinalItems: Array<{
+    unitFinal: number;
+    qty: number;
+}>): number;
 export declare function readCanEditQuantity(value: Record<string, unknown>): boolean;
 export declare function readDefaultOptionQuantity(value: Record<string, unknown>): number;
 export declare function buildBundleOptionQuantitiesFromOptions(options: Option[] | undefined, optionUIDs: string[] | undefined): BundleOptionQuantities;

@@ -14,16 +14,41 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-import type { CartModel } from '../data/models';
+import type { CartModel, CustomizableOptionEntry } from '../data/models';
 /**
- * Builds `optionsUIDs` for restoring a removed cart item on Undo, preserving
- * bundle or configurable UIDs along with selectable customizable option UIDs.
+ * Returns stored customizable options whose display values cannot be safely
+ * replayed to `addProductsToCart` without data loss (locale-formatted date/time
+ * strings that Commerce's GraphQL `DateType` rejects, and `file` uploads).
  */
-export declare function buildUndoOptionUIDs(item: CartModel['items'][number]): string[] | undefined;
+export declare function getNonReplayableCustomizations(entries: CustomizableOptionEntry[] | undefined, excludedUIDs?: ReadonlySet<string>): CustomizableOptionEntry[];
 /**
- * Builds `enteredOptions` for restoring a removed cart item on Undo.
- * Uses UID-bearing `customizableOptionEntries` when present (decoding HTML
- * entities on text fields) and appends per-selection bundle quantities.
+ * Throws before mutating the cart when stored customizations would be silently
+ * lost because their display values cannot be safely replayed.
+ */
+export declare function assertRestorableCustomizations(entries: CustomizableOptionEntry[] | undefined, excludedUIDs?: ReadonlySet<string>): void;
+/**
+ * Extracts entered customizable option inputs using real `customizable_option_uid`
+ * values from `customizableOptionEntries`.
+ * Decodes HTML entities on text types (`field`/`area`) that Commerce escapes for
+ * cart display, and preserves canonical `Y-m-d H:i:s` date/time values.
+ */
+export declare function extractStoredEnteredCustomizations(entries: CustomizableOptionEntry[] | undefined): Array<{
+    uid: string;
+    value: string;
+}>;
+/**
+ * Extracts selectable customizable option value UIDs (`customizable_option_value_uid`)
+ * for `selected_options` / `optionsUIDs`.
+ */
+export declare function extractStoredSelectableCustomizationUIDs(entries: CustomizableOptionEntry[] | undefined): string[];
+/**
+ * Builds `optionsUIDs` for restoring a removed cart item on Undo,
+ * preserving bundle/configurable selections and selectable customizable options.
+ */
+export declare function buildUndoOptionsUIDs(item: CartModel['items'][number]): string[] | undefined;
+/**
+ * Builds `enteredOptions` for restoring a removed cart item on Undo,
+ * preserving entered customizable options (by real option UID) and per-selection bundle quantities.
  */
 export declare function buildUndoEnteredOptions(item: CartModel['items'][number]): Array<{
     uid: string;

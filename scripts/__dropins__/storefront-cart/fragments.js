@@ -36,6 +36,7 @@ const e = `
     label
     is_required
     values {
+      customizable_option_value_uid
       label
       value
       price {
@@ -299,7 +300,7 @@ ${_}
 ${a}
 ${r}
 ${i}
-${n}`, c = `fragment CART_FRAGMENT on Cart {
+${n}`, u = `fragment CART_FRAGMENT on Cart {
   id
   has_available_free_gifts
   total_quantity
@@ -407,7 +408,7 @@ ${t}`;
 export {
 t as APPLIED_GIFT_CARDS_FRAGMENT,
 n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,
-c as CART_FRAGMENT,
+u as CART_FRAGMENT,
 l as CART_ITEM_FRAGMENT,
 a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,
 i as GIFT_MESSAGE_FRAGMENT,

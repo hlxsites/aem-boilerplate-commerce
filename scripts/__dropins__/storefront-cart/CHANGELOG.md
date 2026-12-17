@@ -1,5 +1,34 @@
 # @dropins/storefront-cart
 
+## 3.5.0-preview-20261217124655-641d63e
+
+### Minor Changes
+
+- bef5dc7: Load containers through the consolidated `containers.js` bundle
+  instead of each container's individual entry point. This replaces one request
+  per container with a single request, which reduces request pressure on EDS.
+  The per-container entry points remain available for backwards compatibility.
+- e6b7cc0: Query `quantity` on `BundleCartItem.bundle_options.values` and
+  `customizable_options` on `BundleCartItem`, display non-unit per-selection
+  bundle quantities in cart summaries, expose `bundleOptionQuantities` on
+  `CartModel` items, handle bundle options and per-selection quantities in
+  `updateProductsFromCart`, and preserve them on cart undo.
+- 2efe1cb: Add a CheckoutAction slot to MiniCart for adding actions, such as
+  payment buttons, after Checkout. The slot mounts and unmounts with Checkout
+  and exposes cart data, checkout availability, the checkout URL, and the
+  checkout handler.
+
+### Patch Changes
+
+- 2525c47: Show the discount percentage and savings amount for Bundle products
+  in the cart by using the `catalog_discount` and `row_catalog_discount` price
+  fields.
+- cc19962: Show the "not available" message for cart items that cannot be sold,
+  hide duplicate stock warnings on out-of-stock items, and remove repeated item
+  error messages.
+- c036b3c: Keep mini cart thumbnails the same size for configurable and simple
+  products.
+
 ## 3.4.1
 
 ### Patch Changes
