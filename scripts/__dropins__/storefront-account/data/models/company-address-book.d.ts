@@ -30,4 +30,6 @@ export interface CompanyAddressBookConfigModel {
 }
 export interface CompanyAddressBookModel extends CompanyAddressBookConfigModel {
     addresses: CompanyAddressesModel;
+    hasDefaultShippingAddress?: boolean;
+    hasDefaultBillingAddress?: boolean;
 }

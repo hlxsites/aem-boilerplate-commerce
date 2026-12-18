@@ -1,6 +1,6 @@
 # @dropins/storefront-account
 
-## 4.3.0-alpha-20261125095209-86e5178
+## 4.3.0-alpha-20261217194421-11791e9
 
 ### Minor Changes
 
@@ -8,6 +8,10 @@
   instead of each container's individual entry point. This replaces one request
   per container with a single request, which reduces request pressure on EDS.
   The per-container entry points remain available for backwards compatibility.
+- 11791e9: Add pagination and `fetchAll` support to `getCompanyAddressBook` and
+  paginate B2B company addresses in the `Addresses` container so companies with
+  more than 20 addresses can view and select all addresses across Account,
+  Checkout, and Negotiable Quotes.
 - baddd6d: Add authenticated customer review history and an accessible
   ProductReviews container with presentational list and complete
   ProductReviewDetails components, a data hook, SDK controls/stars, and an

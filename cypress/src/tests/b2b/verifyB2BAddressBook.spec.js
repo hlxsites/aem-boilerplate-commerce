@@ -150,6 +150,214 @@ const ensureAddressBookEnabled = () => {
   cy.logToTerminal('✅ Address Book confirmed enabled');
 };
 
+const ensureCustomShippingDisabled = () => {
+  const urls = Cypress.env('addressBookUrls');
+
+  cy.visit(urls.companyProfile);
+  cy.wait(2000);
+  cy.waitForLoadingSkeletonToDisappear();
+
+  cy.get('.account-company-profile-card__content', { timeout: 20000 }).then(($card) => {
+    if ($card.text().includes('Allow Custom Company Address: Disabled')) {
+      cy.logToTerminal('✅ Custom shipping address already disabled');
+      return;
+    }
+
+    cy.logToTerminal('🔧 Disabling custom shipping address at checkout');
+    cy.contains('button', 'Edit').click();
+    cy.wait(1000);
+    cy.get(selectors.companyProfileCustomShippingEnabledCheckbox).then(($cb) => {
+      if ($cb.prop('checked')) {
+        cy.wrap($cb).click({ force: true });
+      }
+    });
+    cy.contains('button', 'Save Changes').click();
+    cy.wait(2000);
+  });
+
+  cy.contains('Allow Custom Company Address: Disabled', { timeout: 20000 }).should('be.visible');
+  cy.logToTerminal('✅ Custom shipping address confirmed disabled');
+};
+
+const loginAs = (email, password) => {
+  const urls = Cypress.env('addressBookUrls');
+  const submitLogin = () => {
+    cy.clearCookies();
+    cy.clearLocalStorage();
+    cy.visit(urls.login);
+    cy.get('main .auth-sign-in-form', { timeout: 15000 }).within(() => {
+      cy.get('input[name="email"]').type(email);
+      cy.wait(1500);
+      cy.get('input[name="password"]').type(password, { log: false });
+      cy.wait(1500);
+      cy.get('button[type="submit"]').click();
+      cy.wait(8000);
+    });
+  };
+  submitLogin();
+  const retryLoginIfNeeded = (attemptsLeft) => {
+    cy.url().then((url) => {
+      if (!url.includes(urls.account) && attemptsLeft > 0) {
+        cy.logToTerminal(`⚠️ Login didn't redirect to account page — retrying in 20s (${attemptsLeft} left)`);
+        cy.wait(20000);
+        submitLogin();
+        retryLoginIfNeeded(attemptsLeft - 1);
+      }
+    });
+  };
+  retryLoginIfNeeded(2);
+  cy.url().should('include', urls.account);
+  cy.wait(3000);
+};
+
+const switchToTestCompany = () => {
+  const urls = Cypress.env('addressBookUrls');
+  cy.visit(urls.companyProfile);
+  cy.wait(2000);
+  cy.waitForLoadingSkeletonToDisappear();
+  // Wait for the card BEFORE deciding whether a switcher exists: the
+  // cy.get('body').then() below is a one-shot snapshot, and taken mid-load it
+  // concludes "no switcher" and leaves the admin on the wrong company.
+  cy.get('.account-company-profile-card__wrapper', { timeout: 20000 }).should('exist');
+
+  // The switcher only renders when the account has more than one company
+  // (e.g. the admin's four). A regular user scoped to a single company has
+  // nothing to switch between, so its absence is legitimate there.
+  cy.get('body').then(($body) => {
+    if ($body.find('select[aria-label="Select company"]').length) {
+      cy.get('select[aria-label="Select company"]').select(testCompanyName());
+      cy.wait(3000);
+    } else {
+      cy.logToTerminal('ℹ️ No company switcher found — account has only one company');
+    }
+  });
+
+  // Hard gate: everything after this mutates real, persistent company data.
+  // Scoped to the profile card because a page-wide cy.contains() also matches
+  // the switcher's <option>, which is 0x0 and never visible.
+  cy.get('.account-company-profile-card__content', { timeout: 15000 })
+    .should('contain.text', testCompanyName());
+  cy.logToTerminal(`🏢 Confirmed active company: ${testCompanyName()}`);
+};
+
+const loginAsAdminAndSwitch = () => {
+  const admin = adminCreds();
+  cy.logToTerminal(`🔐 Login as company admin (${admin.email})`);
+  loginAs(admin.email, admin.password);
+  switchToTestCompany();
+};
+
+const loginAsRegularUserAndSwitch = () => {
+  const user = regularUserCreds();
+  cy.logToTerminal(`🔐 Login as regular user (${user.email})`);
+  loginAs(user.email, user.password);
+  switchToTestCompany();
+};
+
+const logout = () => {
+  cy.visit('/');
+  cy.wait(3000);
+  actions.logout(addressBookLabels);
+};
+
+const graphqlRequest = (query, variables = {}) => cy.getUserTokenCookie().then((token) => {
+  expect(token, 'authenticated user token cookie').to.be.a('string').and.not.be.empty;
+  return cy.request({
+    method: 'POST',
+    url: Cypress.env('graphqlEndPoint'),
+    auth: { bearer: token },
+    headers: { 'content-type': 'application/json' },
+    body: { query, variables },
+  }).then((response) => {
+    expect(response.status).to.equal(200);
+    const errors = response.body?.errors;
+    expect(errors, `GraphQL errors: ${JSON.stringify(errors)}`).to.not.exist;
+    return response.body.data;
+  });
+});
+
+const getCompanyAddressBookPageViaGraphQL = (currentPage = 1, pageSize = 20) => graphqlRequest(
+  `query GetCompanyAddressBook($pageSize: Int!, $currentPage: Int!) {
+    company {
+      addresses(pageSize: $pageSize, currentPage: $currentPage) {
+        total_count
+        page_info {
+          current_page
+          page_size
+          total_pages
+        }
+        items {
+          id
+          address_type
+          lastname
+          street
+        }
+      }
+    }
+  }`,
+  { pageSize, currentPage },
+).then((data) => data.company.addresses);
+
+const createCompanyAddressViaGraphQL = (input) => graphqlRequest(
+  `mutation CreateCompanyAddress($input: CompanyAddressInput!) {
+    createCompanyAddress(input: $input) {
+      id
+      address_type
+      lastname
+    }
+  }`,
+  { input },
+).then((data) => data.createCompanyAddress);
+
+const deleteAllCompanyAddressesViaGraphQL = (attemptsLeft = 10) => {
+  if (attemptsLeft <= 0) return;
+  getCompanyAddressBookPageViaGraphQL(1, 20).then((page) => {
+    const items = page?.items || [];
+    if (!items.length) return;
+    items.forEach((item) => {
+      graphqlRequest(
+        `mutation DeleteCompanyAddress($id: ID!) {
+          deleteCompanyAddress(id: $id)
+        }`,
+        { id: item.id },
+      );
+    });
+    if ((page?.total_count || 0) > items.length) {
+      deleteAllCompanyAddressesViaGraphQL(attemptsLeft - 1);
+    }
+  });
+};
+
+const buildShippingAddressInput = (index, lastNamePrefix = 'PageShipping', streetSuffix = 'Pagination Way') => ({
+  company: testCompanyName(),
+  address_type: 'SHIPPING',
+  is_default: false,
+  city: 'Austin',
+  country_code: 'US',
+  region: { region: 'Texas', region_code: 'TX', region_id: 57 },
+  street: [`${100 + index} ${streetSuffix}`],
+  telephone: '5125550100',
+  postcode: '78758',
+  firstname: 'Company',
+  lastname: `${lastNamePrefix}${String(index).padStart(2, '0')}`,
+  nickname: `${lastNamePrefix} ${index}`,
+});
+
+const buildBillingAddressInput = (lastName = 'PageTwoBilling', street = '999 PageTwo Billing Blvd') => ({
+  company: testCompanyName(),
+  address_type: 'BILLING',
+  is_default: false,
+  city: 'New York City',
+  country_code: 'US',
+  region: { region: 'New York', region_code: 'NY', region_id: 43 },
+  street: [street],
+  telephone: '2125550100',
+  postcode: '10001',
+  firstname: 'Company',
+  lastname: lastName,
+  nickname: lastName,
+});
+
 describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] }, () => {
   const urls = Cypress.env('addressBookUrls');
 
@@ -505,79 +713,6 @@ describe('B2B Address Book - Admin Scenario', { tags: ['@B2BSaas', '@B2BAco'] },
 describe('B2B Address Book - Regular User Permission Scenario', { tags: ['@B2BSaas', '@B2BAco'] }, () => {
   const urls = Cypress.env('addressBookUrls');
 
-  const loginAs = (email, password) => {
-    const submitLogin = () => {
-      cy.clearCookies();
-      cy.clearLocalStorage();
-      cy.visit(urls.login);
-      cy.get('main .auth-sign-in-form', { timeout: 15000 }).within(() => {
-        cy.get('input[name="email"]').type(email);
-        cy.wait(1500);
-        cy.get('input[name="password"]').type(password, { log: false });
-        cy.wait(1500);
-        cy.get('button[type="submit"]').click();
-        cy.wait(8000);
-      });
-    };
-    submitLogin();
-    const retryLoginIfNeeded = (attemptsLeft) => {
-      cy.url().then((url) => {
-        if (!url.includes(urls.account) && attemptsLeft > 0) {
-          cy.logToTerminal(`⚠️ Login didn't redirect to account page — retrying in 20s (${attemptsLeft} left)`);
-          cy.wait(20000);
-          submitLogin();
-          retryLoginIfNeeded(attemptsLeft - 1);
-        }
-      });
-    };
-    retryLoginIfNeeded(2);
-    cy.url().should('include', urls.account);
-    cy.wait(3000);
-  };
-
-  const switchToTestCompany = () => {
-    cy.visit(urls.companyProfile);
-    cy.wait(2000);
-    cy.waitForLoadingSkeletonToDisappear();
-    // Wait for the card BEFORE deciding whether a switcher exists: the
-    // cy.get('body').then() below is a one-shot snapshot, and taken mid-load it
-    // concludes "no switcher" and leaves the admin on the wrong company.
-    cy.get('.account-company-profile-card__wrapper', { timeout: 20000 }).should('exist');
-
-    // The switcher only renders when the account has more than one company
-    // (e.g. the admin's four). A regular user scoped to a single company has
-    // nothing to switch between, so its absence is legitimate there.
-    cy.get('body').then(($body) => {
-      if ($body.find('select[aria-label="Select company"]').length) {
-        cy.get('select[aria-label="Select company"]').select(testCompanyName());
-        cy.wait(3000);
-      } else {
-        cy.logToTerminal('ℹ️ No company switcher found — account has only one company');
-      }
-    });
-
-    // Hard gate: everything after this mutates real, persistent company data.
-    // Scoped to the profile card because a page-wide cy.contains() also matches
-    // the switcher's <option>, which is 0x0 and never visible.
-    cy.get('.account-company-profile-card__content', { timeout: 15000 })
-      .should('contain.text', testCompanyName());
-    cy.logToTerminal(`🏢 Confirmed active company: ${testCompanyName()}`);
-  };
-
-  const loginAsAdminAndSwitch = () => {
-    const admin = adminCreds();
-    cy.logToTerminal(`🔐 Login as company admin (${admin.email})`);
-    loginAs(admin.email, admin.password);
-    switchToTestCompany();
-  };
-
-  const loginAsRegularUserAndSwitch = () => {
-    const user = regularUserCreds();
-    cy.logToTerminal(`🔐 Login as regular user (${user.email})`);
-    loginAs(user.email, user.password);
-    switchToTestCompany();
-  };
-
   // Opens the Default User role editor with the permission tree expanded.
   const openDefaultUserRoleTree = () => {
     cy.visit('/customer/company/roles');
@@ -778,12 +913,6 @@ describe('B2B Address Book - Regular User Permission Scenario', { tags: ['@B2BSa
       .within(() => {
         cy.contains(addressBookLabels.edit).click();
       });
-  };
-
-  const logout = () => {
-    cy.visit('/');
-    cy.wait(3000);
-    actions.logout(addressBookLabels);
   };
 
   // Runs first so the scenario is idempotent and re-runnable from ANY prior
@@ -1517,6 +1646,80 @@ describe('B2B Address Book - Regular User Permission Scenario', { tags: ['@B2BSa
     logout();
   });
 
+  it('RU8b: Checkout enables Place Order when the only company billing address is on page 2 (>20 addresses)', () => {
+    // Regression (ACCS-2496): checkout used to read only page 1 (20 items) of the
+    // company address book, so when the sole BILLING address lived on page 2,
+    // Place Order remained permanently disabled even though all checkout
+    // requirements were met.
+    cy.logToTerminal('⚙️ Admin ensures Address Book is on and one-time addresses are off');
+    loginAsAdminAndSwitch();
+    ensureAddressBookEnabled();
+    ensureCustomShippingDisabled();
+    logout();
+
+    loginAsRegularUserAndSwitch();
+
+    cy.logToTerminal('🧹 Seeding 20 SHIPPING addresses (page 1) + 1 BILLING address (page 2)');
+    deleteAllCompanyAddressesViaGraphQL();
+    for (let i = 1; i <= 20; i += 1) {
+      createCompanyAddressViaGraphQL(buildShippingAddressInput(i));
+    }
+    createCompanyAddressViaGraphQL(buildBillingAddressInput('PageTwoBilling', '999 PageTwo Billing Blvd'));
+
+    getCompanyAddressBookPageViaGraphQL(1, 20).then((page1) => {
+      expect(page1.total_count).to.equal(21);
+      expect(page1.page_info.total_pages).to.equal(2);
+      expect(
+        page1.items.some((item) => item.address_type === 'BILLING'),
+        'page 1 must not contain the billing address so page 2 fetch is exercised',
+      ).to.equal(false);
+    });
+
+    cy.logToTerminal('🛒 Adding a product and navigating to checkout');
+    cy.visit('/products/youth-tee/adb150');
+    cy.get('.product-details__buttons__add-to-cart button')
+      .should('be.visible')
+      .and('not.be.disabled')
+      .click();
+
+    cy.get('.minicart-wrapper').click();
+    cy.get('.minicart-panel[data-loaded="true"]', { timeout: 20000 }).should('exist');
+
+    cy.visit('/checkout');
+    cy.url().should('include', '/checkout');
+    cy.waitForLoadingSkeletonToDisappear();
+
+    cy.logToTerminal('🔍 Verifying the page-2 billing address is visible and Place Order is enabled');
+    cy.contains('PageTwoBilling', { timeout: 30000 }).should('be.visible');
+
+    cy.get('input[type="radio"][name="selectedShippingAddress"]')
+      .should('have.length.greaterThan', 0)
+      .first()
+      .then(($input) => {
+        cy.get(`label[for="${$input.attr('id')}"]`).click();
+      });
+    cy.wait(3000);
+
+    cy.get('input[type="radio"][name="selectedBillingAddress"]')
+      .should('have.length.greaterThan', 0)
+      .first()
+      .then(($input) => {
+        cy.get(`label[for="${$input.attr('id')}"]`).click();
+      });
+    cy.wait(3000);
+
+    actions.checkTermsAndConditions();
+
+    cy.get(selectors.placeOrderButton, { timeout: 30000 })
+      .should('be.visible')
+      .and('not.be.disabled');
+
+    cy.logToTerminal('🧹 Cleaning up 21 seeded company addresses');
+    deleteAllCompanyAddressesViaGraphQL();
+    cy.logToTerminal('✅ RU8b: Place Order enabled with sole company billing address on page 2');
+    logout();
+  });
+
   it('RU9: without view access the account nav offers no address entry at all', () => {
     cy.logToTerminal('⚙️ Admin revokes the whole Company Addresses branch');
     loginAsAdminAndSwitch();
@@ -1608,7 +1811,196 @@ describe('B2B Address Book - Regular User Permission Scenario', { tags: ['@B2BSa
     cy.logToTerminal('✅ RU10: the personal address created in Test 3 is back, intact');
     logout();
   });
+});
 
+describe('B2B Address Book - Negotiable Quote Pagination (>20 addresses)', { tags: '@B2BSaas' }, () => {
+  it('RU8c: Negotiable Quote preserves a saved page-2 shipping address across reload', () => {
+    // Regression (ACCS-2496): negotiable quote shipping address reconciliation
+    // used to read only page 1 (20 items) of the company address book, so a
+    // saved shipping address on page 2 failed to match and could be replaced by
+    // a page-1 address on reload.
+    const pageOneStreet = '101 PageOne Quote Way';
+    const pageTwoLastName = 'QuoteShip21';
+    const pageTwoStreet = '121 PageTwo Quote Way';
+    const quoteName = `AddressBook Page2 Quote ${Date.now()}`;
+
+    // Clear any stale cart/session state (important on Cypress retries after a
+    // cart has been converted into a negotiable quote).
+    cy.clearCookies();
+    cy.clearLocalStorage();
+    cy.window().then((win) => win.sessionStorage.clear());
+
+    // After quote submission, commerce-cart.js calls Cart.refreshCart() without
+    // catching rejections; refreshing the just-converted cart can reject with
+    // "Internal server error" even though the quote was created successfully.
+    cy.on('uncaught:exception', (err) => {
+      if (err.message.includes('Internal server error')) {
+        return false;
+      }
+      return true;
+    });
+
+    loginAsAdminAndSwitch();
+    ensureAddressBookEnabled();
+
+    cy.logToTerminal('🧹 Seeding 21 SHIPPING addresses so QuoteShip21 sits on page 2');
+    deleteAllCompanyAddressesViaGraphQL();
+    for (let i = 1; i <= 20; i += 1) {
+      createCompanyAddressViaGraphQL(
+        buildShippingAddressInput(i, 'QuoteShip', 'PageOne Quote Way'),
+      );
+    }
+    createCompanyAddressViaGraphQL(
+      buildShippingAddressInput(21, 'QuoteShip', 'PageTwo Quote Way'),
+    );
+
+    getCompanyAddressBookPageViaGraphQL(1, 20).then((page1) => {
+      expect(page1.total_count).to.equal(21);
+      expect(page1.page_info.total_pages).to.equal(2);
+      expect(
+        page1.items.some((item) => item.lastname === pageTwoLastName),
+        'page 1 must not contain QuoteShip21 so page 2 reconciliation is exercised',
+      ).to.equal(false);
+    });
+
+    cy.logToTerminal('🛒 Adding 10x product to meet minimum quote subtotal and requesting a quote');
+    cy.visit('/products/youth-tee/adb150');
+    cy.wait(3000);
+    cy.get('.dropin-incrementer__input').clear().type('10');
+    cy.get('.dropin-incrementer__input').should('have.value', '10');
+    cy.get('.product-details__buttons__add-to-cart button')
+      .should('be.visible')
+      .and('not.be.disabled')
+      .click();
+    cy.wait(2000);
+
+    cy.get('.minicart-wrapper').click();
+    cy.get('.minicart-panel[data-loaded="true"]', { timeout: 20000 }).should('exist');
+    cy.contains('View Cart').click();
+    cy.url().should('include', '/cart');
+
+    cy.get('.cart__request-quote-button', { timeout: 30000 })
+      .should('be.visible')
+      .and('not.be.disabled')
+      .click();
+    cy.wait(2000);
+
+    cy.get('body').then(($body) => {
+      if ($body.find('input[name="quote-name"]').length > 0) {
+        cy.get('input[name="quote-name"]').clear().type(quoteName);
+      } else if ($body.find('input[name="quoteName"]').length > 0) {
+        cy.get('input[name="quoteName"]').clear().type(quoteName);
+      } else if ($body.find('input[name="name"]').length > 0) {
+        cy.get('input[name="name"]').first().clear().type(quoteName);
+      }
+    });
+    cy.get('body').then(($body) => {
+      if ($body.find('textarea[name="comment"]').length > 0) {
+        cy.get('textarea[name="comment"]').type('Verify page-2 company shipping address');
+      } else if ($body.find('textarea').length > 0) {
+        cy.get('textarea').first().type('Verify page-2 company shipping address');
+      }
+    });
+
+    cy.get('button[data-testid="form-request-button"]').should('be.visible').click();
+    cy.contains('Quote request submitted successfully!', { timeout: 20000 }).should('be.visible');
+    cy.wait(2000);
+
+    cy.logToTerminal('📄 Opening the created negotiable quote');
+    cy.visit('/customer/account');
+    cy.waitForLoadingSkeletonToDisappear();
+    navItem('Quotes').click();
+    cy.waitForLoadingSkeletonToDisappear();
+    cy.get('main').contains('button', 'View', { timeout: 30000 }).first().click();
+    cy.url().should('include', 'quoteid=');
+    cy.waitForLoadingSkeletonToDisappear();
+
+    cy.logToTerminal('📮 Navigating to page 2 in the quote shipping selector and saving QuoteShip21');
+    cy.get('.negotiable-quote__shipping-information-addresses:visible', { timeout: 30000 })
+      .first()
+      .should('be.visible');
+    cy.get('.negotiable-quote__shipping-information-addresses:visible .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
+      .first()
+      .should('be.visible')
+      .click();
+
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
+      .contains(pageTwoLastName, { timeout: 20000 })
+      .should('be.visible');
+
+    cy.intercept('POST', '**/graphql', (req) => {
+      const query = req.body?.query || '';
+      if (query.includes('setNegotiableQuoteShippingAddress')) {
+        req.alias = 'savePageTwoQuoteShipping';
+      }
+    });
+
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
+      .contains('label', pageTwoLastName)
+      .click();
+    cy.wait('@savePageTwoQuoteShipping', { timeout: 30000 });
+    cy.wait(2000);
+
+    cy.get('main').should('contain.text', pageTwoStreet);
+
+    cy.logToTerminal('🔄 Reloading quote and verifying page-2 shipping address is matched and not replaced');
+    let reloadShippingWrites = 0;
+    cy.intercept('POST', '**/graphql', (req) => {
+      const query = req.body?.query || '';
+      if (query.includes('setNegotiableQuoteShippingAddress')) {
+        reloadShippingWrites += 1;
+      }
+    });
+
+    cy.reload();
+    cy.waitForLoadingSkeletonToDisappear();
+    cy.get('.negotiable-quote__shipping-information-addresses:visible', { timeout: 30000 })
+      .first()
+      .should('be.visible');
+    cy.wait(2000);
+
+    // Quote summary retains the saved page-2 shipping address and Addresses
+    // automatically lands on page 2 with QuoteShip21 checked.
+    cy.get('main')
+      .should('contain.text', pageTwoLastName)
+      .and('contain.text', pageTwoStreet);
+
+    cy.get('.negotiable-quote__shipping-information-addresses:visible .account-addresses__pagination [data-testid="set-page-button-2"]', { timeout: 20000 })
+      .first()
+      .should('have.attr', 'aria-current', 'page');
+
+    cy.get('.negotiable-quote__shipping-information-addresses:visible')
+      .first()
+      .contains('label', pageTwoLastName, { timeout: 20000 })
+      .should('contain.text', pageTwoStreet)
+      .invoke('attr', 'for')
+      .then((inputId) => {
+        cy.get(`input[id="${inputId}"]`).first().should('be.checked');
+      });
+
+    cy.then(() => {
+      expect(
+        reloadShippingWrites,
+        'reloading a quote with a saved page-2 address must not overwrite it with a page-1 address',
+      ).to.equal(0);
+    });
+
+    // Clean up quote and seeded addresses.
+    cy.url().then((currentUrl) => {
+      const quoteUid = new URL(currentUrl).searchParams.get('quoteid');
+      if (quoteUid) {
+        cy.deleteNegotiableQuotes(quoteUid);
+      }
+    });
+    deleteAllCompanyAddressesViaGraphQL();
+    cy.logToTerminal(`✅ RU8c: quote retained ${pageTwoLastName} (${pageTwoStreet}) without overwriting with ${pageOneStreet}`);
+    logout();
+  });
+});
+
+describe('B2B Address Book - Cleanup', { tags: ['@B2BSaas', '@B2BAco'] }, () => {
   it('Cleanup - Delete address book users and roles', () => {
     cy.logToTerminal('🧹 Removing the company, its admin and the regular user');
     cy.then({ timeout: 60000 }, async () => {

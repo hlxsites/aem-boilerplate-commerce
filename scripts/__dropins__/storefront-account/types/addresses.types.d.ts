@@ -64,6 +64,7 @@ export interface AddressesProps {
     onSubmit?: (event: Event, formValid: boolean) => Promise<void>;
     onAddressData?: (values: {} | CustomerAddressesModel | undefined) => void;
     contextMode?: AddressContextMode;
+    pageSize?: number;
 }
 export interface AddressesWrapperProps extends Omit<AddressesProps, 'formName'> {
     inputName: string;

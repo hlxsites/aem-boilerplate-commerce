@@ -16,7 +16,8 @@
  *******************************************************************/
 import { CustomerAddressesModel } from '../../data/models';
 import { KeysSortOrderProps, useAddressesProps } from '../../types';
-export declare const useAddresses: ({ b2bEnabled, selectShipping, selectBilling, selectable, contextMode, defaultSelectAddressId, onAddressData, minifiedView, routeAddressesPage, onSuccess, }: useAddressesProps) => {
+export declare const DEFAULT_COMPANY_ADDRESS_PAGE_SIZE = 20;
+export declare const useAddresses: ({ b2bEnabled, selectShipping, selectBilling, selectable, contextMode, defaultSelectAddressId, onAddressData, minifiedView, routeAddressesPage, onSuccess, pageSize, }: useAddressesProps) => {
     keysSortOrder: [] | KeysSortOrderProps[];
     submitLoading: boolean;
     isModalRendered: boolean;
@@ -39,4 +40,12 @@ export declare const useAddresses: ({ b2bEnabled, selectShipping, selectBilling,
     isB2BFlow: boolean;
     enforceB2BPermissions: boolean;
     isAddressSelectionLocked: boolean;
+    currentPage: number;
+    totalPages: number;
+    handlePageChange: (page: number) => void;
+    useClientSidePagination: boolean;
+    addressBookError: boolean;
+    retryGetAddressesList: () => Promise<void>;
+    hasDefaultShippingAddress: boolean;
+    hasDefaultBillingAddress: boolean;
 };
