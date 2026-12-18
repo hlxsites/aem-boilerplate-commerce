@@ -227,14 +227,40 @@ export default async function decorate(block) {
 
     (async () => {
       try {
-        const companyAddressBook = await getCompanyAddressBook({ fetchAll: true });
-        const addressBookEnabled = Boolean(companyAddressBook?.addressBookEnabled);
-        const items = companyAddressBook?.addresses?.items ?? [];
-        const hasShippingAddress = items.some((item) => item.addressType === 'SHIPPING');
-        const hasBillingAddress = items.some((item) => item.addressType === 'BILLING');
-        const customShippingAllowed = Boolean(
-          companyAddressBook?.addressBookCustomShippingAddressEnabled,
-        );
+        let addressBookEnabled = false;
+        let customShippingAllowed = false;
+        let hasShippingAddress = false;
+        let hasBillingAddress = false;
+        let totalPages = 1;
+        let pageSize;
+
+        for (let currentPage = 1; currentPage <= totalPages; currentPage += 1) {
+          // eslint-disable-next-line no-await-in-loop
+          const companyAddressBook = await getCompanyAddressBook({
+            currentPage,
+            ...(pageSize ? { pageSize } : {}),
+          });
+          addressBookEnabled = Boolean(companyAddressBook?.addressBookEnabled);
+          if (!addressBookEnabled) break;
+
+          customShippingAllowed = Boolean(
+            companyAddressBook?.addressBookCustomShippingAddressEnabled,
+          );
+          const items = companyAddressBook?.addresses?.items ?? [];
+          hasShippingAddress = hasShippingAddress
+            || items.some((item) => item.addressType === 'SHIPPING');
+          hasBillingAddress = hasBillingAddress
+            || items.some((item) => item.addressType === 'BILLING');
+
+          if (hasBillingAddress && (hasShippingAddress || customShippingAllowed)) {
+            break;
+          }
+
+          if (currentPage === 1) {
+            totalPages = companyAddressBook?.addresses?.pageInfo?.totalPages ?? 1;
+            pageSize = companyAddressBook?.addresses?.pageInfo?.pageSize;
+          }
+        }
 
         // A missing shipping address only blocks checkout when the company also
         // forbids one-time addresses: allow them and the customer types one in.
