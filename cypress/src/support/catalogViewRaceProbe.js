@@ -61,7 +61,7 @@ function getPathConfig(cachedConfig, path) {
   };
 }
 
-function getGraphQlQuery(req) {
+export function getGraphQlQuery(req) {
   if (typeof req.body === 'string' && req.body.length > 0) {
     return req.body;
   }
@@ -365,11 +365,14 @@ export default function installCatalogViewRaceProbe() {
         expect(response.body?.data?.revokeCustomerToken?.result, 'real buyer session revoked')
           .to.equal(true);
       });
-      cy.getCookie('auth_dropin_user_token').should('not.exist');
       cy.window().should((win) => {
+        const hasUserToken = win.document.cookie.split(';')
+          .some((cookie) => cookie.trim().startsWith('auth_dropin_user_token='));
+        expect(hasUserToken, 'client-side logout completed').to.equal(false);
         expect(win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT'))
           .to.equal(null);
       });
+      cy.getCookie('auth_dropin_user_token', { log: false }).should('not.exist');
       visitPhase(phase);
       cy.wait(`@${phase.catalogAlias}`);
       cy.then(() => {
