@@ -19,6 +19,7 @@ import {
   createCatalogServiceResponseFixture,
   createCatalogViewContextResponseFixture,
   createCatalogViewFailureFixture,
+  createInvalidCatalogTokenFixture,
 } from '../fixtures/catalogViewContext.js';
 import { inputSearchString } from '../actions/index.js';
 
@@ -60,8 +61,8 @@ function getPathConfig(cachedConfig, path) {
   };
 }
 
-function getGraphQlQuery(req) {
-  if (typeof req.body === 'string') {
+export function getGraphQlQuery(req) {
+  if (typeof req.body === 'string' && req.body.length > 0) {
     return req.body;
   }
   if (req.body?.query) {
@@ -152,6 +153,22 @@ export default function installCatalogViewRaceProbe() {
         return;
       }
 
+      if (phase.probeOnly && !/Catalog(?:Recovery|Mutation)Probe/.test(query)) {
+        req.reply({
+          statusCode: 200,
+          body: createCatalogServiceResponseFixture(query, phase.productPath),
+        });
+        return;
+      }
+      const requestToken = getHeaderValue(req.headers, CATALOG_VIEW_ACCESS_TOKEN_HEADER);
+      if (phase.armed && phase.rejectToken && requestToken === phase.rejectToken) {
+        phase.rejectedRequests.push({ url: req.url, body: req.body, method: req.method });
+        req.reply({ statusCode: 403, body: createInvalidCatalogTokenFixture() });
+        return;
+      }
+      if (phase.armed && phase.rejectToken) {
+        phase.repeatedRequests.push({ url: req.url, body: req.body, method: req.method });
+      }
       if (activePhase?.armed) activePhase.catalogCount += 1;
       if (activePhase?.armed && activePhase.captureCatalog && !activePhase.catalogRequest) {
         activePhase.catalogRequest = {
@@ -183,6 +200,10 @@ export default function installCatalogViewRaceProbe() {
       captureCatalog: true,
       delay: CATALOG_VIEW_RESPONSE_DELAY,
       failure: false,
+      rejectToken: null,
+      probeOnly: false,
+      rejectedRequests: [],
+      repeatedRequests: [],
       contextCount: 0,
       catalogCount: 0,
       contextRequest: null,
@@ -240,7 +261,95 @@ export default function installCatalogViewRaceProbe() {
     expect(phase.catalogRequest.accessToken, 'guest catalog token').to.equal(undefined);
   };
 
+  const installRequestProbe = () => {
+    cy.readFile('src/fixtures/catalogRequestProbe.js', 'utf8').then((body) => {
+      cy.intercept('GET', '**/__catalog-request-probe.js', {
+        body,
+        headers: { 'content-type': 'application/javascript' },
+      });
+    });
+    cy.window().then((win) => {
+      if (win.catalogRequestProbe) return;
+      const script = win.document.createElement('script');
+      script.type = 'module';
+      script.src = '/__catalog-request-probe.js';
+      script.nonce = win.document.querySelector('script[nonce]')?.nonce || '';
+      win.document.body.append(script);
+    });
+    cy.window().should((win) => {
+      expect(win.catalogRequestProbe, 'native Catalog API probe').to.be.an('object');
+      expect(win.catalogRequestProbe.mode, 'actual SDK runtime variant')
+        .to.equal(Cypress.env('recoveryMode') || 'sdk');
+    });
+  };
+
   return {
+    expectInvalidTokenRecovery(currentContext, nextContext, path, method = 'GET') {
+      const phase = createPhase(nextContext, path);
+      phase.rejectToken = currentContext.accessToken;
+      phase.probeOnly = true;
+      phase.delay = 0;
+      configurePhase(phase);
+      installRequestProbe();
+      cy.then(() => { phase.armed = true; });
+      cy.window().then((win) => win.catalogRequestProbe.request(undefined, method));
+      cy.then(() => {
+        assertProtectedRequest(phase, nextContext);
+        expect(phase.contextCount, 'single forced refresh').to.equal(1);
+        expect(phase.rejectedRequests, 'first rejected Catalog request').to.have.length(1);
+        const first = phase.rejectedRequests[0];
+        expect(first.method, 'original HTTP method').to.equal(method);
+        const variables = method === 'GET'
+          ? JSON.parse(new URL(first.url).searchParams.get('variables'))
+          : (typeof first.body === 'string' ? JSON.parse(first.body) : first.body).variables;
+        expect(variables.skus, 'captured original input').to.deep.equal(['probe']);
+        expect(phase.repeatedRequests, 'one retry').to.deep.equal(phase.rejectedRequests);
+        phase.armed = false;
+      });
+    },
+
+    expectInvalidMutation(currentContext, nextContext, path) {
+      const phase = createPhase(nextContext, path);
+      phase.rejectToken = currentContext.accessToken;
+      phase.probeOnly = true;
+      phase.delay = 0;
+      configurePhase(phase);
+      installRequestProbe();
+      cy.then(() => { phase.armed = true; });
+      cy.window().then((win) => win.catalogRequestProbe.request(
+        'mutation CatalogMutationProbe { change }', 'POST',
+      )).then((response) => {
+        expect(response.errors).to.deep.equal(createInvalidCatalogTokenFixture().errors);
+        expect(phase.contextCount, 'one refresh without mutation replay').to.equal(1);
+        expect(phase.rejectedRequests).to.have.length(1);
+        expect(phase.repeatedRequests).to.have.length(0);
+        phase.armed = false;
+      });
+    },
+
+    expectInvalidTokenFailure(currentContext, path) {
+      const phase = createPhase(currentContext, path);
+      phase.rejectToken = currentContext.accessToken;
+      phase.probeOnly = true;
+      phase.failure = true;
+      phase.delay = 0;
+      configurePhase(phase);
+      installRequestProbe();
+      cy.then(() => { phase.armed = true; });
+      const rejectRequest = (win) => win.catalogRequestProbe.request().then(
+        () => { throw new Error('Expected unrecoverable Catalog request to fail'); },
+        (error) => { expect(error.message).to.include('could not be restored'); },
+      );
+      cy.window().then(rejectRequest);
+      cy.window().then(rejectRequest);
+      cy.then(() => {
+        expect(phase.contextCount, 'failed refresh is not repeated').to.equal(1);
+        expect(phase.rejectedRequests).to.have.length(2);
+        expect(phase.repeatedRequests).to.have.length(0);
+        phase.armed = false;
+      });
+    },
+
     expectLogout(path) {
       const phase = createPhase(null, path);
       configurePhase(phase);
@@ -256,11 +365,14 @@ export default function installCatalogViewRaceProbe() {
         expect(response.body?.data?.revokeCustomerToken?.result, 'real buyer session revoked')
           .to.equal(true);
       });
-      cy.getCookie('auth_dropin_user_token').should('not.exist');
       cy.window().should((win) => {
+        const hasUserToken = win.document.cookie.split(';')
+          .some((cookie) => cookie.trim().startsWith('auth_dropin_user_token='));
+        expect(hasUserToken, 'client-side logout completed').to.equal(false);
         expect(win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT'))
           .to.equal(null);
       });
+      cy.getCookie('auth_dropin_user_token', { log: false }).should('not.exist');
       visitPhase(phase);
       cy.wait(`@${phase.catalogAlias}`);
       cy.then(() => {
