@@ -63,7 +63,7 @@ import {
   assignCompanyToSharedCatalog,
   deleteSharedCatalog,
 } from '../../support/b2bCompanyAPICalls';
-import installCatalogViewRaceProbe from '../../support/catalogViewRaceProbe.js';
+import installCatalogViewRaceProbe, { getGraphQlQuery } from '../../support/catalogViewRaceProbe.js';
 import { createCatalogViewContextFixture } from '../../fixtures/catalogViewContext.js';
 import { baseCompanyData, fullAdminPermissions } from '../../fixtures/companyManagementData';
 
@@ -286,12 +286,35 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
     let companyId;
     let current;
     let probe;
-    cy.intercept({ url: '**/*graphql*', middleware: true }, (request) => {
+    let buyer;
+    // This recovery journey does not exercise personalization's independent logout lifecycle.
+    cy.intercept({ method: '+(GET|POST)', url: '**/*graphql*', middleware: true }, (request) => {
+      if (!getGraphQlQuery(request).includes('STORE_CONFIG_QUERY')) return;
+      request.continue((response) => {
+        const settings = response.body?.data?.storeConfig;
+        expect(Boolean(settings), 'real personalization configuration').to.equal(true);
+        settings.share_active_segments = 0;
+        settings.graphql_share_customer_group = 0;
+        settings.share_applied_cart_rule = 0;
+      });
+    });
+    cy.visit('/customer/login', {
+      onBeforeLoad(win) {
+        win.sessionStorage.removeItem('personalizationStoreConfig');
+      },
+    });
+    cy.get('main .auth-sign-in-form', { timeout: 30000 }).should('be.visible');
+    cy.setupCompanyWithAdmin();
+    cy.then(() => {
+      buyer = { ...Cypress.env('testAdmin') };
+      companyId = Cypress.env('testCompany').id;
+    });
+    // Register after fixture setup; observe only submitted requests, never preflight.
+    cy.intercept({ method: 'POST', url: '**/*graphql*', middleware: true }, (request) => {
       const body = typeof request.body === 'string' && request.body.length > 0
         ? JSON.parse(request.body) : request.body;
       const query = body?.query || new URL(request.url).searchParams.get('query') || '';
       if (query.includes('generateCustomerToken')) {
-        const buyer = Cypress.env('testAdmin');
         expect(body.variables?.email === buyer.email, 'submitted fixture buyer email').to.equal(true);
         expect(body.variables?.password === buyer.password, 'submitted fixture buyer password')
           .to.equal(true);
@@ -301,7 +324,7 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
         request.alias = 'recoveryBuyerCompany';
       }
     });
-    cy.setupAndLoginAsAdmin();
+    cy.loginAsCompanyAdmin();
     cy.wait('@recoveryBuyerLogin', { log: false }).then(({ response }) => {
       expect(response.statusCode, 'real buyer sign-in HTTP status').to.equal(200);
       expect(Boolean(response.body?.data?.generateCustomerToken?.token), 'real buyer signed in')
@@ -310,10 +333,9 @@ describe('Company Switcher (Optimized Journey)', { tags: ['@B2BSaas', '@B2BAco']
     cy.wait('@recoveryBuyerCompany').then(({ response }) => {
       expect(response.body?.errors, 'real buyer company lookup').to.equal(undefined);
       expect(response.body?.data?.company?.id, 'real buyer company before navigation')
-        .to.equal(btoa(String(Cypress.env('testCompany').id)));
+        .to.equal(btoa(String(companyId)));
     });
     cy.then(() => {
-      companyId = Cypress.env('testCompany').id;
       current = createCatalogViewContextFixture('recovery', companyId);
       probe = installCatalogViewRaceProbe();
       probe.expectProtectedCatalogRequest(current, Cypress.env('poUrls').product);

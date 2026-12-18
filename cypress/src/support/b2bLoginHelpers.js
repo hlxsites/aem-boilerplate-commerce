@@ -37,14 +37,15 @@ Cypress.Commands.add('loginAsCompanyAdmin', () => {
     cy.wait(1000); // Ensure page is ready
 
     cy.get('main .auth-sign-in-form', { timeout: 10000 }).within(() => {
-      cy.get('input[name="email"]').type(testAdmin.email);
+      cy.get('input[name="email"]').clear().type(testAdmin.email, { log: false });
       cy.wait(1500);
-      cy.get('input[name="password"]').type(testAdmin.password);
+      cy.get('input[name="password"]').clear().type(testAdmin.password, { log: false });
       cy.wait(1500);
       cy.get('button[type="submit"]').click();
     });
 
-    cy.wait(8000); // Wait for login to complete
+    cy.location('pathname', { timeout: 30000 }).should('not.eq', '/customer/login');
+    cy.getCookie('auth_dropin_user_token', { log: false }).should('exist');
     cy.logToTerminal('✅ Admin logged in successfully');
   });
 });

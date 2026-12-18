@@ -1,11 +1,13 @@
 /* Copyright 2026 Adobe. All rights reserved. */
 import * as pdp from '@dropins/storefront-pdp/api.js';
-import { FetchGraphQL } from '@dropins/tools/fetch-graphql.js';
+import * as graphQl from '@dropins/tools/fetch-graphql.js';
 
+const mode = typeof graphQl.configureCatalogViewRecovery === 'function' ? 'boilerplate' : 'sdk';
+if (mode === 'sdk' && typeof graphQl.FetchGraphQL.prototype.addRequestHook !== 'function') {
+  throw new Error('The SDK recovery companion build is missing.');
+}
 window.catalogRequestProbe = {
-  mode: typeof FetchGraphQL.prototype.addRequestHook === 'function'
-    ? 'sdk'
-    : 'boilerplate',
+  mode,
   request(
     query = 'query CatalogRecoveryProbe($skus: [String]) { products(skus: $skus) { sku } }',
     method = 'GET',
