@@ -3,16 +3,26 @@ import {
   initialize,
   setEndpoint,
   getCatalogViewContext,
+  recoverCatalogViewRequest,
   getCatalogViewHeaderManager,
 } from '@dropins/storefront-company-switcher/api.js';
 import { getConfigValue, getHeaders } from '@dropins/tools/lib/aem/configs.js';
 import { initializeDropin, getUserTokenCookie } from './index.js';
 import { CORE_FETCH_GRAPHQL, CS_FETCH_GRAPHQL } from '../commerce.js';
+import { configureCatalogViewRecovery } from './catalog-view-client.js';
 
 // Hold Catalog Service requests until the catalog view headers are applied, and re-apply
 // them per request — FetchGraphQL snapshots headers before beforeHooks run.
 let resolveCatalogViewReady;
 const catalogViewReady = new Promise((resolve) => { resolveCatalogViewReady = resolve; });
+configureCatalogViewRecovery(
+  CS_FETCH_GRAPHQL,
+  async (client, query, options, execute, preparedHeaders) => {
+    if (getConfigValue('commerce-companies-enabled') !== true) return execute(options);
+    await catalogViewReady;
+    return recoverCatalogViewRequest(client, query, options, execute, preparedHeaders);
+  },
+);
 CS_FETCH_GRAPHQL.addBeforeHook(async (request) => {
   await catalogViewReady;
   const { fetchGraphQlHeaders } = CS_FETCH_GRAPHQL.getConfig();

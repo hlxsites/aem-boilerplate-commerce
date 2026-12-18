@@ -60,6 +60,16 @@ export function createCatalogViewFailureFixture() {
   return { errors: [{ message: 'Synthetic catalog-context lookup failure' }] };
 }
 
+export function createInvalidCatalogTokenFixture() {
+  return {
+    data: null,
+    errors: [{
+      message: 'Synthetic invalid catalog token',
+      extensions: { 'x-commerce-exception': 'access-key-invalid' },
+    }],
+  };
+}
+
 function createProductFixture(path) {
   const [sku, urlKey] = path.split('/').filter(Boolean).reverse();
   const amount = {
