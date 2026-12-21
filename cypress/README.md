@@ -18,6 +18,19 @@ gates, and the test shard-coverage check run only in
 repositories generated from the template. Local test commands remain available
 in derived repositories.
 
+Superseded E2E runs are cancelled per workflow and PR number or Git ref. Pushes
+to `integration`, `b2b-integration`, `main`, and `b2b` use unique concurrency
+groups, preserving both running and pending runs. Percy keeps its existing
+post-merge trigger for `integration`; those runs are preserved as well.
+Aggregation gates retain their stable check names and fail when their shards
+do not succeed, but are skipped when the workflow is cancelled.
+
+Backend-agnostic specs that only exercise storefront code run in a single
+workflow and are listed in `SPECS_EXEMPT_FROM_WORKFLOW` in
+`scripts/check-shard-coverage.js`. For example, `verifyHeaderNavigation.spec.js`
+(header dropdowns, mobile drawer, and keyboard navigation) runs only in
+`run-e2e-tests.yaml` (PaaS) and is exempted from the SaaS and ACO workflows.
+
 ## SaaS vs PaaS vs ACO
 
 By default, the `cypress:open` and `cypress:run` commands run tests targeting the PaaS commerce environment created for the boilerplate.
