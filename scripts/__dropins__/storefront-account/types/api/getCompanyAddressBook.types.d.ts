@@ -15,6 +15,11 @@
  * from Adobe.
  *******************************************************************/
 import { CompanyAddressSchema } from './companyAddress.types';
+export interface GetCompanyAddressBookOptions {
+    pageSize?: number;
+    currentPage?: number;
+    fetchAll?: boolean;
+}
 export interface CompanyAddressesResponse {
     items?: CompanyAddressSchema[];
     page_info?: {
