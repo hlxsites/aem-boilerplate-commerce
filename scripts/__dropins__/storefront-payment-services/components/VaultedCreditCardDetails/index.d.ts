@@ -14,6 +14,5 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-export * from './VaultedCreditCardDetails';
-export { VaultedCreditCardDetails as default } from './VaultedCreditCardDetails';
-//# sourceMappingURL=index.d.ts.map
+export * from './VaultedCreditCardDetails.js';
+export { VaultedCreditCardDetails as default } from './VaultedCreditCardDetails.js';

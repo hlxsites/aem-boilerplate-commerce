@@ -1,6 +1,21 @@
-import { default as LocalizedError } from '../../lib/localizedError';
-import { PaymentLocation } from '../../api';
-
+/********************************************************************
+ * ADOBE CONFIDENTIAL
+ * __________________
+ *
+ *  Copyright 2026 Adobe
+ *  All Rights Reserved.
+ *
+ * NOTICE:  All information contained herein is, and remains
+ * the property of Adobe and its suppliers, if any. The intellectual
+ * and technical concepts contained herein are proprietary to Adobe
+ * and its suppliers and are protected by all applicable intellectual
+ * property laws, including trade secret and copyright laws.
+ * Dissemination of this information or reproduction of this material
+ * is strictly forbidden unless prior written permission is obtained
+ * from Adobe.
+ *******************************************************************/
+import LocalizedError from '../../lib/localizedError.js';
+import { PaymentLocation } from '../../api.js';
 export interface PayPalButtonsProps {
     /**
      * Location where the PayPal buttons are to be rendered.
@@ -42,5 +57,4 @@ export interface PayPalButtonsProps {
      */
     disabled?: boolean;
 }
-export declare const PayPalButtons: ({ location, onButtonClick, onSuccess, onError, hidden, disabled, }: PayPalButtonsProps) => import("preact/compat").JSX.Element;
-//# sourceMappingURL=PayPalButtons.d.ts.map
+export declare const PayPalButtons: ({ location, onButtonClick, onSuccess, onError, hidden, disabled, }: PayPalButtonsProps) => import("preact").JSX.Element;

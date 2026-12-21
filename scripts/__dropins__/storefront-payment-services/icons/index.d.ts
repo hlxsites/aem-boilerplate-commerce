@@ -24,4 +24,3 @@ export { default as Jcb } from './jcb.svg';
 export { default as Maestro } from './maestro.svg';
 export { default as Mastercard } from './mastercard.svg';
 export { default as Visa } from './visa.svg';
-//# sourceMappingURL=index.d.ts.map

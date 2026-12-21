@@ -25,4 +25,3 @@ export interface PdpValuesModel {
         value: string;
     }[];
 }
-//# sourceMappingURL=pdp.d.ts.map

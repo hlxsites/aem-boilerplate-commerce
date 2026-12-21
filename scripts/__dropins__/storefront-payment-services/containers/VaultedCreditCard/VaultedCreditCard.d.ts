@@ -19,4 +19,3 @@ export interface VaultedCreditCardProps {
     tokenDetails: string;
 }
 export declare const VaultedCreditCard: ({ tokenDetails }: VaultedCreditCardProps) => import("preact").JSX.Element;
-//# sourceMappingURL=VaultedCreditCard.d.ts.map

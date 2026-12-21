@@ -266,20 +266,6 @@ export default async function decorate(block) {
 
     PaymentServices.render(ApplePay, {
       location: PaymentLocation.PRODUCT_DETAIL,
-      createCart: {
-        getCartItems: () => {
-          const values = events.lastPayload('pdp/values');
-          if (!values) {
-            throw new Error('No products selected.');
-          }
-          return [{
-            sku: values.sku,
-            quantity: values.quantity,
-            selectedOptions: values.optionsUIDs,
-            enteredOptions: values.enteredOptions,
-          }];
-        },
-      },
       onSuccess: onPaymentSuccess,
       onError: async (localizedError) => {
         inlineAlert = await UI.render(InLineAlert, {

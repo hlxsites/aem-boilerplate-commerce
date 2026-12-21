@@ -1,19 +1,41 @@
-import { default as LocalizedError } from '../../lib/localizedError';
-import { PaymentLocation } from '../../api';
-import { CartItem } from '../../lib/cartItem';
-
+/********************************************************************
+ * ADOBE CONFIDENTIAL
+ * __________________
+ *
+ *  Copyright 2025 Adobe
+ *  All Rights Reserved.
+ *
+ * NOTICE:  All information contained herein is, and remains
+ * the property of Adobe and its suppliers, if any. The intellectual
+ * and technical concepts contained herein are proprietary to Adobe
+ * and its suppliers and are protected by all applicable intellectual
+ * property laws, including trade secret and copyright laws.
+ * Dissemination of this information or reproduction of this material
+ * is strictly forbidden unless prior written permission is obtained
+ * from Adobe.
+ *******************************************************************/
+import LocalizedError from '../../lib/localizedError.js';
+import { PaymentLocation } from '../../api.js';
+import { CartItem } from '../../lib/cartItem.js';
 export interface ApplePayProps {
     /**
      * Location where the Apple Pay button is to be rendered.
      */
     location: PaymentLocation;
     /**
-     * Required if createCart not provided.
      * Should return a promise that resolves to the shopper's cart ID.
+     *
+     * At most one of `getCartId` and `createCart` may be provided.
+     *
+     * @deprecated Optional. Omit both `getCartId` and `createCart` to use the cart ID from the `cart/data` event or,
+     * at `PaymentLocation.PRODUCT_DETAIL`, to create a new cart using the `pdp/data` and `pdp/values` events.
      */
     getCartId?: () => Promise<string>;
     /**
-     * Required if getCartId not provided.
+     * At most one of `getCartId` and `createCart` may be provided.
+     *
+     * @deprecated Optional. Omit both `getCartId` and `createCart` to use the cart ID from the `cart/data` event or,
+     * at `PaymentLocation.PRODUCT_DETAIL`, to create a new cart using the `pdp/data` and `pdp/values` events.
      */
     createCart?: {
         /**
@@ -54,5 +76,4 @@ export interface ApplePayProps {
      */
     disabled?: boolean;
 }
-export declare const ApplePay: ({ location, getCartId, createCart, onButtonClick, onSuccess, onError, hidden, disabled, }: ApplePayProps) => import("preact/compat").JSX.Element;
-//# sourceMappingURL=ApplePay.d.ts.map
+export declare const ApplePay: ({ location, getCartId, createCart, onButtonClick, onSuccess, onError, hidden, disabled, }: ApplePayProps) => import("preact").JSX.Element;

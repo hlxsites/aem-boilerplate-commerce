@@ -44,7 +44,7 @@
     "@dropins/storefront-cart": "3.4.1",
     "@dropins/storefront-checkout": "3.5.0",
     "@dropins/storefront-order": "5.0.0-alpha-20261117102052",
-    "@dropins/storefront-payment-services": "5.0.0-beta4",
+    "@dropins/storefront-payment-services": "5.0.0-alpha002",
     "@dropins/storefront-pdp": "3.4.0",
     "@dropins/storefront-personalization": "3.2.3",
     "@dropins/storefront-product-discovery": "3.1.3",
