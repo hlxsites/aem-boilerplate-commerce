@@ -1,6 +1,12 @@
 # @dropins/storefront-quote-management
 
-## 1.4.0-alpha-20261124142334-6b3f3aa
+## 2.0.0-alpha-20261221140317-e95b499
+
+### Major Changes
+
+- 4341fbe: Display the order number in the quote details when a negotiable quote
+  has been ordered. This requires Storefront Compatibility B2B Package (SCP-B2B)
+  1.0.14 or later: on earlier versions the quote details query fails.
 
 ### Minor Changes
 
@@ -8,6 +14,11 @@
   instead of each container's individual entry point. This replaces one request
   per container with a single request, which reduces request pressure on EDS.
   The per-container entry points remain available for backwards compatibility.
+- 12389bd: Export `QUOTE_PERMISSIONS` with the negotiable quote ACL keys. Treat
+  an explicit `false` on `Magento_NegotiableQuote::all` or
+  `Magento_NegotiableQuoteTemplate::all` in the `auth/permissions` payload as
+  disabling that module, even when the top-level `all` permission is `true`.
+  This hides quote features when "Allow Quote" is turned off for a company.
 
 ## 1.3.1
 
