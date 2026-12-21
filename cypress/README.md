@@ -112,6 +112,7 @@ For various reasons, certain tests fail against certain environments. Eventually
 | `verifyAemAssets.spec` | SaaS, PaaS, ACO | Requires AEM Assets-specific configuration |
 | `verifyCompanyRegistration.spec` | ACO | Some TC skipped as Guest company registration is not supported |
 | `verifyB2BQuoteToOrderPlacement.spec` | ACO | Quote Management cannot be created on ACO |
+| `verifyB2BQuoteDisabled.spec` | ACO | Quote Management cannot be created on ACO |
 | `recs.spec` | SaaS, PaaS, ACO | Epic <https://jira.corp.adobe.com/browse/COMOPT-81> |
 | `search-product-click.spec` | SaaS | Epic <https://jira.corp.adobe.com/browse/COMOPT-81> |
 | `search-request-sent.spec` | SaaS | Epic <https://jira.corp.adobe.com/browse/COMOPT-81> |

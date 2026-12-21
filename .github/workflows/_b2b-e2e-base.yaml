@@ -70,6 +70,7 @@ jobs:
               - src/tests/b2b/verifyB2BGridOrdering.spec.js
               - src/tests/b2b/verifyB2BQuickOrder.spec.js
               - src/tests/b2b/verifyB2BQuoteToOrderPlacement.spec.js
+              - src/tests/b2b/verifyB2BQuoteDisabled.spec.js
               - src/tests/b2b/verifyB2BRequisitionLists.spec.js
               - src/tests/b2b/verifyB2BRequisitionListSharing.spec.js
               - src/tests/b2b/verifyB2BRequisitionListPublicShare.spec.js
