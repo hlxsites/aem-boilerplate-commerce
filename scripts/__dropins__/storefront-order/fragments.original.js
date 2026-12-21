@@ -119,6 +119,10 @@ const T=`
       label
       value
     }
+    entered_options {
+      label
+      value
+    }
     product {
       ...PRODUCT_DETAILS_FRAGMENT
     }
@@ -133,6 +137,7 @@ const T=`
       values {
         uid
         product_name
+        quantity
       }
     }
   }

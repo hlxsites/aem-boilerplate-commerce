@@ -32,7 +32,12 @@ export type ProductOptionSelectionMap = {
  * Flatten selection map to UID list. When `optionsOrder` is provided (e.g. `data.options`),
  * UIDs are emitted in that order for stable URLs and API payloads.
  */
-export declare function selectionMapToOptionUIDs(selections: ProductOptionSelectionMap, optionsOrder?: Option[]): string[];
+export declare function selectionMapToOptionUIDs(selections: ProductOptionSelectionMap, optionsOrder?: ReadonlyArray<{
+    id: string;
+    items: ReadonlyArray<{
+        id: string;
+    }>;
+}>): string[];
 /**
  * Whether the shopper has satisfied all option groups for add-to-cart.
  * Bundle multi-select may contribute more than one UID while still satisfying one group.

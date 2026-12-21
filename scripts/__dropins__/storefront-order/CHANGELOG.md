@@ -1,6 +1,6 @@
 # @dropins/storefront-order
 
-## 5.0.0-alpha-20261125095223-ce2a481
+## 5.0.0-preview-20261217125222-f41c716
 
 ### Major Changes
 
@@ -97,8 +97,18 @@
   import { OrderInvoices } from '@/order/containers';
   ```
 
+- 21b8ced: Add support for order item `entered_options` (drop-down, radio,
+  checkbox, and multiple-select custom options). They are now displayed
+  alongside `selected_options` on order confirmation, order details, and return
+  screens, and exposed as the new `enteredOptions` field on order items. Options
+  that share a label are joined with a comma instead of overwriting each other,
+  so `configurableOptions` keeps its existing shape. ACDL order events also
+  include entered options.
+
 ### Patch Changes
 
+- 41406ac: Query `quantity` on `BundleOrderItem.bundle_options.values` and
+  display non-unit per-selection bundle quantities in order item summaries.
 - 6abac56: Export a reusable `INVOICE_FRAGMENT` through the existing GraphQL
   fragment entry point and use it in `getOrderInvoices`. Preserve the invoice
   field selection, order filtering, pagination, and response shape.

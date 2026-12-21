@@ -106,6 +106,10 @@ const T = `fragment REQUEST_RETURN_ORDER_FRAGMENT on Return {
     label
     value
   }
+  entered_options {
+    label
+    value
+  }
   product {
     ...PRODUCT_DETAILS_FRAGMENT
   }
@@ -118,6 +122,7 @@ const T = `fragment REQUEST_RETURN_ORDER_FRAGMENT on Return {
     values {
       uid
       product_name
+      quantity
     }
   }
 }`, o = ``, i = `fragment ORDER_ITEM_FRAGMENT on OrderItemInterface {

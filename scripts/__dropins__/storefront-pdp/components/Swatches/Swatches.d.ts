@@ -16,7 +16,7 @@
 import { FunctionComponent, VNode } from 'preact';
 import { HTMLAttributes, JSX } from 'preact/compat';
 import { ImageNodeRenderProps } from '@dropins/tools/components';
-import type { ProductOptionSelectionMap } from '../../lib/product-option-selection.js';
+import { type ProductOptionSelectionMap } from '../../lib/product-option-selection.js';
 export type { ProductOptionSelectionEntry as SelectionEntry, ProductOptionSelectionMap as Selection, } from '../../lib/product-option-selection.js';
 declare const supportedTypes: string[];
 type OptionValue = {
