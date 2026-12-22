@@ -1,10 +1,15 @@
 import { provider as UI, Icon } from '@dropins/tools/components.js';
 import { events } from '@dropins/tools/event-bus.js';
 import { COMPANY_ADDRESS_PERMISSIONS } from '@dropins/storefront-account/api.js';
+import { QUOTE_PERMISSIONS } from '@dropins/storefront-quote-management/api.js';
 
 import '../../scripts/initializers/auth.js';
 import { isCompanyAddressBookEnabled } from '../../scripts/initializers/account.js';
-import { CUSTOMER_ADDRESS_PATH } from '../../scripts/commerce.js';
+import {
+  CUSTOMER_ADDRESS_PATH,
+  CUSTOMER_NEGOTIABLE_QUOTE_PATH,
+  CUSTOMER_NEGOTIABLE_QUOTE_TEMPLATE_PATH,
+} from '../../scripts/commerce.js';
 
 /**
  * Synthetic permission key, not a backend ACL id. An authored row can use it in
@@ -63,6 +68,22 @@ export default async function decorate(block) {
     return new URL(href).pathname.replace(/\/$/, '').endsWith(CUSTOMER_ADDRESS_PATH);
   };
 
+  /**
+   * Module-level ACL guarding the quote pages a row points at, or null for any
+   * other row. Matched on the path so the link disappears when "Allow Quote" is
+   * off even if the authored row keeps the default `all` permission.
+   */
+  const quotePermissionFor = ($item) => {
+    const href = readHref($item);
+    if (!href) return null;
+    const path = new URL(href).pathname.replace(/\/$/, '');
+    if (path.endsWith(CUSTOMER_NEGOTIABLE_QUOTE_TEMPLATE_PATH)) {
+      return QUOTE_PERMISSIONS.TEMPLATE_ALL;
+    }
+    if (path.endsWith(CUSTOMER_NEGOTIABLE_QUOTE_PATH)) return QUOTE_PERMISSIONS.QUOTE_ALL;
+    return null;
+  };
+
   // Awaited before subscribing so the handler stays synchronous: awaiting inside
   // it would let `block.replaceWith($nav)` run against a still-empty nav, and let
   // two firings of `auth/permissions` race with the slower one winning.
@@ -114,6 +135,12 @@ export default async function decorate(block) {
 
       // Leads to the company address book, which this customer may not view.
       if (addressBookEnabled && !canViewCompanyAddresses && pointsAtAddressesPage($item)) {
+        return;
+      }
+
+      // Quotes disabled for the company: hide the link, admins included.
+      const quotePermission = quotePermissionFor($item);
+      if (quotePermission && resolvedPermissions[quotePermission] === false) {
         return;
       }
 
