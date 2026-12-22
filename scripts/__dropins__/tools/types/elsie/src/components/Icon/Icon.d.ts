@@ -6,9 +6,10 @@
  * file in accordance with the terms of the Adobe license agreement
  * accompanying it.
  *******************************************************************/
+import * as icons from '../../icons';
 import { FunctionComponent } from 'preact';
 import { SVGProps } from 'preact/compat';
-export type IconType = keyof typeof import('../../icons');
+export type IconType = keyof typeof icons;
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'size'> {
     source?: FunctionComponent<SVGProps<SVGSVGElement> & {
         title?: string;

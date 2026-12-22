@@ -51,7 +51,7 @@
     "@dropins/storefront-ratings-reviews": "1.1.0-alpha-20261110203432",
     "@dropins/storefront-recommendations": "4.2.0-alpha-20261125101525",
     "@dropins/storefront-wishlist": "3.6.0-alpha-20261126100027-b186dc5",
-    "@dropins/tools": "3.1.0-alpha-20261118092512"
+    "@dropins/tools": "3.1.0-alpha-20261222102420"
   },
   "overrides": {
     "@adobe/alloy": {
