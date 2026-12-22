@@ -1,6 +1,6 @@
 # @dropins/storefront-auth
 
-## 4.2.0-alpha-20261125095210-54cf4f4
+## 4.2.0-alpha-20261221134725-9a16d91
 
 ### Minor Changes
 
@@ -8,6 +8,26 @@
   instead of each container's individual entry point. This replaces one request
   per container with a single request, which reduces request pressure on EDS.
   The per-container entry points remain available for backwards compatibility.
+- 57f1d57: Set all negotiable quote and quote template permissions to `false` in
+  the `auth/permissions` payload when "Allow Quote" is disabled for the
+  customer's company. Requires Storefront Compatibility B2B Package (SCP-B2B)
+  1.0.14 or later for the `Customer.quote_enabled` GraphQL field.
+
+### Patch Changes
+
+- 6f3abec: Disable the "Create account" button and ignore repeated submits while
+  the sign-up request is pending.
+- eb2614f: Fix the password validation feedback in `UpdatePassword` and `SignUp`
+  not being painted: the character-class indicator stayed pending until the next
+  keystroke, and submitting a password that does not meet the requirements did
+  not show the error state. The Form slot context now includes the password
+  validation statuses so the slot re-renders when they change.
+- 0c07ed2: Fix the `SignUp`, `SignIn` and `ResetPassword` forms losing typed
+  characters. When keys were pressed in quick succession, the form could briefly
+  show an older value and drop what was just typed, so a different value could
+  be submitted. In `SignUp`, the password field could also be emptied for a
+  moment when its delayed value arrived. `UpdatePassword` uses the same form and
+  gets the same protection. Custom `Form` slots work as before.
 
 ## 4.1.1
 

@@ -10,6 +10,7 @@ import "@dropins/tools/i18n.js";
 import "./api.js";
 import "./fragments.js";
 import "@dropins/tools/fetch-graphql.js";
+import "@dropins/tools/preact.js";
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
 const O = ({ slots: a, formSize: r, signInOnSuccess: o, routeRedirectOnPasswordUpdate: i, routeRedirectOnSignIn: s, routeSignInPage: t, routeWrongUrlRedirect: n, onErrorCallback: m, onSuccessCallback: p }) => e("div", { className: "auth-update-password", children: e(y, { formSize: r, signInOnSuccess: o, routeSignInPage: t, routeRedirectOnSignIn: s, routeWrongUrlRedirect: n, onErrorCallback: m, onSuccessCallback: p, slots: a, routeRedirectOnPasswordUpdate: i }) });

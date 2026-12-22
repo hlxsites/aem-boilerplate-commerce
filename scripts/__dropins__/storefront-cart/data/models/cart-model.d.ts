@@ -144,13 +144,14 @@ export interface Item {
     discountedTotal?: Price;
     discount?: Price;
     regularPrice: Price;
-    /** `prices.original_item_price` — catalog special price, unaffected by free-gift row zeroing. */
+    /** Backend-supplied original cart-line unit price (`prices.original_item_price`). */
     originalItemPrice?: Price;
     discounted: boolean;
     bundleOptions?: {
         [key: string]: any;
     };
     bundleOptionsUIDs?: string[];
+    bundleOptionQuantities?: Record<string, number>;
     selectedOptions?: {
         [key: string]: any;
     };

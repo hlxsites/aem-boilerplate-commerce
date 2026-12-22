@@ -2,7 +2,7 @@
  * ADOBE CONFIDENTIAL
  * __________________
  *
- *  Copyright 2024 Adobe
+ *  Copyright 2026 Adobe
  *  All Rights Reserved.
  *
  * NOTICE:  All information contained herein is, and remains
@@ -14,4 +14,21 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-export declare const PRICE_RANGE_FRAGMENT = "\n  fragment PRICE_RANGE_FRAGMENT on PriceRange {\n    minimum_price {\n      regular_price {\n        value\n        currency\n      }\n      final_price {\n        value\n        currency\n      }\n      discount {\n        percent_off\n        amount_off\n      }\n    }\n    maximum_price {\n      regular_price {\n        value\n        currency\n      }\n      final_price {\n        value\n        currency\n      }\n      discount {\n        percent_off\n        amount_off\n      }\n    }\n  }\n";
+/**
+ * Splits messages by line and removes repeated lines, keeping the first order.
+ * Commerce can return the same text in several errors or join lines with "\n".
+ */
+export declare const uniqueErrorMessages: (messages: Array<string | null | undefined>) => string[];
+/**
+ * Returns one entry per item error, without lines already shown for the same item.
+ * An error with several new lines stays as one entry, joined with "\n".
+ */
+export declare const uniqueItemErrors: (items: Array<{
+    uid: string;
+    errors?: Array<{
+        message: string;
+    }> | null;
+}>) => Array<{
+    uid: string;
+    text: string;
+}>;
