@@ -8,6 +8,7 @@
  *******************************************************************/
 export * from './initialize';
 export * from './fetch-graphql';
+export * from './permissions';
 export * from './requestNegotiableQuote';
 export * from './getQuoteData';
 export * from './negotiableQuotes';

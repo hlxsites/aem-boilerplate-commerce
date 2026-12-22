@@ -26,6 +26,8 @@ export type AuthPermissionsPayload = {
  * Maps the auth/permissions event payload to internal permissions structure.
  *
  * Implements hierarchical permission checking:
+ * 0. Module-level "::all" explicitly `false`: Disables that module, overriding
+ *    the top-level "all" and any specific grants
  * 1. Top-level "all": If true, grants all permissions
  * 2. Module-level "::all": Grants all permissions for that module
  * 3. Specific permissions: Maps individual keys to internal flags

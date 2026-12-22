@@ -35,7 +35,7 @@ import {
 } from '@dropins/storefront-quote-management/containers.js';
 
 // API
-import { setShippingAddress } from '@dropins/storefront-quote-management/api.js';
+import { QUOTE_PERMISSIONS, setShippingAddress } from '@dropins/storefront-quote-management/api.js';
 import { getCustomerData } from '@dropins/storefront-auth/api.js';
 import { createCustomerAddress } from '@dropins/storefront-account/api.js';
 import { getUserTokenCookie } from '../../scripts/initializers/index.js';
@@ -84,6 +84,15 @@ const checkPermissions = async () => {
     return {
       hasPermission: false,
       message: 'You need to be associated with a company to access quote management. Please contact your administrator.',
+    };
+  }
+
+  // Auth sets this permission to false when "Allow Quote" is disabled for the company
+  const permissions = events.lastPayload('auth/permissions');
+  if (permissions?.[QUOTE_PERMISSIONS.QUOTE_ALL] === false) {
+    return {
+      hasPermission: false,
+      message: 'Quotes are not enabled for your company. Please contact your administrator for access.',
     };
   }
 

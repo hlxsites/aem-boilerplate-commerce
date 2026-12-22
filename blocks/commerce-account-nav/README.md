@@ -56,6 +56,8 @@ The block implements a three-state permission system:
 
 4. **Default Permission**: If no specific permission is defined for an item, it defaults to "all" (accessible to everyone)
 
+5. **Quote Pages**: A row that links to the negotiable quote or quote template page is hidden, for everyone including admins, when `Magento_NegotiableQuote::all` or `Magento_NegotiableQuoteTemplate::all` is `false` (quotes disabled for the company). This is matched on the link path, so it works even when the authored row keeps the default `all` permission.
+
 **Permission Check Flow:**
 
 ```javascript

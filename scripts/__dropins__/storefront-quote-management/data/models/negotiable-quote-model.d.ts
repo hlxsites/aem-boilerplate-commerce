@@ -57,6 +57,7 @@ export interface NegotiableQuoteModel {
     };
     email?: string;
     templateName?: string;
+    orderNumber?: string;
     totalQuantity: number;
     comments?: {
         uid: string;

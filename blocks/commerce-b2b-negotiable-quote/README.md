@@ -119,6 +119,7 @@ When a quote can be sent for review (`quoteData.canSendForReview === true`), the
    - Verifies user authentication (redirects to login if not authenticated)
    - Checks if company functionality is enabled via `companyEnabled()`
    - Verifies user has a company via `getCompany()`
+   - Verifies quotes are enabled for the company (`Magento_NegotiableQuote::all` from `auth/permissions` is not `false`)
    - Shows warning banner with appropriate message if company checks fail (instead of redirecting)
 
 2. **List View Flow**:
