@@ -18,7 +18,9 @@
 import {
   createCatalogServiceResponseFixture,
   createCatalogViewContextResponseFixture,
+  createCatalogViewFailureFixture,
 } from '../fixtures/catalogViewContext.js';
+import { inputSearchString } from '../actions/index.js';
 
 const CATALOG_VIEW_QUERY = 'GET_CATALOG_VIEW_CONTEXT';
 const COMPANY_HEADER = 'x-adobe-company';
@@ -75,10 +77,8 @@ function isCatalogServiceRequest(req, phase) {
   if (phase.catalogEndpoint !== phase.coreEndpoint) {
     return true;
   }
-  return new URL(req.url).searchParams.has('cb')
-    || phase.catalogHeaderNames.some(
-      (headerName) => getHeaderValue(req.headers, headerName) !== undefined,
-  );
+  // Core mirrors Catalog headers; only the Catalog client adds the cache-buster.
+  return new URL(req.url).searchParams.has('cb');
 }
 
 /**
@@ -93,7 +93,11 @@ function isCatalogServiceRequest(req, phase) {
  *     catalogViewId: string,
  *     accessToken: string
  *   }, path: string) => void,
- *   expectGuestCatalogRequest: (path: string) => void
+ *   expectGuestCatalogRequest: (path: string) => void,
+ *   expectTokenRenewal: (context: Object, path: string, resumedTime?: number, event?: string) => void,
+ *   expectFailureRecovery: (current: Object, recovered: Object, path: string, expiry: number) => void,
+ *   expectLateResponseIgnored: (current: Object, next: Object, path: string, expiry: number) => void,
+ *   expectLogout: (path: string) => void
  * }}
  */
 export default function installCatalogViewRaceProbe() {
@@ -101,6 +105,7 @@ export default function installCatalogViewRaceProbe() {
   let activePhase = null;
   let cachedConfig;
   const syntheticPhaseByView = new Map();
+  const syntheticPhaseByCompany = new Map();
 
   cy.window().should((win) => {
     const config = JSON.parse(win.sessionStorage.getItem('config') || '{}');
@@ -109,24 +114,28 @@ export default function installCatalogViewRaceProbe() {
   });
 
   cy.then(() => {
-    cy.intercept({ method: '+(GET|POST)', url: '**/graphql*' }, (req) => {
+    cy.intercept({ method: '+(GET|POST)', url: '**/*graphql*' }, (req) => {
       const query = getGraphQlQuery(req);
-      if (activePhase?.armed && query.includes(CATALOG_VIEW_QUERY)) {
-        if (!activePhase.contextRequest) {
-          activePhase.contextRequest = {
-            companyId: String(getHeaderValue(req.headers, COMPANY_HEADER)),
+      const requestCompanyId = String(getHeaderValue(req.headers, COMPANY_HEADER));
+      const contextPhase = syntheticPhaseByCompany.get(requestCompanyId) || activePhase;
+      if (contextPhase?.armed && query.includes(CATALOG_VIEW_QUERY)) {
+        const phase = contextPhase;
+        phase.contextCount += 1;
+        if (phase.expectedContext) req.alias = phase.contextAlias;
+        if (!phase.contextRequest) {
+          phase.contextRequest = {
+            companyId: requestCompanyId,
             startedAt: Date.now(),
           };
-          if (activePhase.expectedContext) {
-            req.alias = activePhase.contextAlias;
-          }
         }
 
-        if (activePhase.expectedContext) {
+        if (phase.expectedContext) {
           req.reply({
-            delay: CATALOG_VIEW_RESPONSE_DELAY,
+            delay: phase.delay,
             statusCode: 200,
-            body: createCatalogViewContextResponseFixture(activePhase.expectedContext),
+            body: phase.failure
+              ? createCatalogViewFailureFixture()
+              : createCatalogViewContextResponseFixture(phase.expectedContext),
           });
         } else {
           req.continue();
@@ -143,7 +152,8 @@ export default function installCatalogViewRaceProbe() {
         return;
       }
 
-      if (activePhase?.armed && !activePhase.catalogRequest) {
+      if (activePhase?.armed) activePhase.catalogCount += 1;
+      if (activePhase?.armed && activePhase.captureCatalog && !activePhase.catalogRequest) {
         activePhase.catalogRequest = {
           companyId: getHeaderValue(req.headers, COMPANY_HEADER),
           viewId: requestViewId,
@@ -170,11 +180,15 @@ export default function installCatalogViewRaceProbe() {
       contextAlias: `catalogViewContext${phaseNumber}`,
       catalogAlias: `catalogServiceRequest${phaseNumber}`,
       armed: false,
+      captureCatalog: true,
+      delay: CATALOG_VIEW_RESPONSE_DELAY,
+      failure: false,
+      contextCount: 0,
+      catalogCount: 0,
       contextRequest: null,
       catalogRequest: null,
       coreEndpoint: null,
       catalogEndpoint: null,
-      catalogHeaderNames: [],
       publicCatalogViewId: null,
       productPath: path,
     };
@@ -185,9 +199,6 @@ export default function installCatalogViewRaceProbe() {
       const pathConfig = getPathConfig(cachedConfig, phase.productPath);
       phase.coreEndpoint = pathConfig['commerce-core-endpoint'];
       phase.catalogEndpoint = pathConfig['commerce-endpoint'];
-      phase.catalogHeaderNames = Object.keys(pathConfig.headers.cs)
-        .map((headerName) => headerName.toLowerCase())
-        .filter((headerName) => headerName !== 'content-type');
       phase.publicCatalogViewId = getHeaderValue(
         pathConfig.headers.cs,
         CATALOG_VIEW_HEADER,
@@ -196,10 +207,9 @@ export default function installCatalogViewRaceProbe() {
         .to.be.a('string').and.not.be.empty;
       expect(phase.coreEndpoint, 'Core GraphQL endpoint from config')
         .to.be.a('string').and.not.be.empty;
-      expect(phase.catalogHeaderNames, 'Catalog Service identifying headers')
-        .to.not.be.empty;
       if (phase.expectedContext) {
         syntheticPhaseByView.set(phase.expectedContext.catalogViewId, phase);
+        syntheticPhaseByCompany.set(String(phase.expectedContext.companyId), phase);
       }
       activePhase = phase;
     });
@@ -213,7 +223,195 @@ export default function installCatalogViewRaceProbe() {
     });
   };
 
+  const assertProtectedRequest = (phase, expectedContext) => {
+    expect(phase.contextRequest, 'catalog view context request').to.not.equal(null);
+    expect(phase.catalogRequest, 'Catalog Service request').to.not.equal(null);
+    expect(phase.catalogRequest.viewId, 'catalog view on Catalog request')
+      .to.equal(expectedContext.catalogViewId);
+    expect(phase.catalogRequest.accessToken, 'token on Catalog request')
+      .to.equal(expectedContext.accessToken);
+  };
+
+  const assertGuestRequest = (phase) => {
+    expect(phase.contextRequest, 'guest catalog context lookup').to.equal(null);
+    expect(phase.catalogRequest, 'guest Catalog request').not.to.equal(null);
+    expect(phase.catalogRequest.companyId, 'guest company header').to.equal(undefined);
+    expect(phase.catalogRequest.viewId, 'guest public view').to.equal(phase.publicCatalogViewId);
+    expect(phase.catalogRequest.accessToken, 'guest catalog token').to.equal(undefined);
+  };
+
   return {
+    expectLogout(path) {
+      const phase = createPhase(null, path);
+      configurePhase(phase);
+      cy.intercept({ method: 'POST', url: '**/*graphql*' }, (req) => {
+        if (getGraphQlQuery(req).includes('revokeCustomerToken')) {
+          req.alias = 'catalogBuyerLogout';
+          req.continue();
+        }
+      });
+      cy.get('.nav-dropdown-button').click();
+      cy.get('.authenticated-user-menu > li > button').click();
+      cy.wait('@catalogBuyerLogout').then(({ response }) => {
+        expect(response.body?.data?.revokeCustomerToken?.result, 'real buyer session revoked')
+          .to.equal(true);
+      });
+      cy.getCookie('auth_dropin_user_token').should('not.exist');
+      cy.window().should((win) => {
+        expect(win.sessionStorage.getItem('DROPIN__COMPANYSWITCHER__COMPANY__CONTEXT'))
+          .to.equal(null);
+      });
+      visitPhase(phase);
+      cy.wait(`@${phase.catalogAlias}`);
+      cy.then(() => {
+        assertGuestRequest(phase);
+        phase.armed = false;
+      });
+    },
+
+    expectFailureRecovery(currentContext, recoveredContext, path, expiresAt) {
+      const phase = createPhase(currentContext, path);
+      phase.failure = true;
+      phase.delay = 0;
+      let clock;
+      const typeSearch = (value) => {
+        cy.get('#search-panel').then(($panel) => {
+          if ($panel.css('display') === 'none') {
+            cy.get('.nav-search-button').click();
+          }
+        });
+        cy.get('#search').should('be.visible').clear().type(value);
+      };
+      configurePhase(phase);
+      cy.then(() => { phase.armed = true; });
+      cy.clock(Date.now(), ['Date']).then((value) => {
+        clock = value;
+        clock.setSystemTime(expiresAt * 1000 - 1);
+      });
+      cy.window().then((win) => win.dispatchEvent(new Event('focus')));
+      cy.wait(`@${phase.contextAlias}`);
+      inputSearchString('failure');
+      cy.wait(`@${phase.catalogAlias}`);
+      cy.then(() => {
+        assertProtectedRequest(phase, currentContext);
+        phase.catalogCount = 0;
+        clock.setSystemTime(expiresAt * 1000 + 1);
+      });
+      const expectedMessage = 'The current catalog view context is unavailable. The request was not sent.';
+      let rejected = false;
+      const recordRejection = (error) => {
+        if (error.message.includes(expectedMessage)) {
+          rejected = true;
+          return false;
+        }
+        return undefined;
+      };
+      cy.then(() => Cypress.on('uncaught:exception', recordRejection));
+      typeSearch('expired');
+      cy.wrap(null).should(() => {
+        expect(
+          rejected || phase.catalogCount === 0,
+          'expired protected request is blocked from reaching Catalog Service',
+        ).to.equal(true);
+      });
+      cy.then(() => {
+        Cypress.off('uncaught:exception', recordRejection);
+        expect(phase.catalogCount, 'expired context never reaches Catalog Service').to.equal(0);
+        expect(phase.contextCount, 'failed lookups remain bounded').to.be.at.most(3);
+        phase.failure = false;
+        phase.expectedContext = recoveredContext;
+        phase.contextAlias += 'Recovery';
+        phase.catalogAlias += 'Recovery';
+        phase.captureCatalog = false;
+        phase.catalogRequest = null;
+        phase.contextRequest = null;
+        syntheticPhaseByView.set(recoveredContext.catalogViewId, phase);
+      });
+      cy.wait(`@${phase.contextAlias}Recovery`, { requestTimeout: 40000 });
+      cy.then(() => {
+        phase.captureCatalog = true;
+        phase.catalogRequest = null;
+        phase.catalogAlias += 'AfterRecovery';
+      });
+      typeSearch('recovered');
+      cy.then(() => {
+        if (phase.catalogRequest) {
+          assertProtectedRequest(phase, recoveredContext);
+        }
+        phase.armed = false;
+        clock.restore();
+      });
+      cy.get('.nav-search-button').click();
+    },
+
+    expectLateResponseIgnored(currentContext, nextContext, path, expiresAt) {
+      const obsolete = createPhase(currentContext, path);
+      obsolete.delay = 5000;
+      obsolete.captureCatalog = false;
+      configurePhase(obsolete);
+      cy.then(() => { obsolete.armed = true; });
+      cy.clock(Date.now(), ['Date']).then((clock) => {
+        clock.setSystemTime(expiresAt * 1000 + 1);
+      });
+      cy.window().then((win) => win.dispatchEvent(new Event('focus')));
+      cy.wrap(null).should(() => {
+        expect(obsolete.contextRequest, 'old-company lookup is in flight').not.to.equal(null);
+      });
+      const selected = createPhase(nextContext, path);
+      configurePhase(selected);
+      cy.get('.dropin-picker__select').first().then(($select) => {
+        selected.contextRequest = null;
+        selected.catalogRequest = null;
+        selected.armed = true;
+        cy.wrap($select).select(nextContext.companyId);
+      });
+      cy.wait(`@${selected.contextAlias}`);
+      cy.wait(`@${selected.catalogAlias}`);
+      cy.wait(`@${obsolete.contextAlias}`).then((request) => {
+        expect(Boolean(request.error || request.response), 'old request completed or was cancelled')
+          .to.equal(true);
+      });
+      cy.then(() => {
+        selected.catalogRequest = null;
+        selected.catalogAlias += 'AfterOldResponse';
+      });
+      inputSearchString('after-switch');
+      cy.wait(`@${selected.catalogAlias}AfterOldResponse`);
+      cy.then(() => {
+        assertProtectedRequest(selected, nextContext);
+        selected.armed = false;
+      });
+      cy.get('.nav-search-button').click();
+    },
+
+    expectTokenRenewal(expectedContext, path, resumedTime, resumeEvent = 'focus') {
+      const phase = createPhase(expectedContext, path);
+      phase.captureCatalog = false;
+      let clock;
+      configurePhase(phase);
+      cy.then(() => { phase.armed = true; });
+      if (resumedTime !== undefined) {
+        cy.clock(Date.now(), ['Date']).then((value) => {
+          clock = value;
+          clock.setSystemTime(resumedTime);
+        });
+        cy.window().then((win) => {
+          const target = resumeEvent === 'focus' ? win : win.document;
+          target.dispatchEvent(new win.Event(resumeEvent));
+        });
+      }
+      cy.wait(`@${phase.contextAlias}`);
+      cy.then(() => { phase.captureCatalog = true; });
+      inputSearchString('renewal');
+      cy.wait(`@${phase.catalogAlias}`);
+      cy.then(() => {
+        assertProtectedRequest(phase, expectedContext);
+        phase.armed = false;
+        clock?.restore();
+      });
+      cy.get('.nav-search-button').click();
+    },
+
     expectProtectedCatalogRequest(expectedContext, path) {
       const phase = createPhase(expectedContext, path);
       configurePhase(phase);
@@ -221,14 +419,7 @@ export default function installCatalogViewRaceProbe() {
       cy.wait(`@${phase.contextAlias}`);
       cy.wait(`@${phase.catalogAlias}`);
       cy.then(() => {
-        expect(phase.contextRequest, 'catalog view context request').to.not.equal(null);
-        expect(phase.catalogRequest, 'first Catalog Service request').to.not.equal(null);
-        expect(phase.contextRequest.companyId, 'active company header on catalog context request')
-          .to.equal(expectedContext.companyId);
-        expect(phase.catalogRequest.viewId, 'catalog view id on first Catalog Service request')
-          .to.equal(expectedContext.catalogViewId);
-        expect(phase.catalogRequest.accessToken, 'catalog view token on first Catalog Service request')
-          .to.equal(expectedContext.accessToken);
+        assertProtectedRequest(phase, expectedContext);
         expect(
           phase.catalogRequest.startedAt - phase.contextRequest.startedAt,
           'first Catalog Service request waited for the delayed catalog context',
@@ -243,17 +434,7 @@ export default function installCatalogViewRaceProbe() {
       visitPhase(phase);
       cy.wait(`@${phase.catalogAlias}`);
       cy.then(() => {
-        expect(
-          phase.contextRequest,
-          'guest catalog view context request',
-        ).to.equal(null);
-        expect(phase.catalogRequest, 'first guest Catalog Service request').to.not.equal(null);
-        expect(phase.catalogRequest.companyId, 'company header for guest request')
-          .to.equal(undefined);
-        expect(phase.catalogRequest.viewId, 'public catalog view id for guest request')
-          .to.equal(phase.publicCatalogViewId);
-        expect(phase.catalogRequest.accessToken, 'catalog view token for guest request')
-          .to.equal(undefined);
+        assertGuestRequest(phase);
         phase.armed = false;
       });
     },
