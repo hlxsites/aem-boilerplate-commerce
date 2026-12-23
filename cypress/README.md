@@ -244,3 +244,28 @@ cases are not passing evidence. These cases do not validate a real AEP datastrea
 Prerender coverage emulates `document.prerendering` and its activation event, not
 real Chromium speculation. The URL gate is not a production CMP or a compliance
 claim; see [Analytics loading](../README.md#analytics-loading).
+
+## Cart and gift-options mutation sequencing
+
+The Commerce backend can drop one of two concurrent mutations sent against the
+same cart. In `storefront-cart`, mutations (`applyGiftCardToCart`,
+`setGiftOptionsOnCart`, `updateCartItems`) are dispatched independently without a
+client-side queue, and `GiftOptions` only preserves text inputs (`recipientName`,
+`senderName`, `message`) across `cart/data` refreshes while `fieldsDisabled` is
+bypassed by Cypress `click({ force: true })`.
+
+When writing or updating cart and gift-options E2E flows:
+
+- Do not use fixed `cy.wait(<ms>)` delays.
+- Intercept the GraphQL endpoint, alias the mutation by operation name, and
+  `cy.wait` on its response (plus the resulting UI state) before triggering the
+  next cart mutation.
+- In `src/tests/b2c/verifyZeroTotalCheckoutWithGiftCardAndGiftOptions.spec.js`,
+  wait for `@applyGiftCardToCart` (verifying no `errors`, `applied_gift_cards`
+  in the response, and the rendered gift-card chip) before calling
+  `fillGiftOptiosForm`.
+- In `fillGiftOptiosForm` (`src/actions/index.js`), wait for each input to be
+  `not.be.disabled` and wait for each `setGiftOptionsOnCart` (order view) or
+  `updateCartItems` (product view) response between toggling the printed card,
+  toggling gift wrapping, blurring the gift message fields, and applying the
+  design modal.
