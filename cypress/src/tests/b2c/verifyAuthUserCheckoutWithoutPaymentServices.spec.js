@@ -36,6 +36,14 @@ describe(
   { tags: ["@skipSaasNoProd", "@skipPaas", "@skipAco"] },
   () => {
     it("Verify auth user can place order", { tags: "@snapPercy" }, () => {
+      let customerCartLoadedAt = 0;
+      cy.intercept("POST", Cypress.env("graphqlEndPoint"), (req) => {
+        if (req.body?.query?.includes("customerCart")) {
+          req.continue(() => {
+            customerCartLoadedAt = Date.now();
+          });
+        }
+      });
       // TODO: replace with single "test" product shared between all tests (not this vs products.configurable.urlPathWithOptions).
       cy.visit(products.configurable.urlPathWithOptions);
       // Wait for the configurable product form to hydrate before adding to cart.
@@ -102,6 +110,12 @@ describe(
         signUpUser(sign_up);
         assertAuthUser(sign_up);
       });
+      cy.window().should((win) => {
+        const cartData = JSON.parse(
+          win.sessionStorage.getItem("DROPIN__CART__CART__DATA") || "null",
+        );
+        expect(cartData?.isGuestCart).to.equal(false);
+      });
       cy.get(".minicart-wrapper").click();
       cy.get('.minicart-panel[data-loaded="true"]').should("exist");
       assertCartSummaryProduct(
@@ -119,7 +133,14 @@ describe(
       assertProductImage(Cypress.env("productImageNameConfigurable"))(
         ".cart-mini-cart",
       );
+      let visitedAt = 0;
+      cy.then(() => {
+        visitedAt = Date.now();
+      });
       cy.visit("/products/youth-tee/adb150");
+      cy.wrap(null).should(() => {
+        expect(customerCartLoadedAt).to.be.greaterThan(visitedAt);
+      });
       // Button can be visible before the product form finishes hydrating;
       // clicking while still disabled registers in the UI but never reaches
       // the cart model (see the same pattern guarded against above).
@@ -131,7 +152,7 @@ describe(
       // Panel re-fetches/re-renders cart contents on open; wait for the
       // loaded flag like the first add-to-cart above, otherwise the
       // assertion below can run against the stale (pre-add) cart state.
-      cy.get('.minicart-panel[data-loaded="true"]').should("exist");
+      cy.get('.cart-mini-cart').contains('.dropin-cart-item__sku', 'ADB150', { timeout: 30000 });
       assertCartSummaryProduct(
         "Youth tee",
         "ADB150",
