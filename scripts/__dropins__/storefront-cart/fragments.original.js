@@ -1,43 +1,13 @@
 /*! Copyright 2026 Adobe
 All Rights Reserved. */
 const e=`
-  fragment PRICE_RANGE_FRAGMENT on PriceRange {
-    minimum_price {
-      regular_price {
-        value
-        currency
-      }
-      final_price {
-        value
-        currency
-      }
-      discount {
-        percent_off
-        amount_off
-      }
-    }
-    maximum_price {
-      regular_price {
-        value
-        currency
-      }
-      final_price {
-        value
-        currency
-      }
-      discount {
-        percent_off
-        amount_off
-      }
-    }
-  }
-`,_=`
   fragment CUSTOMIZABLE_OPTIONS_FRAGMENT on SelectedCustomizableOption {
     type
     customizable_option_uid
     label
     is_required
     values {
+      customizable_option_value_uid
       label
       value
       price {
@@ -47,7 +17,7 @@ const e=`
       }
     }
   }
-`,a=`
+`,_=`
   fragment DOWNLOADABLE_CART_ITEMS_FRAGMENT on DownloadableCartItem {
     links {
       sort_order
@@ -57,7 +27,7 @@ const e=`
       ...CUSTOMIZABLE_OPTIONS_FRAGMENT
     }
   }
-`,t=`
+`,a=`
   fragment APPLIED_GIFT_CARDS_FRAGMENT on AppliedGiftCard {
     __typename
     code
@@ -71,14 +41,14 @@ const e=`
     }
     expiration_date
   }
-`,i=`
+`,t=`
   fragment GIFT_MESSAGE_FRAGMENT on GiftMessage {
     __typename
     from
     to
     message
   }
-`,r=`
+`,i=`
   fragment GIFT_WRAPPING_FRAGMENT on GiftWrapping {
     __typename
     uid
@@ -105,7 +75,7 @@ const e=`
      value
    }
   }
-`,l=`
+`,r=`
   fragment CART_ITEM_FRAGMENT on CartItemInterface {
     __typename
     uid
@@ -162,6 +132,14 @@ const e=`
         value
         currency
       }
+      catalog_discount {
+        percent_off
+        amount_off
+      }
+      row_catalog_discount {
+        percent_off
+        amount_off
+      }
     }
 
     product {
@@ -211,9 +189,6 @@ const e=`
       }
       only_x_left_in_stock
       stock_status
-      price_range {
-        ...PRICE_RANGE_FRAGMENT
-      }
     }
     ... on SimpleCartItem {
       available_gift_wrapping {
@@ -254,9 +229,6 @@ const e=`
           label
           url
         }
-        price_range {
-          ...PRICE_RANGE_FRAGMENT
-        }
         price_tiers {
           quantity
           final_price {
@@ -283,12 +255,16 @@ const e=`
       gift_wrapping {
         ...GIFT_WRAPPING_FRAGMENT
       }
+      customizable_options {
+        ...CUSTOMIZABLE_OPTIONS_FRAGMENT
+      }
       bundle_options {
         uid
         label
         values {
           uid
           label
+          quantity
         }
       }
     }
@@ -309,11 +285,10 @@ const e=`
 
   ${e}
   ${_}
-  ${a}
-  ${r}
   ${i}
+  ${t}
   ${n}
-`,u=`
+`,l=`
   fragment CART_FRAGMENT on Cart {
     id
     has_available_free_gifts
@@ -422,7 +397,7 @@ const e=`
     }
   }
 
-  ${l}
-  ${t}
-`;export{t as APPLIED_GIFT_CARDS_FRAGMENT,n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,u as CART_FRAGMENT,l as CART_ITEM_FRAGMENT,a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,i as GIFT_MESSAGE_FRAGMENT,r as GIFT_WRAPPING_FRAGMENT};
+  ${r}
+  ${a}
+`;export{a as APPLIED_GIFT_CARDS_FRAGMENT,n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,l as CART_FRAGMENT,r as CART_ITEM_FRAGMENT,_ as DOWNLOADABLE_CART_ITEMS_FRAGMENT,t as GIFT_MESSAGE_FRAGMENT,i as GIFT_WRAPPING_FRAGMENT};
 //# sourceMappingURL=fragments.js.map

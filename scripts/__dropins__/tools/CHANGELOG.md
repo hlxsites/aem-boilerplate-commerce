@@ -1,6 +1,6 @@
 # @adobe-commerce/elsie
 
-## 3.1.0-alpha-20261118092512
+## 3.1.0-alpha-20261222102420
 
 ### Minor Changes
 
@@ -44,9 +44,56 @@
   Export them through the DOM, Preact, and legacy testing entries, with
   documentation and component-pattern regression tests; production form behavior
   is unchanged.
+- 0179c31: feat(elsie): add `sanitizeSvg`; render Icon synchronously and harden
+  SVGs loaded from URLs
+
+  `@adobe-commerce/elsie/lib` now exports `sanitizeSvg(dirty)`, which sanitizes
+  an untrusted SVG string with DOMPurify's SVG profiles (scripts, event
+  handlers, `<foreignObject>` and similar are removed). Unlike those profiles,
+  it keeps `<use>` when it references an element in the same SVG (`href="#id"`
+  or `xlink:href="#id"`) that doesn't contain another `<use>`. Other references
+  (external or `data:` URLs, missing or nested targets) are removed.
+
+  `Icon` changes:
+
+  - Built-in icons referenced by name (`source="Star"`) now render on the first
+    pass instead of behind `Suspense`, so their element is no longer replaced
+    after loading. This fixes "detached from the DOM" errors in Cypress and the
+    placeholder flash. The icons already ship in `chunks/icons.js`, which
+    `components.js` loads statically, so this adds no requests.
+  - URL icons ignore responses for a previous URL or after unmount (requests are
+    aborted), recover when the URL changes after a failure, never inject content
+    that isn't an SVG, and only validate the URL once per source.
+  - The `title` of a URL icon is inserted as text, so it can no longer inject
+    markup, and the fetched SVG is sanitized with `sanitizeSvg`.
+  - Changing only `title` or `size` no longer refetches the SVG.
+
+  `sanitizeHtml` no longer combines its default `ALLOWED_TAGS` with a
+  `USE_PROFILES` option, which DOMPurify ignored with a warning.
+
 - fb197b5: Add shared `expectInputPurpose` and `expectNoInputPurpose` assertions
   for rendered input autocomplete metadata through the DOM, Preact, and legacy
   test entries, with field-specific diagnostics and prefixed-token coverage.
+- d90b7ad: feat(elsie): add shared hooks for stable callbacks, delayed updates
+  and controlled state
+
+  `@adobe-commerce/elsie/lib` now exports:
+
+  - `useLatest(value)`: a stable ref that always holds the latest value.
+  - `useDebouncedCallback(fn, ms, { pendingRef })`: a debounced callback with a
+    stable identity that always calls the latest `fn`, cancels on unmount, and
+    exposes `flush()`, `cancel()` and `isPending()`. With `pendingRef`, the
+    element has `data-pending="true"` while a call is waiting, without extra
+    re-renders.
+  - `useControllableState({ value, defaultValue, onChange })`: one pattern for
+    components that can be controlled or uncontrolled.
+  - `composeEventHandlers(internal, external)`: runs both a component's handler
+    and the consumer's handler.
+
+  The Storybook docs also describe the `data-pending="true"` convention, which
+  fields set while a delayed update is waiting so e2e tests can wait on it
+  instead of using fixed delays.
+
 - 0d54094: feat: add `StarRating` component that displays a 0-5 rating with
   partial star fill, optional value, review count and accessible label
 - 1a86a67: Add shared `expectInformativeImage` and `expectDecorativeImage`
@@ -58,6 +105,64 @@
 
 ### Patch Changes
 
+- 6b8e93b: Fix the keyboard focus outline on `CartItem` images so it wraps the
+  whole image instead of showing an extra border along the bottom edge.
+- 6b68554: fix(elsie): keep typed values in InputPassword and InputDate
+
+  - `InputPassword` no longer resets to `defaultValue` when the visibility
+    toggle, error message or status indicator re-renders it, and passwords are
+    no longer trimmed. Setting `defaultValue` to a new value (for example `''`
+    to clear the field) still updates the field. Pending `onValue` updates are
+    sent immediately on blur and Enter, and the field wrapper has
+    `data-pending="true"` while one is waiting.
+  - `InputDate` now shows a `value` set after mount, fires `onValue`, and keeps
+    the consumer's `onFocus`, `onBlur`, `onChange` and `className`. It switches
+    to a date input as soon as it is focused, and the calendar button no longer
+    throws when `showPicker()` is not allowed.
+  - `composeEventHandlers` now infers the event type from the consumer's
+    handler, so an internal handler that takes no arguments type-checks.
+
+- 7b5dd8c: fix(elsie): fix Modal stacking and MultiSelect interactions
+
+  - `Modal`: with stacked modals, only the topmost one closes on Escape or a
+    backdrop click; if it has `escapeToDismiss={false}`, Escape isn't passed to
+    the modal below. Clicks inside another modal or another portal no longer
+    close it, and an Escape already handled inside the modal (for example, by an
+    open dropdown) is ignored. The page scroll lock is released only when the
+    last modal closes. Changing `onClose` no longer re-attaches document
+    listeners. Open nested modals after their parent: if both mount in the same
+    render, the parent ends up on top.
+  - `MultiSelect`: a container click now closes the dropdown even with search
+    text present, and a click on the search input never closes it. Select all /
+    Deselect all respond to clicks and the keyboard. Tab no longer closes the
+    dropdown: it moves to the dropdown controls, and the dropdown closes when
+    focus moves to an element outside the component. Announcements no longer
+    re-render the option list.
+  - `MultiSelect` option test IDs are now value-based
+    (`multi-select-option-<value>`) instead of index-based, so they stay the
+    same when the list is filtered. Update tests that select options by index.
+
+  See the Modal and MultiSelect Storybook docs for the full behavior.
+
+- f39574e: Upgrade Storybook's Playwright integration to 1.64.1 for Ubuntu 26.04
+  support.
+- f512a58: fix(elsie): resolve Playwright from `@storybook/test-runner` in
+  `elsie storybook --install-playwright`
+
+  - Extend `resolveBin` with an optional `{ from }` anchor
+    (`module.createRequire`) so binaries can be resolved from another package's
+    dependency tree.
+  - Resolve `playwright` from `@storybook/test-runner`'s location when running
+    `elsie storybook --install-playwright`, guaranteeing the installed browser
+    revision always matches what `elsie storybook test` launches even when
+    lockfiles contain multiple Playwright versions.
+  - Remove `playwright` as a direct dependency of `@adobe-commerce/elsie` so
+    Elsie no longer introduces a separate `playwright` version into consumer
+    lockfiles.
+
+- cb27b41: Upgrade to Vite 6.4.6 and Storybook 10.6.10, and update concurrently
+  and DOMPurify to address security advisories. Vite now uses a patched esbuild
+  release.
 - 72c1b72: `elsie serve` now consolidates `containers.js` after every rebuild,
   the same way `elsie build` does. Previously the watch build left
   `dist/containers.js` unconsolidated, so a dev server (and any test running

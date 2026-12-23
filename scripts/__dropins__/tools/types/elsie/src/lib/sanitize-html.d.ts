@@ -30,7 +30,9 @@ export declare const DEFAULT_ALLOWED_TAGS: readonly ["b", "strong", "i", "em", "
  * lead to XSS (scripts, event handlers, dangerous URLs, etc.).
  *
  * By default only basic inline formatting tags are kept (see
- * {@link DEFAULT_ALLOWED_TAGS}). Pass a custom `ALLOWED_TAGS` to override.
+ * {@link DEFAULT_ALLOWED_TAGS}). Pass a custom `ALLOWED_TAGS` to override,
+ * or a DOMPurify `USE_PROFILES` (e.g. `{ svg: true }`) to use one of its
+ * built-in allow-lists instead of the default tags.
  *
  * @param {string} dirty - The untrusted HTML string to sanitize.
  * @param {SanitizeHtmlConfig} [config] - Optional DOMPurify configuration.
@@ -51,3 +53,18 @@ export declare function sanitizeHtml(dirty: string, config?: SanitizeHtmlConfig)
 export declare function createSanitizedHtml(dirty: string, config?: SanitizeHtmlConfig): {
     __html: string;
 };
+/**
+ * Sanitizes an untrusted SVG string, e.g. one fetched from a URL, so it can
+ * be inlined with `dangerouslySetInnerHTML`.
+ *
+ * Uses DOMPurify's SVG and SVG filter profiles, which remove scripts, event
+ * handlers, `<foreignObject>` and similar. Unlike those profiles, `<use>`
+ * is kept when it points to an element in the same SVG (`href="#id"` or
+ * `xlink:href="#id"`) that doesn't contain another `<use>`. Any other
+ * reference (external or `data:` URLs, missing or nested targets) is
+ * removed, so that `<use>` renders nothing.
+ *
+ * @param {string} dirty - The untrusted SVG string to sanitize.
+ * @returns {string} - The sanitized SVG string.
+ */
+export declare function sanitizeSvg(dirty: string): string;
