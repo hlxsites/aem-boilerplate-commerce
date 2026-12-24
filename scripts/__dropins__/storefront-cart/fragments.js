@@ -1,41 +1,11 @@
 const e = `
-  fragment PRICE_RANGE_FRAGMENT on PriceRange {
-    minimum_price {
-      regular_price {
-        value
-        currency
-      }
-      final_price {
-        value
-        currency
-      }
-      discount {
-        percent_off
-        amount_off
-      }
-    }
-    maximum_price {
-      regular_price {
-        value
-        currency
-      }
-      final_price {
-        value
-        currency
-      }
-      discount {
-        percent_off
-        amount_off
-      }
-    }
-  }
-`, _ = `
   fragment CUSTOMIZABLE_OPTIONS_FRAGMENT on SelectedCustomizableOption {
     type
     customizable_option_uid
     label
     is_required
     values {
+      customizable_option_value_uid
       label
       value
       price {
@@ -45,7 +15,7 @@ const e = `
       }
     }
   }
-`, a = ``, t = `fragment APPLIED_GIFT_CARDS_FRAGMENT on AppliedGiftCard {
+`, _ = ``, a = `fragment APPLIED_GIFT_CARDS_FRAGMENT on AppliedGiftCard {
   __typename
   code
   applied_balance {
@@ -57,12 +27,12 @@ const e = `
     currency
   }
   expiration_date
-}`, i = `fragment GIFT_MESSAGE_FRAGMENT on GiftMessage {
+}`, t = `fragment GIFT_MESSAGE_FRAGMENT on GiftMessage {
   __typename
   from
   to
   message
-}`, r = (`fragment GIFT_WRAPPING_FRAGMENT on GiftWrapping {
+}`, i = (`fragment GIFT_WRAPPING_FRAGMENT on GiftWrapping {
   __typename
   uid
   design
@@ -85,7 +55,7 @@ const e = `
     currency
     value
   }
-}`, l = `fragment CART_ITEM_FRAGMENT on CartItemInterface {
+}`, r = `fragment CART_ITEM_FRAGMENT on CartItemInterface {
   __typename
   uid
   quantity
@@ -140,6 +110,14 @@ const e = `
       value
       currency
     }
+    catalog_discount {
+      percent_off
+      amount_off
+    }
+    row_catalog_discount {
+      percent_off
+      amount_off
+    }
   }
   product {
     name
@@ -188,9 +166,6 @@ const e = `
     }
     only_x_left_in_stock
     stock_status
-    price_range {
-      ...PRICE_RANGE_FRAGMENT
-    }
   }
   ... on SimpleCartItem {
     available_gift_wrapping {
@@ -231,9 +206,6 @@ const e = `
         label
         url
       }
-      price_range {
-        ...PRICE_RANGE_FRAGMENT
-      }
       price_tiers {
         quantity
         final_price {
@@ -259,12 +231,16 @@ const e = `
     gift_wrapping {
       ...GIFT_WRAPPING_FRAGMENT
     }
+    customizable_options {
+      ...CUSTOMIZABLE_OPTIONS_FRAGMENT
+    }
     bundle_options {
       uid
       label
       values {
         uid
         label
+        quantity
       }
     }
   }
@@ -284,10 +260,9 @@ const e = `
 }
 ${e}
 ${_}
-${a}
-${r}
 ${i}
-${n}`, u = `fragment CART_FRAGMENT on Cart {
+${t}
+${n}`, l = `fragment CART_FRAGMENT on Cart {
   id
   has_available_free_gifts
   total_quantity
@@ -390,14 +365,14 @@ ${n}`, u = `fragment CART_FRAGMENT on Cart {
     postcode
   }
 }
-${l}
-${t}`;
+${r}
+${a}`;
 export {
-t as APPLIED_GIFT_CARDS_FRAGMENT,
+a as APPLIED_GIFT_CARDS_FRAGMENT,
 n as AVAILABLE_GIFT_WRAPPING_FRAGMENT,
-u as CART_FRAGMENT,
-l as CART_ITEM_FRAGMENT,
-a as DOWNLOADABLE_CART_ITEMS_FRAGMENT,
-i as GIFT_MESSAGE_FRAGMENT,
-r as GIFT_WRAPPING_FRAGMENT
+l as CART_FRAGMENT,
+r as CART_ITEM_FRAGMENT,
+_ as DOWNLOADABLE_CART_ITEMS_FRAGMENT,
+t as GIFT_MESSAGE_FRAGMENT,
+i as GIFT_WRAPPING_FRAGMENT
 };

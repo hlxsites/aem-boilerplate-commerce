@@ -2,7 +2,7 @@
  * ADOBE CONFIDENTIAL
  * __________________
  *
- *  Copyright 2024 Adobe
+ *  Copyright 2026 Adobe
  *  All Rights Reserved.
  *
  * NOTICE:  All information contained herein is, and remains
@@ -14,4 +14,12 @@
  * is strictly forbidden unless prior written permission is obtained
  * from Adobe.
  *******************************************************************/
-export declare const PRICE_RANGE_FRAGMENT = "\n  fragment PRICE_RANGE_FRAGMENT on PriceRange {\n    minimum_price {\n      regular_price {\n        value\n        currency\n      }\n      final_price {\n        value\n        currency\n      }\n      discount {\n        percent_off\n        amount_off\n      }\n    }\n    maximum_price {\n      regular_price {\n        value\n        currency\n      }\n      final_price {\n        value\n        currency\n      }\n      discount {\n        percent_off\n        amount_off\n      }\n    }\n  }\n";
+import { ProductReviewsModel } from '../../data/models/index.js';
+export type { ProductReviewModel, ProductReviewsModel, ProductReviewsRequest, ProductReviewsStatsModel } from '../../data/models/index.js';
+export type ProductReviewsOptions = {
+    pageSize?: number;
+    currentPage?: number;
+    scope?: string;
+    withStats?: boolean;
+};
+export declare function getProductReviews(sku: string, { pageSize, currentPage, scope, withStats }?: ProductReviewsOptions): Promise<ProductReviewsModel | null>;

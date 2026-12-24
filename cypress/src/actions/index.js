@@ -144,7 +144,12 @@ export function checkTermsAndConditions() {
 // This re-queries the (possibly re-mounted) input and retypes if the value
 // didn't fully land, making the fill deterministic.
 const typeGiftOptionField = (selector, value) => {
-  cy.get(selector).should('be.visible').click().clear().type(value, { delay: 50 });
+  cy.get(selector)
+    .should('be.visible')
+    .and('not.be.disabled')
+    .click()
+    .clear()
+    .type(value, { delay: 50 });
   cy.get(selector)
     .invoke('val')
     .then((val) => {
@@ -156,6 +161,24 @@ const typeGiftOptionField = (selector, value) => {
 };
 
 export const fillGiftOptiosForm = (className, type = 'order') => {
+  const graphqlEndPoint = Cypress.env('graphqlEndPoint');
+  const mutationName =
+    type === 'order' ? 'setGiftOptionsOnCart' : 'updateCartItems';
+  const mutationAlias =
+    type === 'order' ? 'setGiftOptionsOnCart' : 'updateCartItemGiftOptions';
+
+  cy.intercept('POST', graphqlEndPoint, (req) => {
+    const query = req.body?.query;
+    if (typeof query === 'string' && query.includes(mutationName)) {
+      req.alias = mutationAlias;
+    }
+  });
+
+  const waitForGiftOptionsMutation = () =>
+    cy.wait(`@${mutationAlias}`).then(({ response }) => {
+      expect(response?.body?.errors).to.not.exist;
+    });
+
   if (type === 'product') {
     cy.get(className).contains('Gift options').should('be.visible').click();
   }
@@ -164,17 +187,22 @@ export const fillGiftOptiosForm = (className, type = 'order') => {
     // These dropin checkboxes are visually-hidden inputs (hence force click);
     // cy.get retries for existence and the trailing should('be.checked') confirms.
     cy.get(`${className} ${fields.giftOptionCardIncludedCheckBox}`)
+      .should('not.be.disabled')
       .click({
         force: true,
       })
       .should('be.checked');
+    waitForGiftOptionsMutation();
+    cy.get('.cart-order-summary__content').should('contain', 'Printed card');
   }
 
   cy.get(`${className} ${fields.giftOptionWrapCheckBox}`)
+    .should('not.be.disabled')
     .click({
       force: true,
     })
     .should('be.checked');
+  waitForGiftOptionsMutation();
 
   // Toggling the checkboxes above re-mounts the recipient input, which can drop
   // the first keystroke. typeGiftOptionField re-queries and retypes if the value
@@ -191,6 +219,7 @@ export const fillGiftOptiosForm = (className, type = 'order') => {
     `${className} ${fields.giftOptionMessage}`,
     'giftOptionMessage',
   );
+  waitForGiftOptionsMutation();
 
   cy.get(className).contains('Customize').should('be.visible').click();
   // Wait for the wrap-design modal to render before selecting an image and
@@ -203,6 +232,7 @@ export const fillGiftOptiosForm = (className, type = 'order') => {
   cy.contains('.dropin-button--primary', 'Apply')
     .should('be.visible')
     .click();
+  waitForGiftOptionsMutation();
 };
 
 export const fillGiftOptiosMessageForm = (className, type = 'order') => {

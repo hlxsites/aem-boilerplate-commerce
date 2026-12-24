@@ -35,6 +35,8 @@ indices:
     target: /enrichment/enrichment.json
     include:
       - '**/enrichment/**'
+    exclude:
+      - 'drafts/**'
     properties:
       title:
         select: head > meta[property="og:title"]

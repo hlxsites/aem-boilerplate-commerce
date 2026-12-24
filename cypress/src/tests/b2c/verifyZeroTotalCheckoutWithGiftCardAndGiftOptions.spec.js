@@ -33,6 +33,7 @@ import { products, customerShippingAddress } from "../../fixtures/index";
 
 describe("Verify price summary on cart", () => {
   it("Verify applied gift code", { tags: "@snapPercy" }, () => {
+    const graphqlEndPoint = Cypress.env("graphqlEndPoint");
     cy.visit(products.configurable.urlPathWithOptions);
     cy.get(".minicart-panel").should("be.empty");
     cy.get(".product-details__buttons__add-to-cart button")
@@ -60,10 +61,28 @@ describe("Verify price summary on cart", () => {
       .should("be.visible")
       .type(Cypress.env("giftCardA"));
 
+    cy.intercept("POST", graphqlEndPoint, (req) => {
+      const query = req.body?.query;
+      if (typeof query === "string" && query.includes("applyGiftCardToCart")) {
+        req.alias = "applyGiftCardToCart";
+      }
+    });
+
     cy.get(`.cart-coupons.cart-gift-cards button`)
       .contains("Apply")
       .should("be.visible")
       .click({ multiple: true });
+    cy.wait("@applyGiftCardToCart").then(({ response }) => {
+      expect(response.body.errors).to.not.exist;
+      const appliedGiftCards =
+        response.body.data.applyGiftCardToCart.cart.applied_gift_cards;
+      expect(appliedGiftCards.map((card) => card.code)).to.include(
+        Cypress.env("giftCardA"),
+      );
+    });
+    cy.get(
+      ".cart-coupons.cart-gift-cards .coupon-code-form__applied-item",
+    ).should("contain", Cypress.env("giftCardA"));
     cy.get(fields.orderSummary).contains("Order Summary").should("be.visible");
     const orderClassName = ".cart-gift-options-view--order";
     cy.get(orderClassName).should("exist").should("be.visible");
@@ -98,8 +117,7 @@ describe("Verify price summary on cart", () => {
     assertGiftOptionsSummary("Item gift wrapping", "$100.00");
     assertGiftOptionsSummary("Order gift wrapping", "$30.00");
     const apiMethod = "setGuestEmailOnCart";
-    const urlTest = Cypress.env("graphqlEndPoint");
-    cy.intercept("POST", urlTest, (req) => {
+    cy.intercept("POST", graphqlEndPoint, (req) => {
       let data = req.body.query;
       if (data && typeof data == "string") {
         if (data.includes(apiMethod)) {

@@ -20,8 +20,7 @@ await initializeDropin(async () => {
   const isAddressBookEnabled = await isCompanyAddressBookEnabled();
 
   // Fetch placeholders
-  const labels = await fetchPlaceholders('placeholders/checkout.json');
-
+  const labels = await fetchPlaceholders('placeholders.json', 'checkout');
   const langDefinitions = {
     default: {
       ...labels,
