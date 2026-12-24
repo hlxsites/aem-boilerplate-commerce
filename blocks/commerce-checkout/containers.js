@@ -47,6 +47,7 @@ import { render as CartProvider } from '@dropins/storefront-cart/render.js';
 // Payment Services Dropin
 import { PaymentMethodCode } from '@dropins/storefront-payment-services/api.js';
 import CreditCard from '@dropins/storefront-payment-services/containers/CreditCard.js';
+import VaultedCreditCard from '@dropins/storefront-payment-services/containers/VaultedCreditCard.js';
 import { render as PaymentServices } from '@dropins/storefront-payment-services/render.js';
 
 // Tools
@@ -333,6 +334,25 @@ export const renderBillToShippingAddress = async (container, active = true) => r
 );
 
 /**
+ * Resyncs the cart's billing address to what checkout currently shows. Needed when
+ * switching from a saved card back to a new payment method, since the saved card can
+ * overwrite the cart's billing address server-side while it is selected.
+ * @param {boolean} isBillToShipping - Whether the "bill to shipping" checkbox is checked
+ * @returns {void}
+ */
+export const resyncBillingAddress = (isBillToShipping) => {
+  if (isBillToShipping) {
+    checkoutApi.setBillingAddress({ sameAsShipping: true });
+    return;
+  }
+
+  const billingFormValues = events.lastPayload('checkout/addresses/billing');
+  if (billingFormValues) {
+    setAddressOnCart({ type: 'billing' })(billingFormValues);
+  }
+};
+
+/**
  * Renders available shipping methods with selection interface
  * @param {HTMLElement} container - DOM element to render shipping methods in
  * @returns {Promise<Object>} - The rendered shipping methods component
@@ -378,6 +398,20 @@ export const renderPaymentMethods = async (container) => renderContainer(
         },
         [PaymentMethodCode.FASTLANE]: {
           enabled: false,
+        },
+      },
+      StoredMethods: {
+        [PaymentMethodCode.VAULT]: {
+          tokenCode: PaymentMethodCode.CREDIT_CARD,
+          render: (ctx) => {
+            const $vaultedCard = document.createElement('div');
+
+            PaymentServices.render(VaultedCreditCard, {
+              tokenDetails: ctx.details,
+            })($vaultedCard);
+
+            ctx.replaceHTML($vaultedCard);
+          },
         },
       },
     },
@@ -489,7 +523,7 @@ export const renderOrderSummary = async (container) => renderContainer(
 export const renderCartSummaryList = async (container) => renderContainer(
   CONTAINERS.CART_SUMMARY_LIST,
   async () => {
-    const placeholders = await fetchPlaceholders('placeholders/checkout.json');
+    const placeholders = await fetchPlaceholders('placeholders.json', 'checkout');
 
     return CartProvider.render(CartSummaryList, {
       variant: 'secondary',
@@ -585,7 +619,7 @@ export const renderCustomerShippingAddresses = async (container, formRef, data) 
   CONTAINERS.CUSTOMER_SHIPPING_ADDRESSES,
   async () => {
     const isB2BEnabled = getConfigValue('commerce-b2b-enabled');
-    const placeholders = await fetchPlaceholders('placeholders/checkout.json');
+    const placeholders = await fetchPlaceholders('placeholders.json', 'checkout');
 
     const cartShippingAddress = getCartAddress(data, 'shipping');
 
@@ -666,7 +700,7 @@ export const renderCustomerBillingAddresses = async (container, formRef, data) =
   CONTAINERS.CUSTOMER_BILLING_ADDRESSES,
   async () => {
     const isB2BEnabled = getConfigValue('commerce-b2b-enabled');
-    const placeholders = await fetchPlaceholders('placeholders/checkout.json');
+    const placeholders = await fetchPlaceholders('placeholders.json', 'checkout');
 
     const cartBillingAddress = getCartAddress(data, 'billing');
 
@@ -746,7 +780,7 @@ export const renderAddressForm = async (container, formRef, data, addressType) =
   return renderContainer(
     containerKey,
     async () => {
-      const placeholders = await fetchPlaceholders('placeholders/checkout.json');
+      const placeholders = await fetchPlaceholders('placeholders.json', 'checkout');
 
       // Get address type specific configurations
       const cartAddress = getCartAddress(data, addressType);

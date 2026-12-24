@@ -23,6 +23,7 @@ import {
 // PDP Containers
 import {
   ProductHeader,
+  ProductRating,
   ProductPrice,
   ProductShortDescription,
   ProductOptions,
@@ -110,6 +111,7 @@ export default async function decorate(block) {
       </div>
       <div class="product-details__right-column">
         <div class="product-details__header"></div>
+        <div class="product-details__rating"></div>
         <div class="product-details__price"></div>
         <div class="product-details__gallery"></div>
         <div class="product-details__short-description"></div>
@@ -135,6 +137,7 @@ export default async function decorate(block) {
   const $alert = fragment.querySelector('.product-details__alert');
   const $gallery = fragment.querySelector('.product-details__gallery');
   const $header = fragment.querySelector('.product-details__header');
+  const $rating = fragment.querySelector('.product-details__rating');
   const $price = fragment.querySelector('.product-details__price');
   const $galleryMobile = fragment.querySelector('.product-details__right-column .product-details__gallery');
   const $shortDescription = fragment.querySelector('.product-details__short-description');
@@ -182,6 +185,7 @@ export default async function decorate(block) {
     _galleryMobile,
     _gallery,
     _header,
+    _rating,
     _price,
     _shortDescription,
     _options,
@@ -225,6 +229,9 @@ export default async function decorate(block) {
 
     // Header
     pdpRendered.render(ProductHeader, {})($header),
+
+    // Rating
+    pdpRendered.render(ProductRating, {})($rating),
 
     // Price
     pdpRendered.render(ProductPrice, {})($price),

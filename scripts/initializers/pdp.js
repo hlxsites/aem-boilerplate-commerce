@@ -8,8 +8,7 @@ import {
   fetchPlaceholders,
   getOptionsUIDsFromUrl,
   getProductSku,
-  IS_DA,
-  IS_EW,
+  IS_AUTHORING,
   loadErrorPage,
   preloadFile,
   QUICK_ORDER_PATH,
@@ -60,7 +59,7 @@ await initializeDropin(async () => {
   const sku = getProductSku();
   const optionsUIDs = getOptionsUIDsFromUrl();
 
-  if (!sku && !IS_DA && !IS_EW) {
+  if (!sku && !IS_AUTHORING) {
     return loadErrorPage();
   }
 
@@ -72,7 +71,7 @@ await initializeDropin(async () => {
 
   const [product, labels] = await Promise.all([
     getProductData(true),
-    fetchPlaceholders('placeholders/pdp.json'),
+    fetchPlaceholders('placeholders.json', 'pdp'),
   ]);
 
   const langDefinitions = {

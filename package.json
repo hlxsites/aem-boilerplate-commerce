@@ -41,7 +41,7 @@
     "@adobe/magento-storefront-events-sdk": "1.18.0",
     "@dropins/storefront-account": "4.3.0-alpha-20261217194421-11791e9",
     "@dropins/storefront-auth": "4.2.0-alpha-20261221134725-9a16d91",
-    "@dropins/storefront-cart": "3.5.0-alpha-20261125095214-22d4d44",
+    "@dropins/storefront-cart": "4.0.0-alpha-20261221120923-1d35ab2",
     "@dropins/storefront-checkout": "3.6.0-alpha-20261125095226-29ff83c",
     "@dropins/storefront-company-management": "1.6.0-alpha-20261125090922-282a181",
     "@dropins/storefront-company-switcher": "1.4.0-alpha-20261124121018-d7038bf",
@@ -53,10 +53,11 @@
     "@dropins/storefront-purchase-order": "1.3.0-alpha-20261124095526-8cf3d3b",
     "@dropins/storefront-quick-order": "1.2.0-alpha-20261125095217-2fbb813",
     "@dropins/storefront-quote-management": "2.0.0-alpha-20261221140317-e95b499",
+    "@dropins/storefront-ratings-reviews": "1.1.0-alpha-20261110203432",
     "@dropins/storefront-recommendations": "4.2.0-alpha-20261125101525",
     "@dropins/storefront-requisition-list": "2.1.0-alpha-20261202114453-c0546a1",
     "@dropins/storefront-wishlist": "3.6.0-alpha-20261126100027-b186dc5",
-    "@dropins/tools": "3.1.0-alpha-20261118092512"
+    "@dropins/tools": "3.1.0-alpha-20261222102420"
   },
   "overrides": {
     "@adobe/alloy": {

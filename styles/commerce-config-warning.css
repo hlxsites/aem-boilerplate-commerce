@@ -1,0 +1,53 @@
+.commerce-config-warning.modal dialog {
+  box-sizing: border-box;
+  width: calc(100% - var(--spacing-small) * 2);
+  max-width: 640px;
+  max-height: calc(100dvh - var(--spacing-small) * 2);
+  padding: var(--spacing-medium);
+  overflow-y: auto;
+}
+
+.commerce-config-warning.modal .modal-content {
+  max-height: none;
+  overflow: visible;
+}
+
+.commerce-config-warning .commerce-config-warning-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: var(--spacing-xsmall);
+  align-items: start;
+}
+
+.commerce-config-warning .commerce-config-warning-heading h2 {
+  margin: 0;
+  padding-block: var(--spacing-xsmall);
+  font: var(--type-headline-2-strong-font);
+  letter-spacing: var(--type-headline-2-strong-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.commerce-config-warning .commerce-config-warning-heading .close-button {
+  display: grid;
+  position: static;
+  place-items: center;
+}
+
+.commerce-config-warning .commerce-config-warning-heading .icon-close {
+  position: relative;
+}
+
+.commerce-config-warning p {
+  margin-block: var(--spacing-small) 0;
+  overflow-wrap: anywhere;
+}
+
+.commerce-config-warning code {
+  font: inherit;
+  font-family: var(--type-fixed-font-family);
+}
+
+.commerce-config-warning.modal a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

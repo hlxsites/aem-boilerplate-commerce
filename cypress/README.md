@@ -24,6 +24,29 @@
 
 ## Running Tests
 
+## Continuous integration
+
+By default, the Cypress E2E and Percy visual-test jobs, their result-aggregation
+gates, and the test shard-coverage check run only in
+`hlxsites/aem-boilerplate-commerce`. These jobs are skipped in clones, forks, and
+repositories generated from the template. Local test commands remain available
+in derived repositories.
+
+Superseded B2C and B2B E2E runs are cancelled per workflow and PR number or Git ref. Pushes
+to `integration`, `b2b-integration`, `main`, and `b2b` use unique concurrency
+groups, preserving both running and pending runs. Percy keeps its existing
+post-merge trigger for `integration`; those runs are preserved as well.
+Aggregation gates retain their stable check names and fail when their shards
+do not succeed, but are skipped when the workflow is cancelled.
+
+Backend-agnostic specs that only exercise storefront code run in a single
+workflow and are listed in `SPECS_EXEMPT_FROM_WORKFLOW` in
+`scripts/check-shard-coverage.js`. For example, `verifyHeaderNavigation.spec.js`
+(header dropdowns, mobile drawer, and keyboard navigation) runs only in
+`run-e2e-tests.yaml` (PaaS) and is exempted from the SaaS and ACO workflows.
+
+## SaaS vs PaaS vs ACO
+
 ### Headless Mode (CI/CD)
 ```bash
 npm run cypress:b2b:saas:run -- --spec "src/tests/b2b/yourTest.spec.js"
@@ -45,17 +68,6 @@ npm run cypress:b2b:saas:open
 - Local server must be running at <http://127.0.0.1:3000/>
 - B2B features must be enabled in Magento configuration
 - For B2B tests, ensure Company features are activated
-
-## Continuous integration
-
-By default, the Cypress E2E and Percy visual-test jobs, their result-aggregation gates, and the test shard-coverage check run only in `hlxsites/aem-boilerplate-commerce`. These jobs are skipped in clones, forks, and repositories generated from the template. Local test commands remain available in derived repositories.
-
-Superseded B2C and B2B E2E runs are cancelled per workflow and PR number or Git ref.
-Pushes to `integration`, `b2b-integration`, `main`, and `b2b` use unique concurrency
-groups, preserving both running and pending runs. Percy keeps its existing
-post-merge trigger for `integration`; those runs are preserved as well.
-Aggregation gates retain their stable check names and fail when their shards
-do not succeed, but are skipped when the workflow is cancelled.
 
 ## SaaS vs PaaS Configs
 
@@ -95,6 +107,58 @@ native browser/PDF checks are still required.
 - **Authentication errors:** Verify environment variables are set correctly
 - **Element not found:** Check if page is fully loaded, use `{ timeout: 10000 }` options
 - **API call failures:** Ensure backend is accessible and credentials are valid
+
+The product review spec uses `env.productReviewsProduct` from these configs for
+its product page and expected review SKU. PaaS uses `/products/gift-packaging/adb102`
+with SKU `ADB102`; SaaS and ACO use `/products/adobe-pattern-hoodie/adb102` with
+SKU `adb102`. Start the local AEM server with the matching backend content URL
+before running the corresponding Cypress command. Review responses are mocked,
+but PDP product loading still uses that backend.
+Standalone review fixtures remove the source page's SKU metadata so they cannot
+auto-build a PDP or override the authored review SKU.
+
+## Invoice integration coverage
+
+Invoice coverage uses the existing Cypress runner in
+`src/tests/b2c/invoices.spec.js`; no separate unit-test runner is needed.
+For these fixture-based tests, no remote AEM site is needed. With Python 3
+installed, start a loopback-only static server from the repository root:
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+In another terminal, run this command from `cypress/`:
+
+```sh
+npx cypress run --config-file cypress.saas.config.js --config baseUrl=http://127.0.0.1:3000 --spec src/tests/b2c/invoices.spec.js
+```
+
+The Auth/account shard in each existing PaaS, SaaS, and ACO E2E workflow runs
+these tests using its existing local AEM server, Cypress setup, and failure
+screenshots. It follows those workflows' existing triggers and repository/fork
+restrictions; there is no dedicated invoice CI job. Moving the spec under
+`src/tests/b2c/` also includes it in the existing shard-coverage check.
+
+The suite covers:
+- Real invoice blocks and checked-in Order assets: list-to-details navigation,
+  a downloaded PDF, and back navigation, with fixture markup, order initialization,
+  and invoice GraphQL responses.
+- Host routing and initialization: encoded references, storefront root prefixes,
+  trailing slashes, sign-in destination preservation, authenticated invoice
+  initialization, guest-token navigation, and branding callback error propagation.
+  These tests use real host modules and commerce helpers, with drop-in rendering
+  and initialization replaced by test doubles.
+- The real PDF branding adapter: optional and invalid configuration, independent
+  calls, real image loading/resizing/PNG conversion, and image/canvas failures.
+
+The tests do not create customers or orders or require backend credentials.
+The sign-in test exercises redirect decisions and the login return callback, not
+credential submission. The full PDF smoke uses no branding configuration;
+branding is exercised separately in the same Cypress spec.
+
+Before deployment, still verify real sign-in, partial-invoice amounts, and
+branded/unbranded PDFs against a backend exposing the required invoice fields.
 
 ### Skipping Tests
 
@@ -249,3 +313,28 @@ cases are not passing evidence. These cases do not validate a real AEP datastrea
 Prerender coverage emulates `document.prerendering` and its activation event, not
 real Chromium speculation. The URL gate is not a production CMP or a compliance
 claim; see [Analytics loading](../README.md#analytics-loading).
+
+## Cart and gift-options mutation sequencing
+
+The Commerce backend can drop one of two concurrent mutations sent against the
+same cart. In `storefront-cart`, mutations (`applyGiftCardToCart`,
+`setGiftOptionsOnCart`, `updateCartItems`) are dispatched independently without a
+client-side queue, and `GiftOptions` only preserves text inputs (`recipientName`,
+`senderName`, `message`) across `cart/data` refreshes while `fieldsDisabled` is
+bypassed by Cypress `click({ force: true })`.
+
+When writing or updating cart and gift-options E2E flows:
+
+- Do not use fixed `cy.wait(<ms>)` delays.
+- Intercept the GraphQL endpoint, alias the mutation by operation name, and
+  `cy.wait` on its response (plus the resulting UI state) before triggering the
+  next cart mutation.
+- In `src/tests/b2c/verifyZeroTotalCheckoutWithGiftCardAndGiftOptions.spec.js`,
+  wait for `@applyGiftCardToCart` (verifying no `errors`, `applied_gift_cards`
+  in the response, and the rendered gift-card chip) before calling
+  `fillGiftOptiosForm`.
+- In `fillGiftOptiosForm` (`src/actions/index.js`), wait for each input to be
+  `not.be.disabled` and wait for each `setGiftOptionsOnCart` (order view) or
+  `updateCartItems` (product view) response between toggling the printed card,
+  toggling gift wrapping, blurring the gift message fields, and applying the
+  design modal.
